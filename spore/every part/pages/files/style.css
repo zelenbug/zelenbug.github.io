@@ -44,7 +44,9 @@ border-radius: 7px;
 text-shadow: 0px 0px 3px #000000, 0px 0px 3px #000000;
 font-weight: bold;
 }
-.price {float: right;}
+
+@font-face {font-family: "SporeCurrencyEA"; src: url(SporeCurrencyEA.ttf); font-weight: normal;}
+.price {float: right; font-family: "SporeCurrencyEA"; font-weight: normal;}
 .modelcap {
 border-bottom: 1px solid #4598B9b0;
 text-shadow: 1px 1px 2px #000000;
@@ -104,7 +106,10 @@ font-size: 12px;
 hr { height: 1px; border-width: 0; background-color: #4598B9b0 }
 
 .part td:first-of-type {border-right: 1px solid #4598B9b0;}
-.part td {padding-right: 5px; padding-left: 5px;}
+.part td {padding: 0 5px 0 5px;}
+
+.modelcap td:first-of-type {border: none;}
+.modelcap td {padding: 0}
 
 iframe {
 width: 100%;
@@ -120,6 +125,9 @@ width: 60px;
 height: 65px;
 background: no-repeat center;
 }
+
+/* greyscales unlinked tab buttons */
+.tabbutton:not([href]) {filter: grayscale(100%);}
 
 .divider {
 display: inline-block;
@@ -234,6 +242,7 @@ outline-right: none;
   position: absolute;
   z-index: 1; /* Ensure tooltip is displayed above content */
   margin: 55px 0 0 0; /* hacky way to put it below the icon lol */
+white-space: nowrap; /* fix for the greyscaling unlinked tabs overriding it for some reason */
 }
 .tabbutton:hover .tooltip {visibility: visible;}
 
@@ -268,6 +277,11 @@ margin: 5px 0 5px 0
 
 /* for overly long model cap names */
 .longname {white-space: nowrap; font-size: 13px;}
+
+/* for planners */
+.partheader img {height: 20px; width: 20px; float: left; margin-right: 3px;}
+
+/* -------------------------------------------- */
 
 /* buttons with icons!!!!!!!!!! */
 
@@ -375,6 +389,102 @@ margin: 5px 0 5px 0
 .fruit        {background-image: url(buttons/fe_fruit_1.png); background-size: 75%}
 .fruit:hover  {background-image: url(buttons/fe_fruit_2.png);}
 .fruit:active {background-image: url(buttons/fe_fruit_3.png);}
+
+.vebodies        {background-image: url(buttons/EDT_vehicles_bodies-norm.png);}
+.vebodies:hover  {background-image: url(buttons/EDT_vehicles_bodies-hl.png);}
+.vebodies:active {background-image: url(buttons/EDT_vehicles_bodies-act.png);}
+
+.cockpit        {background-image: url(buttons/EDT_vehicles_cockpit-norm.png);}
+.cockpit:hover  {background-image: url(buttons/EDT_vehicles_cockpit-hl.png);}
+.cockpit:active {background-image: url(buttons/EDT_vehicles_cockpit-act.png);}
+
+.land        {background-image: url(buttons/EDT_vehicles_land-norm.png);}
+.land:hover  {background-image: url(buttons/EDT_vehicles_land-hl.png);}
+.land:active {background-image: url(buttons/EDT_vehicles_land-act.png);}
+
+.water        {background-image: url(buttons/EDT_vehicles_sea-norm.png);}
+.water:hover  {background-image: url(buttons/EDT_vehicles_sea-hl.png);}
+.water:active {background-image: url(buttons/EDT_vehicles_sea-act.png);}
+
+.air        {background-image: url(buttons/EDT_vehicles_air-norm.png);}
+.air:hover  {background-image: url(buttons/EDT_vehicles_air-hl.png);}
+.air:active {background-image: url(buttons/EDT_vehicles_air-act.png);}
+
+.military        {background-image: url(buttons/EDT_vehicles_military-norm.png);}
+.military:hover  {background-image: url(buttons/EDT_vehicles_military-hl.png);}
+.military:active {background-image: url(buttons/EDT_vehicles_military-act.png);}
+
+.religious        {background-image: url(buttons/EDT_vehicles_religious-norm.png);}
+.religious:hover  {background-image: url(buttons/EDT_vehicles_religious-hl.png);}
+.religious:active {background-image: url(buttons/EDT_vehicles_religious-act.png);}
+
+.economic        {background-image: url(buttons/EDT_vehicles_economic-norm.png);}
+.economic:hover  {background-image: url(buttons/EDT_vehicles_economic-hl.png);}
+.economic:active {background-image: url(buttons/EDT_vehicles_economic-act.png);}
+
+.effect        {background-image: url(buttons/EDT_vehicles_effect-norm.png);}
+.effect:hover  {background-image: url(buttons/EDT_vehicles_effect-hl.png);}
+.effect:active {background-image: url(buttons/EDT_vehicles_effect-act.png);}
+
+.vedetail        {background-image: url(buttons/EDT_vehicles_detail-norm.png);}
+.vedetail:hover  {background-image: url(buttons/EDT_vehicles_detail-hl.png);}
+.vedetail:active {background-image: url(buttons/EDT_vehicles_detail-act.png);}
+
+.space        {background-image: url(buttons/EDT_vehicles_space-norm.png);}
+.space:hover  {background-image: url(buttons/EDT_vehicles_space-hl.png);}
+.space:active {background-image: url(buttons/EDT_vehicles_space-act.png);}
+
+.bebodies        {background-image: url(buttons/EDT_building_bodies-norm.png);}
+.bebodies:hover  {background-image: url(buttons/EDT_building_bodies-hl.png);}
+.bebodies:active {background-image: url(buttons/EDT_building_bodies-act.png);}
+
+.roofs        {background-image: url(buttons/EDT_building_roof-norm.png);}
+.roofs:hover  {background-image: url(buttons/EDT_building_roof-hl.png);}
+.roofs:active {background-image: url(buttons/EDT_building_roof-act.png);}
+
+.connectors        {background-image: url(buttons/EDT_build_connector-norm.png);}
+.connectors:hover  {background-image: url(buttons/EDT_build_connector-hl.png);}
+.connectors:active {background-image: url(buttons/EDT_build_connector-act.png);}
+
+.doors        {background-image: url(buttons/EDT_building_doors-norm.png);}
+.doors:hover  {background-image: url(buttons/EDT_building_doors-hl.png);}
+.doors:active {background-image: url(buttons/EDT_building_doors-act.png);}
+
+.windows        {background-image: url(buttons/EDT_building_windows-norm.png);}
+.windows:hover  {background-image: url(buttons/EDT_building_windows-hl.png);}
+.windows:active {background-image: url(buttons/EDT_building_windows-act.png);}
+
+.cityhall        {background-image: url(buttons/EDT_build_function_ctyhall-norm.png);}
+.cityhall:hover  {background-image: url(buttons/EDT_build_function_ctyhall-hl.png);}
+.cityhall:active {background-image: url(buttons/EDT_build_function_ctyhall-act.png);}
+
+.housing        {background-image: url(buttons/EDT_build_function_house-norm.png);}
+.housing:hover  {background-image: url(buttons/EDT_build_function_house-hl.png);}
+.housing:active {background-image: url(buttons/EDT_build_function_house-act.png);}
+
+.entertain        {background-image: url(buttons/EDT_build_function_entertain-norm.png);}
+.entertain:hover  {background-image: url(buttons/EDT_build_function_entertain-hl.png);}
+.entertain:active {background-image: url(buttons/EDT_build_function_entertain-act.png);}
+
+.factory        {background-image: url(buttons/EDT_build_function_factory-norm.png);}
+.factory:hover  {background-image: url(buttons/EDT_build_function_factory-hl.png);}
+.factory:active {background-image: url(buttons/EDT_build_function_factory-act.png);}
+
+.bedetails        {background-image: url(buttons/EDT_building_details-norm.png);}
+.bedetails:hover  {background-image: url(buttons/EDT_building_details-hl.png);}
+.bedetails:active {background-image: url(buttons/EDT_building_details-act.png);}
+
+.tools        {background-image: url(buttons/TRP_button-tools-norm.png);}
+.tools:hover  {background-image: url(buttons/TRP_button-tools-hl.png);}
+.tools:active {background-image: url(buttons/TRP_button-tools-norm.png);}
+
+.buildings        {background-image: url(buttons/CIP_butn-section-buldg-norm.png);}
+.buildings:hover  {background-image: url(buttons/CIP_butn-section-buldg-hl.png);}
+.buildings:active {background-image: url(buttons/CIP_butn-section-buldg-norm.png);}
+
+.vehicles        {background-image: url(buttons/CIP_butn-section-vhcl-norm.png);}
+.vehicles:hover  {background-image: url(buttons/CIP_butn-section-vhcl-hl.png);}
+.vehicles:active {background-image: url(buttons/CIP_butn-section-vhcl-norm.png);}
 
 /* to copy
 

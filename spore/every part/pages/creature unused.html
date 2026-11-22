@@ -1,20 +1,22 @@
 <!DOCTYPE html><html><head><link rel="stylesheet" href="files/style.css"></head><body>
 
 <h1>Unused &amp; inaccessible</h1>
-No part icons, so I took screenshots in Blender. Part information comes from the creature_rigblock~ files, and names from locale files.<br>
-Some of these parts may be used (like vertebrae and limb segments), but do not have part info viewable if you hover over them while holding I, so they're included here.<br>
+<div class="normalwrap">No part icons, so I took screenshots in Blender. Part information comes from the creature_rigblock~ files, and names from locale files.<br>
+Some of these parts may be used (like vertebrae and limb segments), but do not have part info viewable if you hover over them while holding I, so they're included here.
+<br>None of the parts here have cuteness or meanness defined.
+<br>Another note about some parts I noted as valid: the game will save the creation as normal if it only has valid parts, which are defined in editor keys. So these parts are expected to be used in creatures (even if they're not) and the game has no issue with them.</div>
 
-<br><script src="files/spoiler.js"></script>
-<button type="button" style="display: block;" onclick="spoiler()">Notes about SimpleUVdCube_SporeTangentShader</button>
-<div id="spoiler" style="visibility: hidden; width: 700px">
-This part's model doesn't actually exist (editor_rigblock~/SimpleUVdCube_SporeTangentShader.rw4), so the shown model comes from the February 19 2008 build (ArenasMisc.package/animations~/SimpleUVdCube_SporeTangentShader.rw4). Texture is from retail's skinPaint_texture~ on an opaque beige color. I'm not sure what "level 3 graspers" (modelCapabilityGrasper 3) is supposed to mean.
+<br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+<hr>
+<br>
+<div class="normalwrap">This part's model doesn't actually exist (editor_rigblock~/SimpleUVdCube_SporeTangentShader.rw4), so the shown model comes from the February 19 2008 build (ArenasMisc.package/animations~/SimpleUVdCube_SporeTangentShader.rw4). Texture is from retail's skinPaint_texture~ on an opaque beige color. I'm not sure what "level 3 graspers" (modelCapabilityGrasper 3) is supposed to mean.
 </div><br>
 
 <div class="partcontainer" style="width: 450px; max-width: 450px;">
 <img class="partimg" loading="lazy" src="files/placeholder/SimpleUVdCube_SporeTangentShader.png">
 <div class="part" style="width: 310px; max-width: 310px;">
 <div class="partheader">SimpleUVdCube_SporeTangentShader
-<span class="price">$300</span></div>
+<span class="price">&#9867;300</span></div>
 <div class="modelcaps">
 <div class="modelcap"> <div class="verbicon blue"><img src="files/icons/mv_grasper.png"></div> Graspers <span class="caplevel">Level 3</span></div>
 <div class="modelcap"> <div class="verbicon none"><img src="files/icons/stats_healthPartInfo_icon.png"></div> Health <span class="caplevel">Level 50</span></div>
@@ -24,15 +26,12 @@ SimpleUVdCube_SporeTangentShader<br>
 <hr>
 modelCapabilitySocial: 8
 <hr>
-Parent: CreatureRigBlockTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureRigBlockTemplate<br>
 Unlock level: -<br>
 Complexity: -
-<tr></table>
 </div></div></div></div>
+
+<br><br><div class="normalwrap">grasper null does get used and is valid for all creatures and plants, it's automatically placed on every limb with no graspers or feet (even when the limb is used for walking!). Naturally it's used on plants a lot. movement null seems entirely unused, but it's still considered a valid part, listed in all creature editor keys</div><br>
 
 <div class="partcontainer">
 <div style="width: 128px; height: 128px; display: inline-block;">Model exists (ce_null_block.rw4) but it's just a VERY small triangle</div>
@@ -45,14 +44,9 @@ CE_grasper_null<br>
 <hr>
 modelIsNullBlock: true
 <hr>
-Parent: CreatureGrasperTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureGrasperTemplate<br>
 Unlock level: -<br>
 Complexity: -
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -67,14 +61,9 @@ CE_movement_null<br>
 modelCapabilityFoot: 1<br>
 modelIsNullBlock: true
 <hr>
-Parent: CreatureFootTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureFootTemplate<br>
 Unlock level: -<br>
 Complexity: -
-<tr></table>
 </div></div></div></div>
 
 <!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -87,14 +76,9 @@ These are detail parts for some reason (all define nothing beyond parenting the 
 <div class="part"><div class="modelcaps"><div class="miscinfo">
 ce_limb_assembly_01
 <hr>
-Parent: CreatureDetailTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureDetailTemplate<br>
 Unlock level: -<br>
 Complexity: -
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -102,14 +86,9 @@ Complexity: -
 <div class="part"><div class="modelcaps"><div class="miscinfo">
 ce_limb_assembly_02
 <hr>
-Parent: CreatureDetailTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureDetailTemplate<br>
 Unlock level: -<br>
 Complexity: -
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -117,14 +96,9 @@ Complexity: -
 <div class="part"><div class="modelcaps"><div class="miscinfo">
 ce_limb_assembly_03
 <hr>
-Parent: CreatureDetailTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureDetailTemplate<br>
 Unlock level: -<br>
 Complexity: -
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -132,14 +106,9 @@ Complexity: -
 <div class="part"><div class="modelcaps"><div class="miscinfo">
 ce_limb_assembly_04
 <hr>
-Parent: CreatureDetailTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureDetailTemplate<br>
 Unlock level: -<br>
 Complexity: -
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -165,14 +134,9 @@ CE_cell_mouth_filter_02<br>
 Mouth type: MCA<br>
 Mouth priority: 1
 <hr>
-Parent: CreatureCellFilterMouthTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellFilterMouthTemplate<br>
 Unlock level: 1<br>
 Complexity: 26
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -192,14 +156,9 @@ CE_cell_mouth_filter_03<br>
 Mouth type: MCA<br>
 Mouth priority: 1
 <hr>
-Parent: CreatureCellFilterMouthTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellFilterMouthTemplate<br>
 Unlock level: 1<br>
 Complexity: 24
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -219,14 +178,9 @@ CE_cell_mouth_filter_04<br>
 Mouth type: MCA<br>
 Mouth priority: 1
 <hr>
-Parent: CreatureCellFilterMouthTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellFilterMouthTemplate<br>
 Unlock level: 1<br>
 Complexity: 16
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -248,14 +202,9 @@ CE_cell_mouth_jaw_01<br>
 Mouth type: MCA<br>
 Mouth priority: 1
 <hr>
-Parent: CreatureCellMouthJawTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMouthJawTemplate<br>
 Unlock level: 1<br>
 Complexity: 8
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -275,14 +224,9 @@ CE_cell_mouth_jaw_02<br>
 Mouth type: MCA<br>
 Mouth priority: 1
 <hr>
-Parent: CreatureCellMouthJawTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMouthJawTemplate<br>
 Unlock level: 1<br>
 Complexity: 8
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -302,14 +246,9 @@ CE_cell_mouth_jaw_03<br>
 Mouth type: MCA<br>
 Mouth priority: 1
 <hr>
-Parent: CreatureCellMouthJawTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMouthJawTemplate<br>
 Unlock level: 1<br>
 Complexity: 8
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -331,14 +270,9 @@ CE_cell_mouth_poker_02<br>
 Mouth type: MCA<br>
 Mouth priority: 1
 <hr>
-Parent: CreatureCellMouthPokerTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMouthPokerTemplate<br>
 Unlock level: 1<br>
 Complexity: 10
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -358,14 +292,9 @@ CE_cell_mouth_poker_03<br>
 Mouth type: MCA<br>
 Mouth priority: 1
 <hr>
-Parent: CreatureCellMouthPokerTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMouthPokerTemplate<br>
 Unlock level: 1<br>
 Complexity: 10
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -385,14 +314,9 @@ CE_cell_mouth_poker_04<br>
 Mouth type: MCA<br>
 Mouth priority: 1
 <hr>
-Parent: CreatureCellMouthPokerTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMouthPokerTemplate<br>
 Unlock level: 1<br>
 Complexity: 10
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -408,14 +332,9 @@ CE_cell_weapon_spike_01<br>
 <hr>
 Model not jigglable
 <hr>
-Parent: CreatureCellWeaponSpikeTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellWeaponSpikeTemplate<br>
 Unlock level: 1<br>
 Complexity: 6
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -429,14 +348,9 @@ CE_cell_weapon_spike_03<br>
 <hr>
 Model not jigglable
 <hr>
-Parent: CreatureCellWeaponSpikeTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellWeaponSpikeTemplate<br>
 Unlock level: 1<br>
 Complexity: 6
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -450,14 +364,9 @@ CE_cell_weapon_spike_04<br>
 <hr>
 Model not jigglable
 <hr>
-Parent: CreatureCellWeaponSpikeTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellWeaponSpikeTemplate<br>
 Unlock level: 1<br>
 Complexity: 6
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -473,14 +382,9 @@ CE_cell_weapon_chemical_01<br>
 <hr>
 modelCapabilityCellWeaponCharging: 1
 <hr>
-Parent: CreatureCellWeaponChemicalTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellWeaponChemicalTemplate<br>
 Unlock level: 1<br>
 Complexity: 6
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -494,14 +398,9 @@ CE_cell_weapon_chemical_02<br>
 <hr>
 modelCapabilityCellWeaponCharging: 1
 <hr>
-Parent: CreatureCellWeaponChemicalTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellWeaponChemicalTemplate<br>
 Unlock level: 1<br>
 Complexity: 6
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -515,14 +414,9 @@ CE_cell_weapon_chemical_04<br>
 <hr>
 modelCapabilityCellWeaponCharging: 1
 <hr>
-Parent: CreatureCellWeaponChemicalTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellWeaponChemicalTemplate<br>
 Unlock level: 1<br>
 Complexity: 12
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -538,14 +432,9 @@ CE_cell_weapon_electrical_02<br>
 <hr>
 modelCapabilityCellWeaponCharging: 1
 <hr>
-Parent: CreatureCellWeaponElectricTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellWeaponElectricTemplate<br>
 Unlock level: 1<br>
 Complexity: 8
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -559,14 +448,9 @@ CE_cell_weapon_electrical_03<br>
 <hr>
 modelCapabilityCellWeaponCharging: 1
 <hr>
-Parent: CreatureCellWeaponElectricTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellWeaponElectricTemplate<br>
 Unlock level: 1<br>
 Complexity: 8
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -580,14 +464,9 @@ CE_cell_weapon_electrical_04<br>
 <hr>
 modelCapabilityCellWeaponCharging: 1
 <hr>
-Parent: CreatureCellWeaponElectricTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellWeaponElectricTemplate<br>
 Unlock level: 1<br>
 Complexity: 10
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -601,14 +480,9 @@ Complexity: 10
 CE_cell_movement_flagella_01<br>
 "(PLACEHOLDER)"
 <hr>
-Parent: CreatureCellMovementFlagellaTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMovementFlagellaTemplate<br>
 Unlock level: 1<br>
 Complexity: 12
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -620,14 +494,9 @@ Complexity: 12
 CE_cell_movement_flagella_02<br>
 "(PLACEHOLDER)"
 <hr>
-Parent: CreatureCellMovementFlagellaTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMovementFlagellaTemplate<br>
 Unlock level: 1<br>
 Complexity: 10
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -639,14 +508,9 @@ Complexity: 10
 CE_cell_movement_flagella_04<br>
 "(PLACEHOLDER)"
 <hr>
-Parent: CreatureCellMovementFlagellaTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMovementFlagellaTemplate<br>
 Unlock level: 1<br>
 Complexity: 18
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -660,14 +524,9 @@ Complexity: 18
 CE_cell_movement_cilia_01<br>
 "(PLACEHOLDER)"
 <hr>
-Parent: CreatureCellMovementCiliaTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMovementCiliaTemplate<br>
 Unlock level: 1<br>
 Complexity: 10
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -679,14 +538,9 @@ Complexity: 10
 CE_cell_movement_cilia_02<br>
 "(PLACEHOLDER)"
 <hr>
-Parent: CreatureCellMovementCiliaTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMovementCiliaTemplate<br>
 Unlock level: 1<br>
 Complexity: 10
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -698,14 +552,9 @@ Complexity: 10
 CE_cell_movement_cilia_03<br>
 "(PLACEHOLDER)"
 <hr>
-Parent: CreatureCellMovementCiliaTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMovementCiliaTemplate<br>
 Unlock level: 1<br>
 Complexity: 10
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -719,14 +568,9 @@ Complexity: 10
 CE_cell_movement_jet_02<br>
 "(PLACEHOLDER)"
 <hr>
-Parent: CreatureCellMovementJetTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMovementJetTemplate<br>
 Unlock level: 1<br>
 Complexity: 6
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -738,14 +582,9 @@ Complexity: 6
 CE_cell_movement_jet_03<br>
 "(PLACEHOLDER)"
 <hr>
-Parent: CreatureCellMovementJetTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMovementJetTemplate<br>
 Unlock level: 1<br>
 Complexity: 8
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -757,14 +596,9 @@ Complexity: 8
 CE_cell_movement_jet_04<br>
 "(PLACEHOLDER)"
 <hr>
-Parent: CreatureCellMovementJetTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellMovementJetTemplate<br>
 Unlock level: 1<br>
 Complexity: 8
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -779,21 +613,16 @@ CE_cell_sense_eye_03<br>
 <hr>
 modelCapabilityEye 1
 <hr>
-Parent: CreatureCellEyeStalkTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureCellEyeStalkTemplate<br>
 Unlock level: 1<br>
 Complexity: 12
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <hr>
 <h2>Vertebrae</h2>
 
-<div class="normalwrap">CE_Vertebra and CE_cell_Vertebra separately define a model price of 0, which doesn't display in the game</div><br>
+<div class="normalwrap">CE_Vertebra and CE_cell_Vertebra separately define a model price of 0, which doesn't display in the game. CE_Vertebra is also a valid part, the others aren't</div><br>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_vertebra.png">
@@ -811,14 +640,9 @@ Can be parentless<br>
 Is not allowed out of bounds<br>
 Uses skin
 <hr>
-Parent: CreatureRigBlockTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureRigBlockTemplate<br>
 Unlock level: -<br>
 Complexity: 2
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -837,14 +661,9 @@ Can be parentless<br>
 Is not allowed out of bounds<br>
 Uses skin
 <hr>
-Parent: CreatureRigBlockTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureRigBlockTemplate<br>
 Unlock level: -<br>
 Complexity: 2
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -862,14 +681,9 @@ modelIsVertebra true
 Is not allowed out of bounds<br>
 Uses skin
 <hr>
-Parent: CreatureRigBlockTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: CreatureRigBlockTemplate<br>
 Unlock level: -<br>
 Complexity: -
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -882,7 +696,7 @@ Used limb segment parts come from the .crt files found in AssembledContent<br><b
 <img class="partimg" loading="lazy" src="files/placeholder/limb_assembly_x_arm_06.png">
 <div class="part">
 <div class="partheader">Cutty
-<span class="price">$65</span></div>
+<span class="price">&#9867;65</span></div>
 <div class="modelcaps">
 <div class="modelcap"> <div class="verbicon blue"><img src="files/icons/mv_grasper.png"></div> Graspers</div>
 <div class="miscinfo">
@@ -896,21 +710,16 @@ Assembly file: x_arm_06.crt<ul>
 <li>Limb_UberLimb_forearmNew</li>
 <li>CE_grasper_default_01</li>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: 1<br>
 Complexity: 9
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/limb_assembly_x_arm_14.png">
 <div class="part">
 <div class="partheader">arm 01
-<span class="price">$65</span></div>
+<span class="price">&#9867;65</span></div>
 <div class="modelcaps">
 <div class="modelcap"> <div class="verbicon blue"><img src="files/icons/mv_grasper.png"></div> Graspers</div>
 <div class="miscinfo">
@@ -924,21 +733,16 @@ Assembly file: x_arm_14.crt<ul>
 <li>Limb_UberLimb_forearmNew</li>
 <li>CE_grasper_default_01</li>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: 1<br>
 Complexity: 9
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/limb_assembly_x_leg_04.png">
 <div class="part">
 <div class="partheader">Calfinated
-<span class="price">$50</span></div>
+<span class="price">&#9867;50</span></div>
 <div class="modelcaps">
 <div class="modelcap"> <div class="verbicon none"><img src="files/icons/stats_speedPartInfo_icon.png"></div> Speed <span class="caplevel">Level 1</span></div>
 <div class="miscinfo">
@@ -951,21 +755,16 @@ Assembly file: x_leg_04.crt<ul>
 <li>Limb_UberLimbNew</li>
 <li>CE_movement_default_01</li>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: 1<br>
 Complexity: 6
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/limb_assembly_x_leg_13.png">
 <div class="part">
 <div class="partheader">Matchstick
-<span class="price">$50</span></div>
+<span class="price">&#9867;50</span></div>
 <div class="modelcaps">
 <div class="modelcap"> <div class="verbicon none"><img src="files/icons/stats_speedPartInfo_icon.png"></div> Speed <span class="caplevel">Level 1</span></div>
 <div class="miscinfo">
@@ -978,14 +777,9 @@ Assembly file: x_leg_13.crt<ul>
 <li>Limb_pelvic_smallNew</li>
 <li>CE_movement_default_01</li>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: 1<br>
 Complexity: 6
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -1003,14 +797,9 @@ Limb_legInsect_01Assembly<br>
 <hr>
 Assembly file: 0x7977290E.crt<ul>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: -<br>
 Complexity: 3
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -1024,14 +813,9 @@ Limb_legInsect_03Assembly<br>
 <hr>
 Assembly file: 0x3676BF88.crt<ul>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: -<br>
 Complexity: 3
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -1045,14 +829,9 @@ Limb_limbInsect_01Assembly<br>
 <hr>
 Assembly file: 0xE9785AAE.crt<ul>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: -<br>
 Complexity: 3
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -1066,14 +845,9 @@ Limb_limbInsect_02Assembly<br>
 <hr>
 Assembly file: 0x3676BFD9.crt<ul>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: -<br>
 Complexity: 3
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -1089,14 +863,9 @@ Limb_pelvicAssembly<br>
 <hr>
 Assembly file: 0xE9785AAE.crt<ul>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: -<br>
 Complexity: 3
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -1110,14 +879,9 @@ Limb_pelvicAssembly_model<br>
 <hr>
 Assembly file: AssemblyPelvicM.crt<ul>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: -<br>
 Complexity: 3
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -1131,14 +895,9 @@ Limb_tentacle_01Assembly<br>
 <hr>
 Assembly file: AssemblyTentacle.crt<ul>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: -<br>
 Complexity: 3
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
@@ -1152,14 +911,9 @@ Limb_thoracicAssembly<br>
 <hr>
 Assembly file: 0x3C4E066A.crt<ul>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: -<br>
 Complexity: 3
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -1167,7 +921,7 @@ Complexity: 3
 <div class="partcontainer">
 <div class="noparticon"></div>
 <div class="part">
-<div class="partheader">Biped Limb<span class="price">$30</span></div>
+<div class="partheader">Biped Limb<span class="price">&#9867;30</span></div>
 <div class="modelcaps">
 <div class="miscinfo">
 Limb_uprightAssembly<br>
@@ -1175,14 +929,9 @@ Limb_uprightAssembly<br>
 <hr>
 Assembly file: 0x01C8FF3E.crt<ul>
 </ul><hr>
-Parent: -
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: -<br>
 Unlock level: 2<br>
 Complexity: 3
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -1190,7 +939,7 @@ Complexity: 3
 <div class="normalwrap">Limb assemblies found in Spore_Content.package (which has Maxis creations, which limb assemblies technically are) that don't have a creature_rigblock~ file. Info from the .crt files found in AssembledContent (where the names for the aliases also come from) is still covered here</div><br>
 
 <div class="partcontainer"><img class="partimg" loading="lazy" src="files/placeholder/LimbAssemblyBasic.png">
-<div class="part"><div class="partheader">LimbAssemblyBasic</div><div class="modelcaps"><div class="miscinfo">
+<div class="part"><div class="modelcaps"><div class="miscinfo">LimbAssemblyBasic<br><br>
 Assembly file: LimbAssemblyBasic.crt<ul>
 <li>Limb_MiddleArm</li>
 <li>Limb_ForeArm</li>
@@ -1200,7 +949,7 @@ Assembly file: LimbAssemblyBasic.crt<ul>
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 
 <div class="partcontainer"><img class="partimg" loading="lazy" src="files/placeholder/0x0660EAB3.png">
-<div class="part"><div class="partheader">Weapon_limb_club01~</div><div class="modelcaps"><div class="miscinfo">
+<div class="part"><div class="modelcaps"><div class="miscinfo">Weapon_limb_club01~<br><br>
 Assembly file: Weapon_limb_club01_@palette_editorModel!0x0660eab3.crt<ul>
 <li>Limb_pelvic_smallNew</li>
 <li>Limb_UberLimb_forearmNew</li>
@@ -1208,7 +957,7 @@ Assembly file: Weapon_limb_club01_@palette_editorModel!0x0660eab3.crt<ul>
 </div></div></div></div>
 
 <div class="partcontainer"><img class="partimg" loading="lazy" src="files/placeholder/0x0660EAB8.png">
-<div class="part"><div class="partheader">Weapon_limb_club02~</div><div class="modelcaps"><div class="miscinfo">
+<div class="part"><div class="modelcaps"><div class="miscinfo">Weapon_limb_club02~<br><br>
 Assembly file: Weapon_limb_club02_@palette_editorModel!0x0660eab8.crt<ul>
 <li>Limb_pelvic_smallNew</li>
 <li>Limb_UberLimb_forearmNew</li>
@@ -1216,7 +965,7 @@ Assembly file: Weapon_limb_club02_@palette_editorModel!0x0660eab8.crt<ul>
 </div></div></div></div>
 
 <div class="partcontainer"><img class="partimg" loading="lazy" src="files/placeholder/0x0660EACA.png">
-<div class="part"><div class="partheader">Weapon_limb_club03~</div><div class="modelcaps"><div class="miscinfo">
+<div class="part"><div class="modelcaps"><div class="miscinfo">Weapon_limb_club03~<br><br>
 Assembly file: Weapon_limb_club03_@palette_editorModel!0x0660eaca.crt<ul>
 <li>Limb_UberLimb_forearmNew</li>
 <li>Limb_UberLimb_forearmNew</li>
@@ -1225,7 +974,7 @@ Assembly file: Weapon_limb_club03_@palette_editorModel!0x0660eaca.crt<ul>
 </div></div></div></div>
 
 <div class="partcontainer"><img class="partimg" loading="lazy" src="files/placeholder/0x0660F25A.png">
-<div class="part"><div class="partheader">Weapon_limb_club04~</div><div class="modelcaps"><div class="miscinfo">
+<div class="part"><div class="modelcaps"><div class="miscinfo">Weapon_limb_club04~<br><br>
 Assembly file: Weapon_limb_club04_@palette_editorModel!0x0660f25a.crt<ul>
 <li>Limb_pelvic_smallNew</li>
 <li>Limb_pelvic_smallNew</li>
@@ -1236,7 +985,7 @@ Assembly file: Weapon_limb_club04_@palette_editorModel!0x0660f25a.crt<ul>
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 
 <div class="partcontainer"><img class="partimg" loading="lazy" src="files/placeholder/0x0660F279.png">
-<div class="part"><div class="partheader">Weapon_limb_slash01~</div><div class="modelcaps"><div class="miscinfo">
+<div class="part"><div class="modelcaps"><div class="miscinfo">Weapon_limb_slash01~<br><br>
 Assembly file: Weapon_limb_slash01_@palette_editorModel!0x0660f279.crt<ul>
 <li>Limb_pelvic_smallNew</li>
 <li>Limb_UberLimb_forearmNew</li>
@@ -1244,7 +993,7 @@ Assembly file: Weapon_limb_slash01_@palette_editorModel!0x0660f279.crt<ul>
 </div></div></div></div>
 
 <div class="partcontainer"><img class="partimg" loading="lazy" src="files/placeholder/0x0660F28B.png">
-<div class="part"><div class="partheader">Weapon_limb_slash02~</div><div class="modelcaps"><div class="miscinfo">
+<div class="part"><div class="modelcaps"><div class="miscinfo">Weapon_limb_slash02~<br><br>
 Assembly file: Weapon_limb_slash02_@palette_editorModel!0x0660f28b.crt<ul>
 <li>Limb_pelvic_smallNew</li>
 <li>Limb_pelvic_smallNew</li>
@@ -1252,7 +1001,7 @@ Assembly file: Weapon_limb_slash02_@palette_editorModel!0x0660f28b.crt<ul>
 </div></div></div></div>
 
 <div class="partcontainer"><img class="partimg" loading="lazy" src="files/placeholder/0x0660F2BA.png">
-<div class="part"><div class="partheader">Weapon_limb_club04~</div><div class="modelcaps"><div class="miscinfo">
+<div class="part"><div class="modelcaps"><div class="miscinfo">Weapon_limb_slash03~<br><br>
 Assembly file: Weapon_limb_slash03_@palette_editorModel!0x0660f2ba.crt<ul>
 <li>Limb_UberLimb_bicepNew</li>
 <li>Limb_UberLimb_forearmNew</li>
@@ -1260,7 +1009,7 @@ Assembly file: Weapon_limb_slash03_@palette_editorModel!0x0660f2ba.crt<ul>
 </div></div></div></div>
 
 <div class="partcontainer"><img class="partimg" loading="lazy" src="files/placeholder/0x0660F2C0.png">
-<div class="part"><div class="partheader">Weapon_limb_slash04~</div><div class="modelcaps"><div class="miscinfo">
+<div class="part"><div class="modelcaps"><div class="miscinfo">Weapon_limb_slash04~<br><br>
 Assembly file: Weapon_limb_slash04_@palette_editorModel!0x0660f2c0.crt<ul>
 <li>Limb_UberLimb_forearmNew</li>
 <li>Limb_UberLimb_forearmNew</li>
@@ -1271,10 +1020,116 @@ Assembly file: Weapon_limb_slash04_@palette_editorModel!0x0660f2c0.crt<ul>
 <hr>
 <h2>Limb segments</h2>
 
+<div class="normalwrap">Every limb muscle part uses this model, ce_basic_bone, or similar models like ce_stretch_bone and ce_stretch_bone_new, but it's not seen, instead of the muscles themselves. I'll get the real thumbnails for each part later... I don't have the easiest method of displaying limb muscles (from Spore_Game.package/editor_muscles~)<br>
+<img class="partimg" loading="lazy" src="files/placeholder/AAA_Bone.png"></div>
+
+<h3>Valid limb parts</h3>
+
 <div class="partcontainer">
-<img class="partimg" loading="lazy" src="files/placeholder/AAA_Bone.png">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
 <div class="part">
-<div class="partheader">Basic Bone
+<div class="partheader">pelvic limb small<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_pelvic_smallNew<br>
+"pelvic limb small (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_limb_pelvic_extent<br>
+Min muscle: Muscle_limb_pelvic<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">human Thigh<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_UberLimbNew<br>
+"human Thigh (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkthighUberLimbE<br>
+Min muscle: Muscle_mkthighUberLimb<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">human bicep<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_UberLimb_bicepNew<br>
+"human bicep (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkbicepUberLimbE<br>
+Min muscle: Muscle_mkbicepUberLimb<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">human calf<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_UberLimb_calfNew<br>
+"human calf (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkcalfUberLimbE<br>
+Min muscle: Muscle_mkcalfUberLimb<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<br><br> <!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">human forearm<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_UberLimb_forearmNew<br>
+"human forearm (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkforearmUberLimbE<br>
+Min muscle: Muscle_mkforearmUberLimb<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<h3>Not valid parts</h3>
+
+<div class="normalwrap">Some "new" version of the parts also found here, if they have the same muscles, may only differ in socket connector offsets</div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">Basic Bone<span class="price">&#9867;15</span>
 </div>
 <div class="modelcaps">
 <div class="miscinfo">
@@ -1285,77 +1140,519 @@ Max muscle: Muscle_DefaultMax<br>
 Min muscle: Muscle_DefaultMin<br>
 Uses skin
 <hr>
-Parent: LimbRigblockTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: LimbRigblockTemplate<br>
 Unlock level: -<br>
 Complexity: -
-<tr></table>
 </div></div></div></div>
 
-<div class="normalwrap">todo lol. spore_game.package/editor_muscles~ has the files for blender<br>
-Limb_Calf
-Limb_ChubbyThigh
-Limb_ForeArm
-Limb_InsectThigh
-Limb_MiddleArm
-Limb_MiddleLeg
-Limb_pelvic_small
-Limb_pelvic_smallNew
-Limb_plain
-Limb_plain_bowed
-Limb_plain_bowedNew
-Limb_plainNew
-Limb_Shoulder
-Limb_skinnyMidLeg
-Limb_skinnyThigh
-Limb_skinnyThigh1
-Limb_skinnyThigh2
-Limb_skinnyThigh3
-Limb_StretchBone
-Limb_Thigh
-Limb_UberLimb
-Limb_UberLimb_bicep
-Limb_UberLimb_bicepNew
-Limb_UberLimb_calf
-Limb_UberLimb_calfNew
-Limb_UberLimb_forearm
-Limb_UberLimb_forearmNew
-Limb_UberLimbNew
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">Calf Bone<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_Calf<br>
+"Calf Bone (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_CalfMax<br>
+Min muscle: Muscle_CalfMin<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">chubby Thigh Stretchable<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_ChubbyThigh<br>
+"chubby Thigh Stretchable (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkthighChubbyE<br>
+Min muscle: Muscle_mkthighChubby<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">ForeArm Bone<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_ForeArm<br>
+"ForeArm Bone (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_ForeArmMax<br>
+Min muscle: Muscle_ForeArmMin<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<br><br> <!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">ForeArm Bone<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_ForeArm<br>
+"ForeArm Bone (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_ForeArmMax<br>
+Min muscle: Muscle_ForeArmMin<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">MiddleArm Bone<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_MiddleArm<br>
+"MiddleArm Bone (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_MiddleArmMax<br>
+Min muscle: Muscle_MiddleArmMin<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">MiddleLeg Bone<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_MiddleLeg<br>
+"MiddleLeg Bone (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_MiddleLegMax<br>
+Min muscle: Muscle_MiddleLegMin<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">pelvic limb small<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_pelvic_small<br>
+"pelvic limb small (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_limb_pelvic_extent<br>
+Min muscle: Muscle_limb_pelvic<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<br><br> <!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">plain limb<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_plain<br>
+"plain limb (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_limb_plain_extent<br>
+Min muscle: Muscle_limb_plain<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">plain bowed limb<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_plain_bowed<br>
+"plain bowed limb (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_limb_plain_bowed_extent<br>
+Min muscle: Muscle_limb_plain_bowed<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">plain bowed limb<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_plain_bowedNew<br>
+"plain bowed limb (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_limb_plain_bowed_extent<br>
+Min muscle: Muscle_limb_plain_bowed<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">plain limb<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_plainNew<br>
+"plain limb (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_limb_plain_extent<br>
+Min muscle: Muscle_limb_plain<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<br><br> <!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">Shoulder Bone<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_Shoulder<br>
+"Shoulder Bone (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_ShoulderMax<br>
+Min muscle: Muscle_ShoulderMin<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">Skinny Thigh Stretchable<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_skinnyMidLeg<br>
+"Skinny Thigh Stretchable (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkmidlegSkinnyE<br>
+Min muscle: Muscle_mkmidlegSkinny<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">Skinny Thigh Stretchable<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_skinnyThigh<br>
+"Skinny Thigh Stretchable (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkthighSkinnyE<br>
+Min muscle: Muscle_mkthighSkinny<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">Skinny1 Thigh Stretchable<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_skinnyThigh1<br>
+"Skinny1 Thigh Stretchable (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkthighSkinny1E<br>
+Min muscle: Muscle_mkthighSkinny1<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<br><br> <!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">Skinny2 Thigh Stretchable<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_skinnyThigh2<br>
+"Skinny2 Thigh Stretchable (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkthighSkinny2E<br>
+Min muscle: Muscle_mkthighSkinny2<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">Skinny3 Thigh Stretchable<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_skinnyThigh3<br>
+"Skinny3 Thigh Stretchable (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkthighSkinny3E<br>
+Min muscle: Muscle_mkthighSkinny3<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">Stretchable Bone<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_StretchBone<br>
+"Stretchable Bone (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_DefaultMax<br>
+Min muscle: Muscle_DefaultMin<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">Thigh Bone<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_Thigh<br>
+"Thigh Bone (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_ThighMax<br>
+Min muscle: Muscle_ThighMin<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<br><br> <!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">human Thigh<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_UberLimb<br>
+"human Thigh (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkthighUberLimbE<br>
+Min muscle: Muscle_mkthighUberLimb<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">human bicep<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_UberLimb_bicep<br>
+"human bicep (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkbicepUberLimbE<br>
+Min muscle: Muscle_mkbicepUberLimb<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">human calf<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_UberLimb_calf<br>
+"human calf (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkcalfUberLimbE<br>
+Min muscle: Muscle_mkcalfUberLimb<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<div class="partcontainer">
+<img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png">
+<div class="part">
+<div class="partheader">human forearm<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_UberLimb_calf<br>
+"human forearm (PLACEHOLDER)"
+<hr>
+Max muscle: Muscle_mkforearmUberLimbE<br>
+Min muscle: Muscle_mkforearmUberLimb<br>
+Uses skin
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<br><br> <!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+
+<div class="normalwrap">This is probably the precursor to exoskeleton limbs! It still uses Muscle_DefaultMax and Muscle_DefaultMin from its parent template (as do exoskeleton and bot parts limbs), but doesn't use skin, and instead uses the model ce_leg_insect.rw4, which doesn't exist anymore</div>
+
+<div class="partcontainer">
+<div class="noparticon"></div>
+<div class="part">
+<div class="partheader">Insect Thigh<span class="price">&#9867;15</span>
+</div>
+<div class="modelcaps">
+<div class="miscinfo">
+Limb_InsectThigh<br>
+"Insect Thigh (PLACEHOLDER)"
+<hr>
+Parent: LimbRigblockTemplate<br>
+Unlock level: -<br>
+Complexity: 3
+</div></div></div></div>
+
+<br><br><div class="normalwrap">
+These similar parts still have textures in skinPaint_texture~, as well as localized names, but no model or prop files. It seems like exoskeleton limbs reused the same idea, and some of these textures were edited for exoskeleton limb textures as well, though none were directly reused.<br>
+Textures left to right are the diffuse, specBump and tintMask textures; top to bottom are the RGB channels and the alpha channel.
+<table><tr>
+<td><img loading="lazy" src="files/placeholder/CE_leg_insect_01_calf.png"><br>CE_leg_insect_01_calf<br>limb insect leg 01 calf</td>
+<td><img loading="lazy" src="files/placeholder/CE_leg_insect_01_thigh.png"><br>CE_leg_insect_01_thigh<br>limb insect 01 thigh</td>
+</tr><tr>
+<td><img loading="lazy" src="files/placeholder/CE_leg_insect_02_calf.png"><br>CE_leg_insect_02_calf<br>limb insect 02 calf</td>
+<td><img loading="lazy" src="files/placeholder/CE_leg_insect_02_thigh.png"><br>CE_leg_insect_02_thigh<br>limb insect 02 thigh</td>
+</tr></table>
 </div>
 
 <!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 
 <h3>Exoskeleton Limbs</h3>
 
-All of the part names reference an actual locale hash, CreatureRigblocks_BP1!0x06077866, though there's no string under that hash<br><br>
+All of the part names reference an actual locale hash, CreatureRigblocks_BP1!0x06077866, though there's no string under that hash. All of these are valid parts, even ce_limb_exo_13 which is unused<br><br>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_01.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_01<br>"calfMuscular (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_02.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_02<br>"calfMuscular (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_03.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_03<br>"calfMuscular (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_04.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_04<br>"calfMuscular (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
@@ -1364,28 +1661,28 @@ ce_limb_exo_04<br>"calfMuscular (NOT LOCALIZED)"
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_05.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_05<br>"calfMuscular (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_06.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_06<br>"calfMuscular (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_07.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_07<br>"calfMuscular (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_08.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_08<br>"calfMuscular (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
@@ -1394,28 +1691,28 @@ ce_limb_exo_08<br>"calfMuscular (NOT LOCALIZED)"
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_09.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_09<br>"calfMuscular (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_10.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_10<br>"calfMuscular (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_11.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_11<br>"calfMuscular (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_12.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_12<br>"tibfib (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
@@ -1424,14 +1721,14 @@ ce_limb_exo_12<br>"tibfib (NOT LOCALIZED)"
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_13.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_13<br>"thorny (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_limb_exo_14.png">
-<div class="part"><div class="partheader">***<span class="price">$15</span>
+<div class="part"><div class="partheader">***<span class="price">&#9867;15</span>
 </div><div class="modelcaps"><div class="miscinfo">
 ce_limb_exo_14<br>"shins (NOT LOCALIZED)"
 <hr>modelCapabilityNoStretch 1<br>Doesn't use skin<hr>Parent: LimbRigblockTemplate<table><tr><td>Cuteness: -<br>Meanness: -</td><td>Unlock level: -<br>Complexity: 3<tr></table></div></div></div></div>
@@ -1473,7 +1770,7 @@ All of the part names use 0x00000000!0x00000000, effectively blanking them out. 
 <img class="partimg" loading="lazy" src="files/placeholder/ce_legTech_01.png">
 <div class="part">
 <div class="partheader">***
-<span class="price">$15</span>
+<span class="price">&#9867;15</span>
 </div>
 <div class="modelcaps">
 <div class="miscinfo">
@@ -1485,21 +1782,16 @@ Doesn't use skin
 <hr>
 Ignores skinpaint particles
 <hr>
-Parent: LimbRigblockTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: LimbRigblockTemplate<br>
 Unlock level: -<br>
 Complexity: 2
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_legTech_02.png">
 <div class="part">
 <div class="partheader">***
-<span class="price">$15</span>
+<span class="price">&#9867;15</span>
 </div>
 <div class="modelcaps">
 <div class="miscinfo">
@@ -1509,21 +1801,16 @@ ce_legTech_02<br>
 modelCapabilityNoStretch 5<br>
 Doesn't use skin
 <hr>
-Parent: LimbRigblockTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: LimbRigblockTemplate<br>
 Unlock level: -<br>
 Complexity: 2
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_legTech_03.png">
 <div class="part">
 <div class="partheader">***
-<span class="price">$15</span>
+<span class="price">&#9867;15</span>
 </div>
 <div class="modelcaps">
 <div class="miscinfo">
@@ -1535,21 +1822,16 @@ Doesn't use skin
 <hr>
 Ignores skinpaint particles
 <hr>
-Parent: LimbRigblockTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: LimbRigblockTemplate<br>
 Unlock level: -<br>
 Complexity: 2
-<tr></table>
 </div></div></div></div>
 
 <div class="partcontainer">
 <img class="partimg" loading="lazy" src="files/placeholder/ce_legTech_04.png">
 <div class="part">
 <div class="partheader">***
-<span class="price">$15</span>
+<span class="price">&#9867;15</span>
 </div>
 <div class="modelcaps">
 <div class="miscinfo">
@@ -1561,14 +1843,9 @@ Doesn't use skin
 <hr>
 Ignores skinpaint particles
 <hr>
-Parent: LimbRigblockTemplate
-<table><tr><td>
-Cuteness: -<br>
-Meanness: -
-</td><td>
+Parent: LimbRigblockTemplate<br>
 Unlock level: -<br>
 Complexity: 2
-<tr></table>
 </div></div></div></div>
 
 <br><br><!-- divider!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -1609,18 +1886,7 @@ Complexity: 2
 <tr><td>CE_mouth_beak_herbivore_04_dan</td><td>Ridged Bill</td></tr>
 </table><br>
 
-CE_mouth_beak_herbivore_04_dan is referenced in the cake editor files (Spore_Game.package\cake_editor_palette_items~\cake_page_parts.prop). Cake editor stuff will be in the building editor page, I think?<br><br>
-
-For whatever reason these still have textures in skinPaint_texture~. It's like they repurposed the same idea for exoskeleton limbs, though none of the textures match exactly!<br>
-Textures left to right are the diffuse, specBump and tintMask textures; top to bottom are the RGB channels and the alpha channel.
-<table><tr>
-<td><img loading="lazy" src="files/placeholder/CE_leg_insect_01_calf.png"><br>CE_leg_insect_01_calf (limb insect leg 01 calf)</td>
-<td><img loading="lazy" src="files/placeholder/CE_leg_insect_01_thigh.png"><br>CE_leg_insect_01_thigh (limb insect 01 thigh)</td>
-</tr><tr>
-<td><img loading="lazy" src="files/placeholder/CE_leg_insect_02_calf.png"><br>CE_leg_insect_02_calf (limb insect 02 calf)</td>
-<td><img loading="lazy" src="files/placeholder/CE_leg_insect_02_thigh.png"><br>CE_leg_insect_02_thigh (limb insect 02 thigh)</td>
-</tr></table>
-</div>
+CE_mouth_beak_herbivore_04_dan is referenced in the cake editor files (Spore_Game.package\cake_editor_palette_items~\cake_page_parts.prop). Cake editor stuff is in the building editor page<br><br>
 
 <a href="!empty part template.html">Here's my Secret Webbed Page I've been using to store templates to copy and paste from. Lol</a>
 

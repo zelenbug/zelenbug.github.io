@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head>
+<title>title</title>
+<style>
+body {
+font: 16px trebuchet ms, sans-serif;
+background: linear-gradient(135deg, #AFF7FF, #062535, #FF8000);
+background-size: 100px 100px;
+background-attachment: fixed;
+}
+a { color: #0000EE; text-decoration: none; } a:hover, a:focus {text-decoration: underline;}
+
+.testbox {
+display: inline-block;
+width: 30%;
+height: 200px;
+padding: 15px;
+box-sizing: border-box;
+margin: 10px;
+}
+
+.small {width: auto; height: auto; padding: 5px}
+
+.shade {
+background: #008080;
+border-radius: 15px;
+box-shadow: 3px 3px 5px #00ffffdd inset, -3px -3px 5px #000000dd inset, 3px 3px 5px #00000080;
+color: white;
+}
+
+.shiny {
+background: linear-gradient(#000000aa, #008080aa);
+border-radius: 15px;
+box-shadow: 3px 3px 5px #00ffffdd inset, -3px -3px 5px #000000dd inset, 3px 3px 5px #00000080;
+color: white;
+backdrop-filter: blur(5px);
+}
+.shiny2 {box-shadow: 3px 3px 5px #00ffffdd inset}
+.shiny3 {box-shadow: 3px 3px 5px #00ffffdd inset, 3px 3px 5px #00000080}
+.alt {background: repeating-linear-gradient(70deg, #004040aa 6%, #004040aa 8%, #008080aa, #40C0C0aa 12%, #40C0C0aa 17%, #008080aa, #004040aa 20%, #004040aa 25%, #008080aa, #40C0C0aa 27%, #40C0C0aa 28%, #008080aa, #004040aa 30%);}
+
+.pixelly {
+background-color: #FFC080;
+box-shadow:
+/* top right bottom left. the box shadows that come first are the ones that get layered above others */
+0px -1px #ffffff, 1px 0px #FF8A40, 0px 1px #FF8A40, -1px 0px #ffffff,
+-1px -1px #FF5400, -1px 1px #000000, 1px 1px #000000, 1px -1px #000000,
+0px -2px #FF5400, 2px 0px #000000, 0px 2px #000000, -2px 0px #FF5400
+}
+
+.clicktest {
+background: linear-gradient(#FFAA2B 10%, #FF8000 30%, #E06000);
+/* why cant you put multiple dif border sides into one border property like box-shadow */
+border: 2px solid;
+border-top-color: #FFFF80; border-left-color: #FFFF80; border-bottom-color: #800000; border-right-color: #800000;
+padding: 4px 7px;
+width: 54px;
+}
+.clicktest:first-of-type {border-radius: 10px 0 0 0;} .clicktest:last-of-type {border-radius: 0 10px 0 0;}
+.clicktest:hover {background: linear-gradient(#FFFF80 10%, #FFAA2B 30%, #FF8000)}
+.clicktest:active {
+background: linear-gradient(#FFAA2B 10%, #FF8000 30%, #E06000);
+padding: 2px 7px;
+translate: 0 2px;
+}
+
+</style></head><body>
+
+<div class="testbox shade">bg inspired by some background tiles in moon child because i was just playing it<br><br>
+bonus clickys<br><br>
+<button class="clicktest">button</button><button class="clicktest">button</button><button class="clicktest">button</button><button class="clicktest">button</button>
+</div>
+<br>
+<div class="testbox shiny">test</div>
+<div class="testbox shiny shiny3">no shading</div>
+<div class="testbox shiny shiny2">no drop shadow</div>
+<div class="testbox alt shiny">test</div>
+<div class="testbox alt shiny shiny3">no shading</div>
+<div class="testbox alt shiny shiny2">no drop shadow</div>
+<br>
+<div class="testbox pixelly">ive seen some people do this<br>
+<div class="testbox pixelly small"><div style="width: 47px; height: 12px; background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC8AAAAMCAMAAADFwRQGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAGUExURQAAAAAAAKVnuc8AAAACdFJOU/8A5bcwSgAAAAlwSFlzAAAOwwAADsMBx2+oZAAAABZ0RVh0U29mdHdhcmUAUGFpbnQuTkVUIDUuMm6KpikAAACwZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAMAAAAxAQIADgAAAFoAAABphwQAAQAAAGgAAAAAAAAAwBIAAH8AAADAEgAAfwAAAFBhaW50Lk5FVCA1LjIAAwAAkAcABAAAADAyMzABoAMAAQAAAAEAAAAFoAQAAQAAAJIAAAAAAAAAAgABAAIABAAAAFI5OAACAAcABAAAADAxMDAAAAAA0f6BagAAAGlJREFUKFOlTlsOwCAMqve/9KBoWZ2JH2ORR8uMMS5ohejxhE//+IeHf/tEWol0DZnFs5SfnI8FSOft7GsPllkC0L22qy9oWky02XZ/Yst0SuBTP72zE7j6Yls5ohY64PnuErCVHZLiiAce5gHLDkGuigAAAABJRU5ErkJggg==);"></div></div><br>also testing inserting data images
+</div>
+
+</body></html>

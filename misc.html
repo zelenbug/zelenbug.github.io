@@ -1,15 +1,39 @@
 <!DOCTYPE html><html><head>
 <title>miscellaneous pages</title>
 <style>
-body { font: 16px trebuchet ms, sans-serif; background-color: #18222A; margin: 0;}
+body { font: 16px trebuchet ms, sans-serif; background-color: #18222A; height: 100vh; margin: 0;}
 a { color: #00FFFF; text-decoration: none; }
 a:hover, a:focus {text-decoration: underline;}
-iframe {width: 100%; height: 100%; background-color: white;}
+
+iframe {
+width: 100%;
+height: 100%;
+background-color: white;
+border: none;
+}
+
+hr { height: 2px; border-width: 0; background-color: #00000080 }
+
+.scrolly {
+overflow-y: scroll;
+text-align: center;
+}
+.iframecont {width: 100%;}
+
+.container {
+display: flex;
+height: calc(100vh - 4px); /* i cannot find a better way to fix the little gap that appears */
+align-items: stretch;
+box-sizing: border-box;
+}
+
 </style></head><body>
 
-<div style="width: 15vw; height: 99vh; display: inline-block; overflow-y: scroll; text-align: center; margin-right: 5px;">
+<div class="container">
 
-<a href="index.html">back to index</a>
+<div class="scrolly">
+<div style="height: 8px"></div> <!-- spacing -->
+<b><a href="index.html">back to index</a></b>
 <hr>
 <a href="color selector.html" target="iframe">color selector test with default html colors<br><img src="files/colorselector.png"></a>
 <hr>
@@ -24,9 +48,13 @@ iframe {width: 100%; height: 100%; background-color: white;}
 <a href="have files/border image test/test.html" target="iframe">border image test<br><img src="files/miscborderimg.png"></a>
 <hr>
 <a href="have files/move test/js movement test.html" target="iframe">js movement test<br><img src="files/miscmovement.png"></a>
+<hr>
+<a href="misc/css tests.html" target="iframe">other css tests<br><img src="files/csstest.png"></a>
 
-</div><div style="width: 80vw; height: 99vh; display: inline-block;">
+</div>
+<div class="iframecont">
 <iframe src="color selector.html" name="iframe"></iframe>
+</div>
 </div>
 
 </body></html>

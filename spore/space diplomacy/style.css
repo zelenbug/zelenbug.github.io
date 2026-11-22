@@ -10,7 +10,7 @@
 }
 body { font: 16px trebuchet ms, sans-serif; background: var(--darkest); }
 a, #spoiler a { color: var(--link); text-decoration: none; }
-a:hover, a:focus {text-decoration: underline;}
+a:hover, a:focus, #spoiler a:hover, #spoiler a:focus {text-decoration: underline;}
 
 #main {
 width: 80%;

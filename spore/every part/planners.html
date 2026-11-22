@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head>
+<title>Planners</title>
+<link rel="stylesheet" href="pages/files/style.css"><script src="pages/files/spoiler.js"></script>
+</head><body style="margin: 0px;">
+
+<div id="main">
+
+<div class="tab">
+<a href="pages/plan tools.html" class="tabbutton tools"     target="iframe"><span class="tooltip">Tools</span></a>
+<div class="divider"></div>
+<a                              class="tabbutton buildings" target="iframe"><span class="tooltip">Buildings (no page yet)</span></a>
+<a                              class="tabbutton vehicles"  target="iframe"><span class="tooltip">Vehicles (no page yet)</span></a>
+<a href="pages/plan deco.html"  class="tabbutton flepaints" target="iframe"><span class="tooltip">Decorations</span></a>
+<div class="divider"></div>
+<a                              class="tabbutton unused"    target="iframe"><span class="tooltip">Unused &amp; inaccessible (no page yet)</span></a>
+<div class="divider"></div>
+<div class="tabtext">
+Minimum screen width 1140px. Some other stuff:
+
+<!-- dear god the code -->
+<div style="margin: 0 auto; width: 200px"><div style="display: inline-block">
+<button type="button" style="display: block;" class="dropdown" onclick="spoilerdropdown()">Planners</button>
+<div id="spoilerdropdown" style="visibility: hidden;">
+<a href="creature.html">Creature parts</a>
+<a href="outfitter.html">Outfitter parts</a>
+<a href="cell.html">Cell parts</a>
+<a href="flora.html">Flora parts</a>
+<a href="building.html">Building parts</a>
+<a href="vehicle.html">Vehicle parts</a>
+<a href="ufo.html">UFO parts</a>
+<a href="paints.html">All paints</a>
+<div class="selected">Planners</div>
+</div>
+
+</div> <div style="display: inline-block">
+
+<button type="button" style="display: block;" onclick="spoiler2()">Additional info</button>
+<div id="spoiler2" style="visibility: hidden; width: 400px; right: 0px;">
+These are not in editor_config and aren't used for creations (aside from music I guess), but it's adjacent enough to where I decided I might as well make it!<br><br>
+Adventure editor, which is similar to a planner internally, has way too much to cover and is not included. Netiher is the outfitters or anthem composers, as they don't have placeable parts or other objects
+</div>
+
+</div></div></div></div>
+
+<iframe src="pages/plan tools.html" name="iframe"></iframe>
+
+</div></body>
+
+</html>

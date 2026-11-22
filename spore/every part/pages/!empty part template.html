@@ -1,8 +1,17 @@
 <!DOCTYPE html><html><head><link rel="stylesheet" href="files/style.css"></head><body>
 
-<div class="normalwrap">i never thought to remove this from the github page so congrats on encountering this secret page!! i guess its more findable now
+<div class="normalwrap">i never thought to remove this from the github page so congrats on encountering this secret page!! i guess its more findable now<br>
 <br>TODO: find a good way to note which parts have symmetric and center models
-<br>TODO: modelRigBlockType and what each can interact with (or stack on). this one is always in the templates</div>
+<br>TODO: modelRigBlockType and what each can interact with (or stack on). this one is always in the templates
+<br>TODO: what is wrong on mobile? with the iframe cutting off at the bottom if i view the page vertically
+<br>TODO: itemUnlockFindPercentage values if theyre notable enough. maybe associated unlocks for cell parts? where would i even fit this
+<br>TODO: morph handles
+<br>
+<br>tabs that can be reused from the vehicle page for the ufo page: bodies, cockpit, air, effect
+<br>land, water are arbitrarily sorted differently on some of the rows. detail is arranged differently even per page
+<br>and theres the ufo tab obviously, and also the weapons/archetypes tabs dont correspond
+<br>for whatever reason theres a bunch of different ways to sort the military parts specifically. the military land, air and sea editors have the first row of parts swapped around, but colony vehicles and vehicleEditor all have the same set of five rows of parts
+</div>
 
 <h1>category</h1>
 
@@ -10,7 +19,7 @@
 <img class="partimg" loading="lazy" src="files/ce/limb_assembly_x_leg_09.png">
 <div class="part">
 <div class="partheader">name
-<span class="price">$10</span></div>
+<span class="price">&#9867;10</span></div>
 <div class="modelcaps">
 <div class="modelcap"> <div class="verbicon blue"><img src="files/icons/mv_grasper.png"></div> Graspers <span class="caplevel">Level 3</span></div>
 <div class="modelcap"> <div class="verbicon none"><img src="files/icons/stats_healthPartInfo_icon.png"></div> Health <span class="caplevel">Level 50</span></div>
@@ -21,7 +30,11 @@ internalname<br>
 part category-specific model capabilities and other stuff
 <hr>
 non-part category specific additional things, ie<br>
-Model not jigglable / Model extra jiggly / Ignores skinpaint particles etc
+Model not jigglable / Model extra jiggly / Ignores skinpaint particles etc<br>
+the following section is not separate i just need it to be to copy it better
+<hr>
+Editor effect: modelEffect<br>
+Runtime effect: modelRuntimeEffect
 <hr>
 Parent: parent
 <table><tr><td>
@@ -37,7 +50,7 @@ Complexity: 2
 <img class="partimg" loading="lazy" src="files/ce/limb_assembly_x_leg_09.png">
 <div class="part">
 <div class="partheader">blue model caps
-<span class="price">$10</span></div>
+<span class="price">&#9867;10</span></div>
 <div class="modelcaps">
 <div class="modelcap"> <div class="verbicon blue"><img src="files/icons/mv_call.png"></div> Mating Call</div>
 <div class="modelcap"> <div class="verbicon blue"><img src="files/icons/mv_jump.png"></div> Jump <span class="caplevel">Level 5</span></div>
@@ -63,7 +76,7 @@ Complexity: 2
 <img class="partimg" loading="lazy" src="files/ce/limb_assembly_x_leg_09.png">
 <div class="part">
 <div class="partheader">red model caps
-<span class="price">$10</span></div>
+<span class="price">&#9867;10</span></div>
 <div class="modelcaps">
 <div class="modelcap"> <div class="verbicon red"><img src="files/icons/atk_bite.png"></div> Bite <span class="caplevel">Level 5</span></div>
 <div class="modelcap"> <div class="verbicon red"><img src="files/icons/atk_charge.png"></div> Charge <span class="caplevel">Level 5</span></div>
@@ -87,7 +100,7 @@ Complexity: 2
 <img class="partimg" loading="lazy" src="files/ce/limb_assembly_x_leg_09.png">
 <div class="part">
 <div class="partheader">green model caps
-<span class="price">$10</span></div>
+<span class="price">&#9867;10</span></div>
 <div class="modelcaps">
 <div class="modelcap"> <div class="verbicon green"><img src="files/icons/social_vocalize.png"></div> Sing <span class="caplevel">Level 5</span></div>
 <div class="modelcap"> <div class="verbicon green"><img src="files/icons/social_dance.png"></div> Dance <span class="caplevel">Level 5</span></div>
@@ -113,7 +126,7 @@ Complexity: 2
 <img class="partimg" loading="lazy" src="files/ce/limb_assembly_x_leg_09.png">
 <div class="part">
 <div class="partheader">extra model caps
-<span class="price">$10</span></div>
+<span class="price">&#9867;10</span></div>
 <div class="modelcaps">
 <div class="modelcap"> <div class="verbicon none"><img src="files/icons/CRG-CarnivoreAssetViewLarge.png"></div> Carnivore</div>
 <div class="modelcap"> <div class="verbicon none"><img src="files/icons/stats_omniPartInfo_icon.png"></div> Omnivore</div>
@@ -186,13 +199,16 @@ Complexity: 2
 <img class="partimg" loading="lazy" src="files/be/be_details_plant_01.png">
 <div class="part">
 <div class="partheader">building parts
-<span class="price">$10</span></div>
+<span class="price">&#9868;10</span></div>
 <div class="modelcaps">
 <div class="miscinfo">
 internalname<br>
 "description"
 <hr>
-modelRigBlockAMTag: "playful"
+Snap axes: 6<br>
+Snap axis rotation: 30
+<hr>
+modelRigBlockAMTag:<br>"playful"
 <hr>
 Parent: parent<br>
 Complexity: 2
@@ -347,7 +363,7 @@ Complexity: 2
 <img class="partimg" loading="lazy" src="files/ve/ve_details_21-symmetric.png">
 <div class="part">
 <div class="partheader">vehicle model caps
-<span class="price">$10</span></div>
+<span class="price">&#9873;10</span></div>
 <div class="modelcaps">
 <div class="modelcap"><div class="noicon"></div> Health <span class="caplevel"><div class="verbicon vegreen"><img src="files/icons/stats_healthPartInfo_icon.png"></div><div class="verbicon vegreen"><img src="files/icons/stats_healthPartInfo_icon.png"></div></span></div>
 <div class="modelcap"><div class="noicon"></div> Speed <span class="caplevel"><div class="verbicon veblue"><img src="files/icons/stats_speedPartInfo_icon.png"></div><div class="verbicon veblue"><img src="files/icons/stats_speedPartInfo_icon.png"></div></span></div>
@@ -355,7 +371,7 @@ Complexity: 2
 internalname<br>
 "description"
 <hr>
-modelRigBlockAMTag: "floral"
+modelRigBlockAMTag:<br>"floral"
 <hr>
 Parent: parent<br>
 Complexity: 2
@@ -365,7 +381,7 @@ Complexity: 2
 <img class="partimg" loading="lazy" src="files/ve/ve_details_21-symmetric.png">
 <div class="part">
 <div class="partheader">archetype powers
-<span class="price">$10</span></div>
+<span class="price">&#9873;10</span></div>
 <div class="modelcaps">
 <div class="modelcap"><div class="noicon"></div> Military Power <span class="caplevel"><div class="verbicon none"><img src="files/icons/stats_military_icon.png"></div><div class="verbicon none"><img src="files/icons/stats_military_icon.png"></div><div class="verbicon none"><img src="files/icons/stats_military_icon.png"></div><div class="verbicon none"><img src="files/icons/stats_military_icon.png"></div></span></div>
 <div class="modelcap"><div class="noicon"></div> Economic Power <span class="caplevel"><div class="verbicon none"><img src="files/icons/stats_economic_icon.png"></div><div class="verbicon none"><img src="files/icons/stats_economic_icon.png"></div><div class="verbicon none"><img src="files/icons/stats_economic_icon.png"></div><div class="verbicon none"><img src="files/icons/stats_economic_icon.png"></div></span></div>
@@ -374,7 +390,7 @@ Complexity: 2
 internalname<br>
 "description"
 <hr>
-modelRigBlockAMTag: "floral"
+modelRigBlockAMTag:<br>"floral"
 <hr>
 Parent: parent<br>
 Complexity: 2
@@ -384,7 +400,7 @@ Complexity: 2
 <img class="partimg" loading="lazy" src="files/ve/ve_details_21-symmetric.png">
 <div class="part">
 <div class="partheader">only one each
-<span class="price">$10</span></div>
+<span class="price">&#9873;10</span></div>
 <div class="modelcaps">
 <div class="modelcap"><div class="noicon"></div> Military Power <span class="caplevel"><div class="verbicon none"><img src="files/icons/stats_military_icon.png"></div></span></div>
 <div class="modelcap"><div class="noicon"></div> Economic Power <span class="caplevel"><div class="verbicon none"><img src="files/icons/stats_economic_icon.png"></div></span></div>
@@ -393,7 +409,7 @@ Complexity: 2
 internalname<br>
 "description"
 <hr>
-modelRigBlockAMTag: "floral"
+modelRigBlockAMTag:<br>"floral"
 <hr>
 Parent: parent<br>
 Complexity: 2

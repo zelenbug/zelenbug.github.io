@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head>
+<title>Building parts</title>
+<link rel="stylesheet" href="pages/files/style.css"><script src="pages/files/spoiler.js"></script>
+</head><body style="margin: 0px;">
+
+<div id="main">
+
+<div class="tab">
+<a href="pages/bld bodies.html" class="tabbutton bebodies"   target="iframe"><span class="tooltip">Bodies</span></a>
+<a                              class="tabbutton roofs"      target="iframe"><span class="tooltip">Roofs (no page yet)</span></a>
+<a                              class="tabbutton connectors" target="iframe"><span class="tooltip">Connectors (no page yet)</span></a>
+<a                              class="tabbutton doors"      target="iframe"><span class="tooltip">Doors (no page yet)</span></a>
+<a                              class="tabbutton windows"    target="iframe"><span class="tooltip">Windows (no page yet)</span></a>
+<a                              class="tabbutton cityhall"   target="iframe"><span class="tooltip">City Hall (no page yet)</span></a>
+<a                              class="tabbutton housing"    target="iframe"><span class="tooltip">Housing (no page yet)</span></a>
+<a                              class="tabbutton entertain"  target="iframe"><span class="tooltip">Entertainment (no page yet)</span></a>
+<a                              class="tabbutton factory"    target="iframe"><span class="tooltip">Factory (no page yet)</span></a>
+<a                              class="tabbutton bedetails"  target="iframe"><span class="tooltip">Details (no page yet)</span></a>
+<div class="divider"></div>
+<a href="pages/bld unused.html" class="tabbutton unused"   target="iframe"><span class="tooltip">Unused &amp; inaccessible &amp; cake parts</span></a>
+<div class="divider"></div>
+<div class="tabtext">
+Minimum screen width 1140px. Some other stuff:
+
+<!-- dear god the code -->
+<div style="margin: 0 auto; width: 200px"><div style="display: inline-block">
+<button type="button" style="display: block;" class="dropdown" onclick="spoilerdropdown()">Building parts</button>
+<div id="spoilerdropdown" style="visibility: hidden;">
+<a href="creature.html">Creature parts</a>
+<a href="outfitter.html">Outfitter parts</a>
+<a href="cell.html">Cell parts</a>
+<a href="flora.html">Flora parts</a>
+<div class="selected">Building parts</div>
+<a href="vehicle.html">Vehicle parts</a>
+<a href="ufo.html">UFO parts</a>
+<a href="paints.html">All paints</a>
+<a href="planners.html">Planners</a>
+</div>
+
+</div> <div style="display: inline-block">
+
+<button type="button" style="display: block;" onclick="spoiler2()">Additional info</button>
+<div id="spoiler2" style="visibility: hidden; width: 400px; right: 0px;">
+Model capabilities determine various stats, as well as abilities that the part gives. Charm is a model capability, so is health, so is any model capability that seems to just exist to define certain animations for the part<br><br>
+Not sure what the modelRigBlockAMTag does, but the block and texture tags get saved in the .summary files for each building or vehicle<br><br>
+The order of tabs is based on the nonspecific building editor accessed with the "-state:BuildingeEditor" launch command<br><br>
+The snap axes and snap axis rotation defines what angles the part will snap to when rotated. in properties.trigger are the following comments:<br>
+- modelNumberOfSnapAxes "defines the number of axis to snap to (4 would be the cardinal axes, 0 would be a circle with no snapping)"<br>
+- modelSnapAxisRotation "extra rotation to offset the snap axes by"<br>
+- modelSnapAxes "overrides modelNumberOfSnapAxes with had set axes" (this one is only in BE_Platonic_07)<br>
+- modelSnapAxisPickHeightPercent "the height up the structure to base the picks for the alignment (0 is bottom, 1 is top)"
+</div>
+
+</div></div></div></div>
+
+<iframe src="pages/bld bodies.html" name="iframe"></iframe>
+
+</div></body>
+
+</html>
