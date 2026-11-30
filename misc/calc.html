@@ -1,0 +1,263 @@
+<!DOCTYPE html><html><head>
+<title>aspect ratio calculators</title>
+<style>
+body { font: 16px trebuchet ms, sans-serif; background-color: #008080}
+a { color: #0000EE; text-decoration: none; }
+a:visited { color: #551A8B; } a:hover, a:focus {text-decoration: underline;}
+
+#main {
+max-width: 1000px;
+min-width: 500px;
+padding: 40px;
+margin: 0 auto;
+background-color: #58B080;
+}
+
+.box {
+padding: 10px;
+text-align: center;
+width: 90%;
+margin: 5px auto;
+background-color: #FFFF8080;
+border-collapse: collapse;
+}
+
+th {cursor: pointer}
+</style></head><body>
+
+<div id="main">
+<div class="box"><h3>plain aspect ratio calculator</h2>
+
+<input type="number" id="width1" oninput="calc1()" value="16" min="1"> x <input type="number" id="height1" oninput="calc1()" value="9" min="1">
+
+<div class="box" id="ratioout">16 x 9 - 16:9 (1.78)</div>
+
+</div>
+
+<div class="box"><h3>rectangle calculator with image dimensions</h2>
+
+input the amount and image size of images you want to tile, and it outputs what rectangle it can be that fits all of that neatly, as well as the aspect ratio. if you set the image size to 1 width and height, you can calculate the squarest area that will have that amount of pixels exactly<br>
+the table is sortable if you click on the headers. click on division to sort the table by its value, which will be more square if its closer to 1.0<br>
+eventually ill add an option that calculates with 5 empty image slots but not now<br><br>
+
+image size<br>
+<input type="number" id="width2" value="20" min="1"> x <input type="number" id="height2" value="15" min="1"><br>
+amount of images<br>
+<input type="number" id="amt" value="12" min="2">
+
+<div class="box" style="height: 50vh; overflow-y: auto;">
+<table id="boxesout" class="box">
+<tr><th>images</th><th>resolution</th><th>ratio</th><th>division</th><!--<th>total pixels</th>--></tr>
+</table>
+</div>
+<button onclick="calc2(0)">calculate</button>
+
+</div>
+
+<div class="box"><h3>aspect ratio multiplier</h2>
+
+prints multipliers of an aspect ratio, or some resolution, up to a certain maximum. if you want cleaner numbers, attach 0 at the end of your ratio values, like the default value<br><br>
+
+ratio<br>
+<input type="number" id="width3" value="160" min="1"> : <input type="number" id="height3" value="90" min="1"><br>
+maximum width and height (inclusive)<br>
+<input type="number" id="width3max" value="3840" min="1"> x <input type="number" id="height3max" value="2160" min="1"> <!-- i dont have a 4k display its actually 1600x900 i just set the value to some arbitrarily high number that doesnt go out of control -->
+
+<div class="box" style="height: 50vh; overflow-y: auto;">
+<div style="column-count: 3;" id="multiout"></div>
+</div>
+<button onclick="calc3(0)">calculate</button>
+
+</div>
+
+</div></body>
+
+<script>
+
+amount=2
+
+function aspectratio(width, height) {
+widthlcd = parseInt(width)
+heightlcd = parseInt(height)
+//i have to convert what i thought was already supposed to be integers to integers otherwise it thinks 2 is a greater number than 10 and freaks out
+
+// ----- lowest common denominator -----
+while (widthlcd != heightlcd) {
+if (widthlcd > heightlcd) { widthlcd = widthlcd - heightlcd }
+else { heightlcd = heightlcd - widthlcd }
+}
+
+ratiox = width / widthlcd
+ratioy = height / widthlcd
+ratios = ratiox / ratioy
+
+return ratiox, ratioy, ratios
+}
+
+function calc1() {
+w1 = document.getElementById("width1").value
+h1 = document.getElementById("height1").value
+
+aspectratio(w1, h1)
+
+out = ''
+out = out + w1 + ' x ' + h1 + ' - ' + Math.round(ratiox) + ':' + Math.round(ratioy) + ' (' + ratios.toPrecision(3) + ')'
+
+document.getElementById("ratioout").innerHTML = out
+}
+
+// -------------------------------------------------------------
+
+function calc2(withspaces) {
+
+w2 = document.getElementById("width2").value
+h2 = document.getElementById("height2").value
+amount = document.getElementById("amt").value
+number = parseInt(amount)
+count = number
+out = '<tr><th onclick="sortTable(0)">images</th><th onclick="sortTable(1)">resolution</th><th onclick="sortTable(2)">ratio</th><th onclick="sortTable(3)">division</th></tr><tr>'
+width = parseInt(w2)
+height = parseInt(h2)
+
+while (count > 0) {
+//idk what i was doing here im just copying and retooling my python script
+    numberdivided = number/count
+    numberdiv = Math.floor(number/count) //i guess??
+    numbernumberdiv = number/numberdiv
+    numberdividedwidth = numberdivided * width
+    numbernumberdivheight = numbernumberdiv * height
+	
+//console.log(widthlcd, 'x', heightlcd)
+//console.log('count', count)
+//console.log('number', number)
+//console.log('numberdivided', numberdivided)
+//console.log('numberdiv', numberdiv)
+//console.log('numbernumberdiv', numbernumberdiv)
+//console.log('numberdividedwidth', numberdividedwidth)
+//console.log('numbernumberdivheight', numbernumberdivheight, '-------')
+    
+    //# ----- aspect ratio calculation ----- 
+    if (numberdivided == numberdiv) { //this makes sure there arent duplicate entries in the output
+        //# ----- trying to fix something ----- 
+        numberdividedwidthorig = numberdividedwidth
+        numbernumberdivheightorig = numbernumberdivheight
+    
+        //# ----- lowest common denominator ----- 
+        while (numberdividedwidth != numbernumberdivheight) {
+            if (numberdividedwidth > numbernumberdivheight) {
+                numberdividedwidth = numberdividedwidth - numbernumberdivheight}
+            else {
+                numbernumberdivheight = numbernumberdivheight - numberdividedwidth}}
+            
+        //# ----- resume aspect ratio calculation ----- 
+        whateverx = numberdividedwidthorig / numberdividedwidth
+        whatevery = numbernumberdivheightorig / numbernumberdivheight
+        
+        //# ----- calculates the ratio or whatever ----- 
+        finalnumber = whateverx/whatevery
+        if (finalnumber > 1) {
+            finalnumber = 1/finalnumber}
+        
+        //# ----- calculates amount of pixels alsi ----- not needed rn
+//        pixels=numberdividedwidthorig*numbernumberdivheightorig
+		
+//images
+out=out + '<td>' + numberdivided + ' x ' + numbernumberdiv + '</td>'
+//resolution
+out=out + '<td>' + numberdividedwidthorig + ' x ' + numbernumberdivheightorig + '</td>'
+//ratio
+out=out + '<td>' + whateverx + ':' + whatevery + '</td>'
+//ratio
+out=out + '<td>' + finalnumber.toPrecision(2) + '</td>'
+//pixels. not needed currently as i dont have a calculation for 5 empty squares
+//out=out + '<td>' + pixels + '</td>'
+//closing tr
+out = out + '</tr>'
+		}
+count = count-1
+}
+document.getElementById("boxesout").innerHTML = out
+}
+
+// -------------------------------------------------------------
+
+//i tried the sorttable.js thing but it initializes on document load and doesnt work here then
+// https://www.w3schools.com/howto/howto_js_sort_table.asp
+function sortTable(n) {
+  var table, rows, switching, i, x, y, shouldSwitch, dir, switchcount = 0;
+  table = document.getElementById("boxesout");
+  switching = true;
+  // Set the sorting direction to ascending:
+  dir = "asc";
+  /* Make a loop that will continue until
+  no switching has been done: */
+  while (switching) {
+    // Start by saying: no switching is done:
+    switching = false;
+    rows = table.rows;
+    /* Loop through all table rows (except the
+    first, which contains table headers): */
+    for (i = 1; i < (rows.length - 1); i++) {
+      // Start by saying there should be no switching:
+      shouldSwitch = false;
+      /* Get the two elements you want to compare,
+      one from current row and one from the next: */
+      x = rows[i].getElementsByTagName("TD")[n];
+      y = rows[i + 1].getElementsByTagName("TD")[n];
+      /* Check if the two rows should switch place,
+      based on the direction, asc or desc: */
+      if (dir == "asc") {
+        if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+          // If so, mark as a switch and break the loop:
+          shouldSwitch = true;
+          break;
+        }
+      } else if (dir == "desc") {
+        if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+          // If so, mark as a switch and break the loop:
+          shouldSwitch = true;
+          break;
+        }
+      }
+    }
+    if (shouldSwitch) {
+      /* If a switch has been marked, make the switch
+      and mark that a switch has been done: */
+      rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+      switching = true;
+      // Each time a switch is done, increase this count by 1:
+      switchcount ++;
+    } else {
+      /* If no switching has been done AND the direction is "asc",
+      set the direction to "desc" and run the while loop again. */
+      if (switchcount == 0 && dir == "asc") {
+        dir = "desc";
+        switching = true;
+      }
+    }
+  }
+}
+
+function calc3() {
+w3 = document.getElementById("width3").value
+h3 = document.getElementById("height3").value
+w3m = document.getElementById("width3max").value
+h3m = document.getElementById("height3max").value
+width = parseInt(w3)
+height = parseInt(h3)
+widthmax = parseInt(w3m)
+heightmax = parseInt(h3m)
+x=0
+widthx=0
+heightx=0
+out=''
+    while ((widthx<widthmax) & (heightx<heightmax)) {
+        x=x+1
+        widthx = width*x
+        heightx = height*x
+        out = out + widthx + 'x' + heightx + '<br>'
+		}
+document.getElementById("multiout").innerHTML = out
+}
+</script>
+</html>

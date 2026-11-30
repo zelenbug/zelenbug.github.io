@@ -29,7 +29,6 @@ details {border: 2px solid #3D505C; padding: 5px}
 These are encased between tildes ~like this~ and I think they're called tokens, according to the test locale and some other things. They're replaced with various values and other strings when the text is displayed in the game.
 <br>Tokens can also be used within another token to determine whether to use the correct singular or plural form of a word (for example, ~^p^badge_left^Alliance^Alliances~ uses ~badge-left~)
 <br>I found all of these by looking through all locale files with the regular expression ~.*?~
-<br>Todo: feb 19 locales
 
 <h2>General</h2>
 <table>
@@ -147,7 +146,7 @@ These are encased between tildes ~like this~ and I think they're called tokens, 
 <tr><td>~player_species~</td><td>Species of player, distinct from ~player_creature_name~ by appending "Empire" after the creature name, mostly used in space badges</td><td>For your fledgling efforts in galactic exploration, you have been recognized with the title of Commander of the <span class="h">~player_species~</span>.~p~Continue your progress to earn the title of Commodore.<br>Hooray for the <span class="h">~player_species~</span>!' That's what we might have sung, had you shown up in time to do anything. It's far too late now, of course.</td></tr>
 <tr><td>~player_title~</td><td>Space player title, i.e. Admiral or Omnipotent </td><td>Hello! We hope that <span class="h">~player_title~</span> will amuse us today.</td></tr>
 <tr><td>~play_photo_back~</td><td>Filepath of archived photo in Test Drive (My Documents\My Spore Creations\Pictures\Backup)</td><td>Your picture has been archived to: <span class="h">~play_photo_back~</span>.</td></tr>
-<tr><td>~prop_file:0x02ae0c7e!0xa6d1bc70~~tuning_int:0x05469bf8~</td><td>Only used together in an event log and cinematic for sanctuaries, refers to SpaceGame~!TerraformTuning to get the value for spaceTerraformZooSpecies. In theory this can be used to actually refer to anything in a prop or tuning file!</td><td>You have designated ~planet_name~ as a Wildlife Sanctuary. You can collect up to <span class="h">~prop_file:0x02ae0c7e!0xa6d1bc70~~tuning_int:0x05469bf8~</span> animals and place them to inhabit this planet in safety.<br>You have added ~creature_name~ to your wildlife sanctuary. The preserve has ~animal_count~ out of <span class="h">~prop_file:0x02ae0c7e!0xa6d1bc70~~tuning_int:0x05469bf8~</span> possible animals.</td></tr>
+<tr><td>~prop_file:0x02ae0c7e!0xa6d1bc70~~tuning_int:0x05469bf8~</td><td>Only used together in an event log and cinematic for sanctuaries, gets the value for spaceTerraformZooSpecies from SpaceGame~!TerraformTuning.prop, which is set to 30. In theory this can be used to actually refer to anything in a prop or tuning file!</td><td>You have designated ~planet_name~ as a Wildlife Sanctuary. You can collect up to <span class="h">~prop_file:0x02ae0c7e!0xa6d1bc70~~tuning_int:0x05469bf8~</span> animals and place them to inhabit this planet in safety.<br>You have added ~creature_name~ to your wildlife sanctuary. The preserve has ~animal_count~ out of <span class="h">~prop_file:0x02ae0c7e!0xa6d1bc70~~tuning_int:0x05469bf8~</span> possible animals.</td></tr>
 <tr><td>~purchase_offer_1~</td><td>Selectable money offer</td><td></td></tr>
 <tr><td>~purchase_offer_2~</td><td>Selectable money offer</td><td></td></tr>
 <tr><td>~purchase_offer_3~</td><td>Selectable money offer</td><td></td></tr>
@@ -518,6 +517,120 @@ These are encased between tildes ~like this~ and I think they're called tokens, 
 <tr><td>~UPDATE_SPORE~</td></tr>
 <tr><td>~UPDATING_TO_NEW_VERSION~</td></tr>
 <tr><td>~WAIT_DEAUTHORIZE~</td></tr>
+</table>
+
+<h2>February 19 2008 build-only strings</h2>
+
+This is the ones I could gather that aren't broken due to missing a tilde, or an extra tilde being placed somewhere
+<br>I don't have locale-specific strings for February 19 as the build doesn't seem to have any of the strings that change based on the plural of an item, all that isn't in en-us is additional typos and tokens that shouldn't have been translated (like ~SELECT_OPCJAS~)
+<table>
+<tr><th>Name</th><th>Usage</th></tr>
+<tr><td>~0~</td><td>Placeholder for server event messages, used alongside ~1~</td></tr>
+<tr><td>~2~</td><td>Used to define a Spore Guide image</td></tr>
+<tr><td>~ability~</td><td>Name of ability or, for some reason, name of creature or tribe member</td></tr>
+<tr><td>~amount_trg~</td><td>Various Tribal Stage amounts</td></tr>
+<tr><td>~amount~</td><td>Amounts for creature capabilities</td></tr>
+<tr><td>~b~</td><td>Typo of ~br~</td></tr>
+<tr><td>~month~/~day~/~year~</td><td>Used together in AssetBrowser.txt with comment SPUIAssetView.cpp</td></tr>
+<tr><td>~level~</td><td>Level of ability</td></tr>
+<tr><td>~npc0_name_nation~</td><td>Name of npc nation in civ_main_menu</td></tr>
+<tr><td>~originalSpecies~</td><td>Species of creature you're trying to impress, for strings that say what they think of your ability</td></tr>
+<tr><td>~player_species.~</td><td>Typo of ~player_species~</td></tr>
+<tr><td>~prop_file:0x02ae0c7e!0x86017d53~~tuning_int:0x0594a71c~</td><td>Used together in incoming_messages.txt, calls for the npcTributeAmount value in SpaceGame~!SpaceRelationship.prop, which is 2500 in this build</td></tr>
+<tr><td>~sue_for_peace_money~</td><td>Money that empires try to gift you to stop attacks</td></tr>
+<tr><td>~trg_speciesname~</td><td>Only used in tribal stage cinematic for the tribe that just formed, which I guess is also just your species here</td></tr>
+
+<tr><td>~mission_clue_cost_range_max~</td><td>Cost for travel to star that's in a range away from both landmarks</td></tr>
+<tr><td>~mission_clue_cost_range_min~</td><td>Cost for travel to star that's in a range away from both landmarks</td></tr>
+<tr><td>~mission_clue_landmark2~</td><td>Used alongside ~mission_clue_landmark1~, as opposed to retail using ~mission_clue_range_min~ to ~mission_clue_range_max~</td></tr>
+<tr><td>~mission_clue_planet_orbit_order~</td><td>Says what the number from the sun's orbit the planet is</td></tr>
+<tr><td>~mission_clue_planet_type~</td><td>Says what type the planet is</td></tr>
+<tr><td>~mission_clue_travel_cost~</td><td>Cost for travel to a certain star</td></tr>
+<tr><td>~mission_goal_crg~</td><td>Amount of seashells, rocks or sticks needed to upgrade creature nest</td></tr>
+<tr><td>~mission_multi_delivery_planet~</td><td>Planet for multi delivery mission, separate from the buyer planet</td></tr>
+<tr><td>~mission_multi_delivery~_item</td><td>Typo of ~mission_multi_delivery_item~</td></tr>
+<tr><td>~mission_target _planet~</td><td>Typo of ~mission_target_planet~</td></tr>
+<tr><td>~mission_target_commodity~</td><td>Probably meant to be ~mission_item~</td></tr>
+<tr><td>~mission_target_item~</td><td>Probably meant to be ~mission_item~</td></tr>
+<tr><td>~mission_target_planet!~</td><td>Typo of ~mission_target_planet~</td></tr>
+<tr><td>~mission_target_plant~</td><td>Actually a plant!</td></tr>
+<tr><td>~mission_target_start~</td><td>Typo of ~mission_target_star~</td></tr>
+<tr><td>~mission_target_system~</td><td>Probably meant to be ~mission_target_star~, only used in one line and is prefixed there with "the" so maybe they intended something like "[star name]" System?</td></tr>
+<tr><td>~mission_target_world~</td><td>Probably meant to be ~mission_target_planet~</td></tr>
+<tr><td>~mission_target~planet~</td><td>Typo of ~mission_target_planet~</td></tr>
+<tr><td>~misson_target_animal_species~</td><td>Typo of ~mission_target_animal_species~</td></tr>
+<tr><td>~misson_target_planet~</td><td>Typo of ~mission_target_planet~</td></tr>
+<tr><td>~misson_target_star~</td><td>Typo of ~mission_target_star~</td></tr>
+
+<tr><td>~guide:  -Bullet~</td><td>Spore Guide stuff, typo</td></tr>
+<tr><td>~guide: -Bbllet~</td><td>Spore Guide stuff, typo</td></tr>
+<tr><td>~guide: -Bullet~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image 0x05556b31!btn-csa-load-norm1.png 1 -image 0x05556b31!btn-csa-createnew-norm1.png 2~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x011c0bde!button-publish-norm.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x011c0bf5!button-saveto-norm.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!base.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!coat.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!complexityMeter.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!delete-creature.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide:  -h2~</td><td>Spore Guide stuff, typo</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!detail.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!DNA_helix.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!edit.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!paintadvpicker.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!paintlike.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!paintpicker.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!partialtheme.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!play-anim.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!play-babies.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!play-background.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!play-sendmail.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!publish.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!rotate.png ~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!rotate1.png ~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!theme.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!zoom.png ~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x05556b31!zoom1.png ~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d976e!edt_shop_button.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!arcd-buttn-norm.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!button_mode-build-norm.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!button_mode-play-over.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!csa-button-captureGIF-norm.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!csa-button-email-hl.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!csa-button-lib-norm.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!csa-trash-norm.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!csa_button-anim-norm.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!csa_button-baby-off.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!csa_button-bkgrd-hl.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!csa_button-lib-norm.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!csa_button-movie-hl.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left 0x100d977c!csa_button-photo-hl.png~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left-h1 0x100d977c!button_mode-build-norm.png 1~</td><td>Spore Guide stuff</td></tr>
+<tr><td>~guide: -image-left-h1 0x100d977c!button_mode-play-over.png~</td><td>Spore Guide stuff</td></tr>
+
+<tr><td>~CSA_COMPLETE_DETECTED~</td><td>Installation stuff</td></tr>
+<tr><td>~CSA_COMPLETE_WARN~</td><td>Installation stuff</td></tr>
+<tr><td>~CSA_INSTALL_SPORE_WARNING~</td><td>Installation stuff</td></tr>
+<tr><td>~CSA_TRIAL_WARN~</td><td>Installation stuff</td></tr>
+<tr><td>~CUSTOM_CSA_SETUP~</td><td>Installation stuff</td></tr>
+<tr><td>~FINGERPRINT~</td><td>Installation stuff</td></tr>
+<tr><td>~IDS_SQLSCRIPT_INSTALLING~</td><td>Installation stuff</td></tr>
+<tr><td>~IDS_SQLSCRIPT_UNINSTALLING~</td><td>Installation stuff</td></tr>
+<tr><td>~ID_STRING2~</td><td>Installation stuff</td></tr>
+<tr><td>~ID_STRING3~</td><td>Installation stuff</td></tr>
+<tr><td>~ID_STRING4~</td><td>Installation stuff</td></tr>
+<tr><td>~ID_STRING5~</td><td>Installation stuff</td></tr>
+<tr><td>~ID_STRING6~</td><td>Installation stuff</td></tr>
+<tr><td>~ID_STRING7~</td><td>Installation stuff</td></tr>
+<tr><td>~LAUNCH_CSA~</td><td>Installation stuff</td></tr>
+<tr><td>~NEW_STRING1~</td><td>Installation stuff</td></tr>
+<tr><td>~NEW_STRING2~</td><td>Installation stuff</td></tr>
+<tr><td>~RECOMMENDED_CSA_SETUP~</td><td>Installation stuff</td></tr>
+<tr><td>~RIGBLOCKS~</td><td>Installation stuff</td></tr>
+<tr><td>~RIGBLOCK_INSTALL_UNSUCCESSFUL~</td><td>Installation stuff</td></tr>
+<tr><td>~SPORE_CC_TRIAL~</td><td>Installation stuff</td></tr>
+<tr><td>~UNINSTALL_CSA~</td><td>Installation stuff</td></tr>
+<tr><td>~WELCOME_CSA_MESSAGE~</td><td>Installation stuff</td></tr>
+<tr><td>~WELCOME_CSA_TITLE~</td><td>Installation stuff</td></tr>
 </table>
 
 <h2>Locale-specific</h2>

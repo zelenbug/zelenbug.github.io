@@ -60,6 +60,23 @@ padding: 5px;
 border-radius: 5px;
 width: 220px
 }
+
+#inputcolors, #convertedcolors {
+display: inline-block;
+width: calc(50% - 10px);
+margin: 5px;
+height: 75vh;
+box-sizing: border-box;
+}
+
+#convertedcolors {
+border: 2px solid #3D505C;
+border-radius: 5px;
+overflow-y: auto;
+font-size: 14px;
+text-align: left;
+padding: 5px;
+}
 </style></head>
 
 <div id="main">
@@ -111,6 +128,18 @@ This will just convert a color hex to a float color value<br><br>
 <input id="hexinput" type="text" value="#6ECC66" oninput="inputcolorhex()" style="width: 60px;">
 </div><div style="display: inline-block">
 </div>
+
+<hr>
+
+Converts an entire bunch of paints to hexes, split by line. You can paste strings like this or that:
+
+<pre>	(0.24, 0.48, 0.43)
+	(1, 0.956863, 0.482353)
+	(1, 0.956863, 0.482353)
+</pre><pre>colorRGB paintMaterialDefaultColor1 (0.439, 0.314, 0.275)
+colorRGB paintMaterialDefaultColor2 (0.769, 0.827, 0.671)</pre>
+
+<textarea id="inputcolors" oninput="convertmany()"></textarea><div id="convertedcolors"></div>
 
 </div>
 
@@ -855,5 +884,42 @@ function inputcolorhex() {
   floatb = (newrgb.b / 255).toFixed(6)
   totalcolor = floatr + "," + floatg + "," + floatb
   document.getElementById("floatcolor").innerHTML = totalcolor
+}
+
+//i need a way to convert the darn building paint colors!!
+function convertmany() {
+inputted = document.getElementById("inputcolors").value;
+colorsoutput = ''
+
+//splits https://stackoverflow.com/questions/21711768/split-string-in-javascript-and-detect-line-break
+var separateLines = inputted.split(/\r?\n|\r|\n/g);
+
+//loops through every line in array
+for (i = 0; i < separateLines.length; i++) {
+
+//trims and removes parenthesis
+thatcolor = separateLines[i].trim()
+thatcolor = thatcolor.replace('(', '')
+thatcolor = thatcolor.replace(')', '')
+thatcolor = thatcolor.replace('colorRGB paintMaterialDefaultColor1 ', '')
+thatcolor = thatcolor.replace('colorRGB paintMaterialDefaultColor2 ', '')
+
+//copy of the above code
+colorarraymany = thatcolor.split(',');
+  
+redsplitmany = colorarraymany[0];
+greensplitmany = colorarraymany[1];
+bluesplitmany = colorarraymany[2];
+	
+redmultmany = redsplitmany*255;
+greenmultmany = greensplitmany*255;
+bluemultmany = bluesplitmany*255;
+
+resultmany = "#" + (1 << 24 | redmultmany << 16 | greenmultmany << 8 | bluemultmany).toString(16).slice(1)
+colorsoutput = colorsoutput + resultmany + '<br>'
+
+}
+//after the loop is done it just spits out the output
+document.getElementById("convertedcolors").innerHTML = colorsoutput.toString()
 }
 </script></html>
