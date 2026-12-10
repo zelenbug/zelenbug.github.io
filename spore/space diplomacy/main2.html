@@ -1,11 +1,11 @@
 <!DOCTYPE html><html><head>
-<title>Space diplomacy (Main)</title>
+<title>Spore comms dialogue (Main)</title>
 <link rel="stylesheet" href="style.css">
 </head><body>
 
 <div id="main">
 <div class="files">
-These are referenced from both locale/en-us/Text.package - locale~/space_diplomacy~.locale, and Spore_Game.package\space_conversations~\space_diplomacy~.cnv, as well as other files from this folder
+These are based on data from .cnv files in Spore_Game.package\space_conversations~, with referenced lines pulled from various en-us locale files.
 <br>The line breaks in the original locales were just "~<!--inserting this comment in here just so it doesnt end up being hit by find and replace-->p~", I retained the ones that were present at the end of a dialogue entry, which is why some will have empty line breaks.
 <br>I've retained some values and actions that I can't make sense of, but might be useful? However I excluded all the eventlog strings from the mission and event localization files.
 <br>I also kept the dialogue order the same for both the sets of dialogues and also the lines within them. If the order seems weird, that's on the original .cnv files.
@@ -16,7 +16,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <div id="spoiler" style="display: none;">
 <a href="main.html">Main page 1</a> | Main page 2 | <a href="civ.html">Civ</a> | <a href="missions.html">Missions page 1</a> | <a href="missions2.html">Missions page 2</a> | <a href="misc.html">Misc</a>
 <hr>
-<br>space_diplomacy~.cnv
+<br>space_conversation_main_menu.cnv
 <br>Page 1
 <br>- dialog <a href="main.html#mission_unavailable"                      >mission_unavailable</a>
 <br>- dialog <a href="main.html#trade_route_destroyed"                    >trade_route_destroyed</a>
@@ -83,7 +83,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 
 <div class="dialogs"><a href="main.html">Page 1</a> | Page 2</div>
 
-<div class="files"><h2>space_diplomacy~.cnv</h2>
+<div class="files"><h2>space_conversation_main_menu.cnv</h2>
 <div class="dialogs"><h3 id="first_colony_greetings">dialog first_colony_greetings</h3>value4 true
 <hr><!-- hr here-->
 <br>-emotion Happy
@@ -94,7 +94,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x00000122<br>Good day Captain! It appears you have made an excellent choice of planets to colonize.<br><br>Planet ~planet_name~ will be an excellent location to mine spice and establish a foothold in the galaxy.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x00000655<br>Congratulations, Colony of ~planet_name~! May our Empire continue to grow and prosper.</p>
 <br>
@@ -196,7 +196,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x000000E3<br>~purchase_offer_1~</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000000E4<br>Nevermind. I need some time to think about this.</p>
 <br>
@@ -290,7 +290,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x0000062D<br>We shall permit you to be our ally, as long as it suits us.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x00000141<br>Okay, well lemme ask you something else.</p>
 <p>0x00000142<br>Can I ask about something else?</p>
@@ -445,25 +445,25 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x00000300<br>Captain, it's imperative that we jumpstart our space exploration program by exploring more of the galaxy.<br><br>We know there are other aliens out there to make contact with. We know there are more solar systems and planets waiting to be discovered.<br><br>We are beginning to outgrow our homeworld of ~player_homeworld~, we should definitely see about finding other suitable planets to colonize.<br><br>There's so much to do. Are you ready to accept a mission?</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!teaching_explore_menu.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!teaching_explore_menu.cnv
 <br>require TeachingExploreMissionAvailable
 <br>
 <p>0x00000280<br>I want to explore the universe.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!teaching_expand_empire_menu.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!teaching_expand_empire_menu.cnv
 <br>require TeachingExpandMissionAvailable
 <br>
 <p>0x00000281<br>I want to expand our empire.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!teaching_other_empires_menu.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!teaching_other_empires_menu.cnv
 <br>require TeachingInteractMissionAvailable
 <br>
 <p>0x00000282<br>I want to interact with other alien races.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x00000284<br>Nothing for now.</p>
 <br>
@@ -508,7 +508,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x0000061B<br>Wha...? Oh... well OF COURSE you do! You finally realized that our vast superiority to your race made for an extremely awkward alliance! In fact, we were going to break the alliance with you first, earlier this morning! We just were busy... doing... stuff.<br><br>Fine! We don't need your alliance anyway. It's not like you were paying any dues or anything! There are hundreds of other races out there who would *love* to be in allegiance with us. Hahaha! The Grox needs nothing! Except maybe our CDs... and that red hooded sweater you also borrowed... and maybe the lava lamp in the bedroom... but other than that, we need NOTHING!<br><br>Now be gone from our sight!</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x00000135<br>Okay, well lemme ask you something else.</p>
 <p>0x00000136<br>Can I ask about something else?</p>
@@ -583,7 +583,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x00000166<br>We are unable to direct you towards that goal currently. It looks like it is not possible. Please come back.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x00000167<br>I have another question, then.</p>
 <hr class="shorthr">
@@ -646,7 +646,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x000001D5<br>Assistance confirmed. This ~player_creature_name~ is thanked for its contributions. End of transmission.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000001D6<br>Anytime.</p>
 <p>0x000001D7<br>You're very welcome.</p>
@@ -860,7 +860,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x00000492<br>We decline.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000000DA<br>Okay.</p>
 <br>
@@ -931,7 +931,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x00000171<br>These actions do not compute.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x00000551<br>On behalf of the Galactic Community, I welcome you to Space.</p>
 <br>
@@ -1098,7 +1098,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x0000031A<br>It's time to go to war with another empire.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!teaching_menu.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!teaching_menu.cnv
 <br>
 <p>0x0000031B<br>Nothing for now.</p>
 <br>
@@ -1111,7 +1111,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x00000176<br>Good Googly Moogly! These Grox are tough.<br><br>Captain, your bravery does not go unnoticed here.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x00000659<br>Bring it! I'm ready for more.</p>
 <br>
@@ -1156,7 +1156,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x00000321<br>It's time to go to war with another empire.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!teaching_menu.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!teaching_menu.cnv
 <br>
 <p>0x00000322<br>Nothing for now.</p>
 <br>
@@ -1173,9 +1173,9 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x000003A6<br>In the name of our alliance we will accept this, though we must inform ~player_title~ that no money could possibly improve our already-steadfast friendship.</p>
 <p>0x000003A7<br>This money is an embarrassment of riches. We accept it out of courtesy, but our relationship is already so close that it can scarcely be improved.</p>
 <hr class="shorthr">
-<br>text space_diplomacy~!0x000003A8<br> -emotion Angry -require Ecologist AttitudeAnnoyedOrWorse
+<br>-emotion Angry -require Ecologist AttitudeAnnoyedOrWorse
 <p>0x000003A8<br>Far from changing our minds, this tainted money will be used to advance our struggle against you!</p>
-<br>text space_diplomacy~!0x000003A9<br> -emotion Laugh -require Ecologist AttitudeAnnoyedOrWorse
+<br>-emotion Laugh -require Ecologist AttitudeAnnoyedOrWorse
 <p>0x000003A9<br>We laugh at your paltry attempts to alter our principles.</p>
 <br>-emotion Neutral -require Ecologist AttitudeCautiousOrBetter -exclude Alliance
 <p>0x000003AA<br>We thank you for this donation, though our friendship will not be affected in any way.</p>
@@ -1250,7 +1250,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x000003D3<br>We are Grox. Our goals do not change like prices in a market.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>exclude AtWar
 <br>
 <p>0x000003D4<br>Okay, well lemme ask you something else.</p>
@@ -1316,7 +1316,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x0000011E<br>What foolish mortal deigns to seek countenance with the all powerful and most extraordinary Grox? How dare you disgrace us with your meager and lackluster presence? We care not to breathe the self same air that you have poisoned with your noxious aura.<br><br>After I spend some time berating you, the expectation will be that you begin your exodus out of our system post haste. I feel the need to cleanse my very eyeball after having soiled my retina with the ghastly vision that is your form. Be gone oh foul and unsightly trespasser!<br><br>Don't let the gravitational pull of our planet hit you in the backside on your way out!</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x00000532<br>That's fascinating! Thank you for sharing.</p>
 <hr class="shorthr">
@@ -1334,7 +1334,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <p>0x00000173<br>Gadzooks! You really took a beating out there.<br><br>The Empire acknowledges your bravery.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x00000657<br>Bring it! I'm ready for more.</p>
 <br>

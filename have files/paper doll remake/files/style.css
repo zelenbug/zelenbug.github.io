@@ -38,7 +38,7 @@ color: white;
 .tabcontent {
 display: none;
 padding: 20px;
-width: 800px;
+width: 850px;
 height: 80vh;
 box-sizing: border-box;
 overflow: auto;
@@ -149,4 +149,10 @@ summary {cursor: pointer}
 margin: auto;
 visibility: visible;
 display: inline-block;
+}
+
+/* for clothing choices */
+.scrolly {
+overflow-y: auto;
+height: 42vh;
 }

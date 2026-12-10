@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head>
 <title>miscellaneous pages</title>
 <style>
-body { font: 16px trebuchet ms, sans-serif; background-color: #18222A; height: 100vh; margin: 0;}
+body { font: 16px trebuchet ms, sans-serif; background-color: #18222A; height: 100vh; margin: 0; overflow-y: hidden;}
 a { color: #00FFFF; text-decoration: none; }
 a:hover, a:focus {text-decoration: underline;}
 
@@ -22,7 +22,8 @@ text-align: center;
 
 .container {
 display: flex;
-height: calc(100vh - 4px); /* i cannot find a better way to fix the little gap that appears */
+/*height: calc(100vh - 4px);*/ /* i cannot find a better way to fix the little gap that appears */
+height: 100vh; /* found it!! overflow-y: hidden on the body element!! */
 align-items: stretch;
 box-sizing: border-box;
 }
@@ -32,8 +33,7 @@ box-sizing: border-box;
 <div class="container">
 
 <div class="scrolly">
-<div style="height: 8px"></div> <!-- spacing -->
-<b><a href="index.html">back to index</a></b>
+<b><a href="index.html" style="margin-top: 8px; display: block;">back to index</a></b>
 <hr>
 <a href="color selector.html" target="iframe">color selector test with default html colors<br><img src="files/colorselector.png"></a>
 <hr>

@@ -1,0 +1,13 @@
+key parent skinPaint_script~!TemplateBlockPaint.prop
+string16 description "BE_Wood_Plank_V_Crooked_01"
+string16 modelRigBlockAMTag "wood"
+float paintMaterialBumpiness 2
+float paintMaterialCol1BlendFactor 0.3
+float paintMaterialCol2BlendFactor 0.9
+colorRGB paintMaterialDefaultColor1 (0.773, 0.576, 0.318)
+colorRGB paintMaterialDefaultColor2 (0.125, 0.125, 0.125)
+key paintMaterialDiffuse be_wood_plank_v_crooked_01__diffuse.rw4
+float paintMaterialGlossiness 0.02
+key paintMaterialNMapSpec be_wood_plank_v_crooked_01__specBump.rw4
+float paintMaterialSpecExponent 40
+float paintMaterialSpecStrength 0.6

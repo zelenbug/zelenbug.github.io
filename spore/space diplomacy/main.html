@@ -1,11 +1,11 @@
 <!DOCTYPE html><html><head>
-<title>Space diplomacy (Main)</title>
+<title>Spore comms dialogue (Main)</title>
 <link rel="stylesheet" href="style.css">
 </head><body>
 
 <div id="main">
 <div class="files">
-These are referenced from both locale/en-us/Text.package - locale~/space_diplomacy~.locale, and Spore_Game.package\space_conversations~\space_diplomacy~.cnv, as well as other files from this folder
+These are based on data from .cnv files in Spore_Game.package\space_conversations~, with referenced lines pulled from various en-us locale files.
 <br>The line breaks in the original locales were just "~<!--inserting this comment in here just so it doesnt end up being hit by find and replace-->p~", I retained the ones that were present at the end of a dialogue entry, which is why some will have empty line breaks.
 <br>I've retained some values and actions that I can't make sense of, but might be useful? However I excluded all the eventlog strings from the mission and event localization files.
 <br>I also kept the dialogue order the same for both the sets of dialogues and also the lines within them. If the order seems weird, that's on the original .cnv files.
@@ -16,7 +16,7 @@ These are referenced from both locale/en-us/Text.package - locale~/space_diploma
 <div id="spoiler" style="display: none;">
 Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> | <a href="missions.html">Missions page 1</a> | <a href="missions2.html">Missions page 2</a> | <a href="misc.html">Misc</a>
 <hr>
-<br>space_diplomacy~.cnv
+<br>space_conversation_main_menu.cnv
 <br>Page 1
 <br>- dialog <a href="#mission_unavailable"                      >mission_unavailable</a>
 <br>- dialog <a href="#trade_route_destroyed"                    >trade_route_destroyed</a>
@@ -83,7 +83,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 
 <div class="dialogs">Page 1 | <a href="main2.html">Page 2</a></div>
 
-<div class="files"><h2>space_diplomacy~.cnv</h2>
+<div class="files"><h2>space_conversation_main_menu.cnv</h2>
 <div class="dialogs"><h3 id="mission_unavailable">dialog mission_unavailable</h3>
 <hr><!-- hr here-->
 <br>-emotion Neutral -require MySpecies
@@ -131,7 +131,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000651<br>We approve of your groveling, but we have no employment for you at present.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x0000015E<br>Okay, well lemme ask you something else.</p>
 <p>0x0000015F<br>Can I ask about something else?</p>
@@ -186,7 +186,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000002FF<br>The Grox do not care what you do. Your fate has already been decided.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x0000066A<br>Thank you for your understanding.</p>
 <br>
@@ -258,7 +258,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000004CF<br>Offer more money.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000002F9<br>I'd like to ask you something else...</p>
 <hr class="shorthr">
@@ -359,7 +359,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000001A6<br>We accept your offerings, Fuh... fuh... frrrii... does not compute.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>exclude AtWar
 <br>
 <p>0x0000039C<br>Okay, well lemme ask you something else.</p>
@@ -417,7 +417,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000480<br>Very well. We shall send our ships into the heart of your realm. For 'trade.'</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000000D8<br>I'm certain they'll be started shortly.</p>
 <br>
@@ -485,7 +485,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000004AE<br>The offer is inadequate. Try again.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000002F8<br>I'd like to ask you something else...</p>
 <hr class="shorthr">
@@ -634,7 +634,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000001F6<br>The situation has been resolved. This ~player_creature_name~ was not present at the appropriate time.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000001F7<br>I'm sorry. Next time I'll be quicker to act.</p>
 <p>0x000001F8<br>My apologies.</p>
@@ -738,25 +738,25 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000297<br>The ~race~ are a reasonable people. We reason that your species might soon be crushed beneath our military might.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!first_contact_friendly.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!first_contact_friendly.cnv
 <br>exclude AtWar
 <br>
 <p>0x00000000<br>I am from the ~player_creature_name~. I come in peace.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!first_contact_neutral.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!first_contact_neutral.cnv
 <br>exclude AtWar
 <br>
 <p>0x00000061<br>Behold! I am from the great and mighty planet ~player_homeworld~.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!first_contact_unfriendly.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!first_contact_unfriendly.cnv
 <br>exclude AtWar
 <br>
 <p>0x00000062<br>Call off your fighter before I blast it into pieces.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!war_peace_offering.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!war_peace_offering.cnv
 <br>require AtWar
 <br>exclude Grob
 <br>
@@ -968,7 +968,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x0000063F<br>We will not ally with one whose mission is incomplete.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!mission_info.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!mission_info.cnv
 <br>require HasMissionConversation
 <br>exclude AtWar
 <br>
@@ -987,7 +987,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000153<br>What can I do to show you my commitment?</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x00000154<br>Man, the universe is no picnic, sometimes.</p>
 <p>0x00000155<br>The universe. She is a cruel mistress.</p>
@@ -1200,7 +1200,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000006<br>The Grox will exterminate you.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>exclude AtWar
 <br>-exclude AttitudeFurious
 <p>0x0000006E<br>Greetings ~race~. A pleasure to see you.</p>
@@ -1224,7 +1224,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000073<br>Oops. Wrong number.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!war_peace_offering.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!war_peace_offering.cnv
 <br>require AtWar
 <br>exclude Grob
 <br>
@@ -1263,7 +1263,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000288<br>I'd like to paint planets.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!teaching_menu.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!teaching_menu.cnv
 <p>0x0000028A<br>Nothing for now.</p>
 <br>
 </div>
@@ -1385,7 +1385,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000110<br>Do you think your new powers are any match for The Grox? Prepare for termination.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>exclude AtWar
 <br>[-exclude Grob on all of these]
 <p>0x00000534<br>Greetings ~race~. A pleasure to see you.</p>
@@ -1405,7 +1405,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x0000053E<br>Oops. Wrong number.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!war_peace_offering.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!war_peace_offering.cnv
 <br>require AtWar
 <br>exclude Grob
 <br>
@@ -1448,11 +1448,11 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <br>-emotion Neutral -require Grob
 <p>0x0000042F<br>No. Stand by for further orders.</p>
 <hr class="shorthr">
-<br>text space_diplomacy~!0x000002F7<br>
+<br>
 <p>0x000002F7<br>goodbye</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000002F6<br>I understand. One more thing before I go...</p>
 <hr class="shorthr">
@@ -1511,22 +1511,22 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000118<br>Excited Scientists have created SETI device and equipped it on your spaceship. It is capable of locating other life forms living on distant planets, but you'll need to be in deep space to use it.<br><br>We are all fascinated that you made contact with an Alien race, albeit a deceased one, but there clearly must be more. These Grox sound interesting and perhaps a bit dangerous. We'll need to explore the riches of the galaxy and expand our empire to continue to invest in our burgeoning space program. Captain, we have many missions for you to take on for your people, colonizing, exploring, etc. What would you like to take on first?</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!teaching_explore_menu.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!teaching_explore_menu.cnv
 <br>
 <p>0x00000119<br>I want to explore the universe.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!teaching_expand_empire_menu.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!teaching_expand_empire_menu.cnv
 <br>
 <p>0x0000011A<br>I want to expand our empire.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!teaching_other_empires_menu.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!teaching_other_empires_menu.cnv
 <br>
 <p>0x0000011B<br>I want to interact with others in the universe.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x0000011C<br>Nothing for now.</p>
 <br>
@@ -1590,7 +1590,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000001FB<br>The Colony of the planet ~planet_name~ can always use your help Captain. Let's see if we have any missions that might interest you.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!teaching_menu.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!teaching_menu.cnv
 <br>require Homeworld
 <br>exclude HasAssignedMission
 <br>
@@ -1613,13 +1613,13 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000000AD<br>Teach me your ways so I can become like you.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!already_active_archetype_mission.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!already_active_archetype_mission.cnv
 <br>require Grob ArchetypeMissionAvailable HasActiveArchetypeMission [note odd requirements]
 <br>
 <p>0x000000B7<br>I'm training with someone else... but I think I'd rather be like you.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!mission_info.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!mission_info.cnv
 <br>require HasMissionConversation
 <br>exclude AtWar
 <br>
@@ -1714,7 +1714,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000004A4<br>Your proposal has no interest for us.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000000DD<br>Okay, maybe when I have fewer trade routes.</p>
 <br>
@@ -1752,7 +1752,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000001B7<br>STATUS REPORT: Contact made.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x0000065D<br>Hmmm, maybe I will go to the center of the galaxy.</p>
 <br>
@@ -1868,7 +1868,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000178<br>Your request is granted. Our ship is on its way.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000002F5<br>Excellent. That's very helpful.</p>
 <br>
@@ -1979,7 +1979,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000105<br>~small_gift_amount~</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x00000106<br>Nevermind. I changed my mind.</p>
 <br>
@@ -2115,13 +2115,13 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000000EB<br>Speak, if you think you can aid our objectives.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!philosophy.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!philosophy.cnv
 <br>
 <p>0x00000323<br>Tell me about your philosophy...</p>
 <p>0x00000324<br>I'd like to know about your race...</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!give_gift_menu.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!give_gift_menu.cnv
 <br>exclude MySpecies AtWar
 <br>
 <p>0x000000A6<br>Please accept our gift so we can be friends.</p>
@@ -2147,14 +2147,14 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000000A9<br>I'd like you to attack someone for me.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!request_attack_declined_busy.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!request_attack_declined_busy.cnv
 <br>require Alliance UnderAttack
 <br>exclude PlayerSaveEmpire
 <br>
 <p>0x000000AA<br>I'd like you to attack someone for me.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!trade_route_purchase.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!trade_route_purchase.cnv
 <br>require TradeCaptureComplete
 <br>exclude PlayerSaveEmpire
 <br>
@@ -2188,7 +2188,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x000000B6<br>This alliance is no longer beneficial for the people of ~player_homeworld~.</p>
 <hr class="shorthr">
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000000B8<br>I had something else to talk about.</p>
 <br>
@@ -2224,7 +2224,7 @@ Main page 1 | <a href="main2.html">Main page 2</a> | <a href="civ.html">Civ</a> 
 <p>0x00000587<br>To follow the Philosophy of Force, ~player_species~ must show commitment. ~player_species~ must first cancel all other training. Do this and return.</p>
 <hr><!-- hr here-->
 <br>response
-<br>action kCnvCommEvent~ space_diplomacy~!default.cnv
+<br>action kCnvCommEvent~ space_conversation_main_menu!default.cnv
 <br>
 <p>0x000000C3<br>I understand. One more thing before I go...</p>
 <hr class="shorthr">

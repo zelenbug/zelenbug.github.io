@@ -12,6 +12,10 @@ a:hover { text-decoration: underline; }
 min-width: 1140px;
 margin: 0 auto;
 white-space: normal;
+/* thanks to Dan Q https://forum.melonland.net/index.php?topic=6367.msg61880#msg61880 */
+height: 100vh;
+display: grid;
+grid-template-rows: 68px 1fr;
 }
 
 .partcontainer {
@@ -114,10 +118,10 @@ hr { height: 1px; border-width: 0; background-color: #4598B9b0 }
 iframe {
 width: 100%;
 border: none;
-height: calc(100vh - 71px); /* making sure it fits, though it still cuts off a little at the bottom */
+height: 100%;
 }
 
-.tab {background: linear-gradient(#3C5767 48%, #273642 52%, #19222A);}
+.tab {background: linear-gradient(#3C5767 48%, #273642 52%, #19222A); height: 68px;}
 
 .tabbutton {
 display: inline-block;

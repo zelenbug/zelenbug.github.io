@@ -207,3 +207,7 @@ function fitcyan() {
 document.getElementById("codeinput").value = 'a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a'
 loadfit()
 }
+function fit4() {
+document.getElementById("codeinput").value = '69,25,370,314,100,95,70,300,300,0,100,100,66,25,350,70,23,360,41,35,50,0,120,55,65,55,355,325,75,75,54,110,165,0,60,125,0,56,106,65,55,355,0,100,100,none,url("files/1_womanidk_1.png"),none,none,none,none,none,none,url("files/3_womanidk_0.png"),url("files/3_womanidk_1.png"),none,none,url("files/4_womanidk_0.png"),url("files/4_womanidk_1.png"),url("files/4_womanidk_2.png"),none,none,url("files/5_fit6_1.png"),none,none'
+loadfit()
+}
