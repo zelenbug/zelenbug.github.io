@@ -14,6 +14,7 @@ margin: 0 auto;
 white-space: normal;
 /* thanks to Dan Q https://forum.melonland.net/index.php?topic=6367.msg61880#msg61880 */
 height: 100vh;
+height: 100dvh; /* from the same thread */
 display: grid;
 grid-template-rows: 68px 1fr;
 }
@@ -289,8 +290,19 @@ margin: 5px 0 5px 0
 .themepaints {border-collapse: collapse;}
 .themepaints td, .themepaints th {border: 1px solid #4598B9b0; padding: 4px 6px}
 .themepaints th, .themepaints tr:hover {background-color: #203A4A}
+.scrolly {max-height: 85vh; overflow-y: auto; width: calc(100% + 20px);} /* clunky width to fit scroll bar */
+.conttable {padding-right: 11px;} /* also for scroll bar */
 
 summary {cursor: pointer; display: inline-block; padding: 3px; color: black;}
+
+.nav {
+background-color: #082B39f0;
+border: 1px solid #366E96a8;
+border-radius: 3px;
+padding: 10px;
+padding-left: 20px;
+display: inline-block;
+}
 
 /* -------------------------------------------- */
 
@@ -395,7 +407,7 @@ summary {cursor: pointer; display: inline-block; padding: 3px; color: black;}
 
 .fedetails        {background-image: url(buttons/fe_detail_1.png); background-size: 75%}
 .fedetails:hover  {background-image: url(buttons/fe_detail_2.png);}
-.fedetails:active {background-image: url(buttons/fe_detail_3.png);}
+.fedetails:active {background-image: url(buttons/fe_detail_1.png);}
 
 .fruit        {background-image: url(buttons/fe_fruit_1.png); background-size: 75%}
 .fruit:hover  {background-image: url(buttons/fe_fruit_2.png);}
