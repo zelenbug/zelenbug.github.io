@@ -1,11 +1,9 @@
 key parent skinPaint_script~!TemplateBlockPaint.prop
-string16 description "BE_zany_35"
-string16 modelRigBlockAMTag "zany"
+string16 description "BE_Basic_Brick_Large_01"
+string16 modelRigBlockAMTag "brick"
 float paintMaterialCol1BlendFactor 0.65
 float paintMaterialCol2BlendFactor 0.8
-colorRGB paintMaterialDefaultColor1 (0.4, 0.988, 0.663)
-colorRGB paintMaterialDefaultColor2 (1, 0.537, 0.831)
-key paintMaterialDiffuse be_zany_35__diffuse.rw4
-float paintMaterialInvBumpiness 0.6
-key paintMaterialNMapSpec be_zany_35__specBump.rw4
-float paintMaterialSpecExponent 200
+key paintMaterialDiffuse be_basic_brick_large_01__diffuse.rw4
+float paintMaterialInvBumpiness 0.325
+key paintMaterialNMapSpec be_basic_brick_large_01__specBump.rw4
+float paintMaterialSpecExponent 100

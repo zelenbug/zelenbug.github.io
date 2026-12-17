@@ -4,12 +4,13 @@
 body {font: 16px trebuchet ms, sans-serif;}
 
 .draggydiv {
-  position: absolute;
-  background-repeat: no-repeat;
-  width: 200px;
-  height: 200px;
+position: absolute;
+background-repeat: no-repeat;
+width: 200px;
+height: 200px;
 }
 .draggydiv:hover {animation: hoverimg 3s infinite}
+.draggydiv:active {animation: none} /* unsure about this ? */
 
 .upload {width: 250px}
 .resizer {width: 50px;}
@@ -37,68 +38,70 @@ hr { height: 2px; border-width: 0; background-color: #8F8F9D }
 <button onclick="spoiler()" style="z-index: 500; position: relative;">open/close image selection</button>
 <div id="spoiler">
 
-selection has the image in the top left. dragging and dropping images onto uploaders from file explorer works! <a href="index.html">back to index</a><hr>
+lets you upload and drag any image around! dragging and dropping images onto uploaders from file explorer also works! <a href="index.html">back to index</a><br>
+sources for gifs that you can use: <a href="https://gifcities.org" target="_blank">gifcities</a>, <a href="https://pixelsea.neocities.org" target="_blank">pixel sea</a>, <a href="https://www.animatedimages.org" target="_blank">animatedimages.org</a>
+<hr>
 <table><tr><td>select image to upload</td><td>width/height</td><td>tile</td><td>resize
 </td></tr><tr><td>
-<input type="file" class="upload file-uploader1" name="upload image 1" accept ="image/*" onchange="upload1()"></td><td>
-<input type="number" value="200" id="width1" class="resizer" oninput="setsize1()"> x
-<input type="number" value="200" id="height1" class="resizer" oninput="setsize1()"></td><td>
-<input type="checkbox" id="tile1" onclick="tilepic1()"></td><td>
-<input type="checkbox" id="resize1" onclick="resizepic1()"> bottom layer
+<input type="file" class="upload file-uploader1" name="upload image 1" accept ="image/*" onchange="upload(1)"></td><td>
+<input type="number" value="200" id="width1" class="resizer" oninput="setsize(1)"> x
+<input type="number" value="200" id="height1" class="resizer" oninput="setsize(1)"></td><td>
+<input type="checkbox" id="tile1" onclick="tilepic(1)"></td><td>
+<input type="checkbox" id="resize1" onclick="resizepic(1)"> bottom layer
 </td></tr><tr><td>
-<input type="file" class="upload file-uploader2" name="upload image 2" accept ="image/*" onchange="upload2()"></td><td>
-<input type="number" value="200" id="width2" class="resizer" oninput="setsize2()"> x
-<input type="number" value="200" id="height2" class="resizer" oninput="setsize2()"></td><td>
-<input type="checkbox" id="tile2" onclick="tilepic2()"></td><td>
-<input type="checkbox" id="resize2" onclick="resizepic2()">
+<input type="file" class="upload file-uploader2" name="upload image 2" accept ="image/*" onchange="upload(2)"></td><td>
+<input type="number" value="200" id="width2" class="resizer" oninput="setsize(2)"> x
+<input type="number" value="200" id="height2" class="resizer" oninput="setsize(2)"></td><td>
+<input type="checkbox" id="tile2" onclick="tilepic(2)"></td><td>
+<input type="checkbox" id="resize2" onclick="resizepic(2)">
 </td></tr><tr><td>
-<input type="file" class="upload file-uploader3" name="upload image 3" accept ="image/*" onchange="upload3()"></td><td>
-<input type="number" value="200" id="width3" class="resizer" oninput="setsize3()"> x
-<input type="number" value="200" id="height3" class="resizer" oninput="setsize3()"></td><td>
-<input type="checkbox" id="tile3" onclick="tilepic3()"></td><td>
-<input type="checkbox" id="resize3" onclick="resizepic3()">
+<input type="file" class="upload file-uploader3" name="upload image 3" accept ="image/*" onchange="upload(3)"></td><td>
+<input type="number" value="200" id="width3" class="resizer" oninput="setsize(3)"> x
+<input type="number" value="200" id="height3" class="resizer" oninput="setsize(3)"></td><td>
+<input type="checkbox" id="tile3" onclick="tilepic(3)"></td><td>
+<input type="checkbox" id="resize3" onclick="resizepic(3)">
 </td></tr><tr><td>
-<input type="file" class="upload file-uploader4" name="upload image 4" accept ="image/*" onchange="upload4()"></td><td>
-<input type="number" value="200" id="width4" class="resizer" oninput="setsize4()"> x
-<input type="number" value="200" id="height4" class="resizer" oninput="setsize4()"></td><td>
-<input type="checkbox" id="tile4" onclick="tilepic4()"></td><td>
-<input type="checkbox" id="resize4" onclick="resizepic4()">
+<input type="file" class="upload file-uploader4" name="upload image 4" accept ="image/*" onchange="upload(4)"></td><td>
+<input type="number" value="200" id="width4" class="resizer" oninput="setsize(4)"> x
+<input type="number" value="200" id="height4" class="resizer" oninput="setsize(4)"></td><td>
+<input type="checkbox" id="tile4" onclick="tilepic(4)"></td><td>
+<input type="checkbox" id="resize4" onclick="resizepic(4)">
 </td></tr><tr><td>
-<input type="file" class="upload file-uploader5" name="upload image 5" accept ="image/*" onchange="upload5()"></td><td>
-<input type="number" value="200" id="width5" class="resizer" oninput="setsize5()"> x
-<input type="number" value="200" id="height5" class="resizer" oninput="setsize5()"></td><td>
-<input type="checkbox" id="tile5" onclick="tilepic5()"></td><td>
-<input type="checkbox" id="resize5" onclick="resizepic5()">
+<input type="file" class="upload file-uploader5" name="upload image 5" accept ="image/*" onchange="upload(5)"></td><td>
+<input type="number" value="200" id="width5" class="resizer" oninput="setsize(5)"> x
+<input type="number" value="200" id="height5" class="resizer" oninput="setsize(5)"></td><td>
+<input type="checkbox" id="tile5" onclick="tilepic(5)"></td><td>
+<input type="checkbox" id="resize5" onclick="resizepic(5)">
 </td></tr><tr><td>
-<input type="file" class="upload file-uploader6" name="upload image 6" accept ="image/*" onchange="upload6()"></td><td>
-<input type="number" value="200" id="width6" class="resizer" oninput="setsize6()"> x
-<input type="number" value="200" id="height6" class="resizer" oninput="setsize6()"></td><td>
-<input type="checkbox" id="tile6" onclick="tilepic6()"></td><td>
-<input type="checkbox" id="resize6" onclick="resizepic6()">
+<input type="file" class="upload file-uploader6" name="upload image 6" accept ="image/*" onchange="upload(6)"></td><td>
+<input type="number" value="200" id="width6" class="resizer" oninput="setsize(6)"> x
+<input type="number" value="200" id="height6" class="resizer" oninput="setsize(6)"></td><td>
+<input type="checkbox" id="tile6" onclick="tilepic(6)"></td><td>
+<input type="checkbox" id="resize6" onclick="resizepic(6)">
 </td></tr><tr><td>
-<input type="file" class="upload file-uploader7" name="upload image 7" accept ="image/*" onchange="upload7()"></td><td>
-<input type="number" value="200" id="width7" class="resizer" oninput="setsize7()"> x
-<input type="number" value="200" id="height7" class="resizer" oninput="setsize7()"></td><td>
-<input type="checkbox" id="tile7" onclick="tilepic7()"></td><td>
-<input type="checkbox" id="resize7" onclick="resizepic7()">
+<input type="file" class="upload file-uploader7" name="upload image 7" accept ="image/*" onchange="upload(7)"></td><td>
+<input type="number" value="200" id="width7" class="resizer" oninput="setsize(7)"> x
+<input type="number" value="200" id="height7" class="resizer" oninput="setsize(7)"></td><td>
+<input type="checkbox" id="tile7" onclick="tilepic(7)"></td><td>
+<input type="checkbox" id="resize7" onclick="resizepic(7)">
 </td></tr><tr><td>
-<input type="file" class="upload file-uploader8" name="upload image 8" accept ="image/*" onchange="upload8()"></td><td>
-<input type="number" value="200" id="width8" class="resizer" oninput="setsize8()"> x
-<input type="number" value="200" id="height8" class="resizer" oninput="setsize8()"></td><td>
-<input type="checkbox" id="tile8" onclick="tilepic8()"></td><td>
-<input type="checkbox" id="resize8" onclick="resizepic8()">
+<input type="file" class="upload file-uploader8" name="upload image 8" accept ="image/*" onchange="upload(8)"></td><td>
+<input type="number" value="200" id="width8" class="resizer" oninput="setsize(8)"> x
+<input type="number" value="200" id="height8" class="resizer" oninput="setsize(8)"></td><td>
+<input type="checkbox" id="tile8" onclick="tilepic(8)"></td><td>
+<input type="checkbox" id="resize8" onclick="resizepic(8)">
 </td></tr><tr><td>
-<input type="file" class="upload file-uploader9" name="upload image 9" accept ="image/*" onchange="upload9()"></td><td>
-<input type="number" value="200" id="width9" class="resizer" oninput="setsize9()"> x
-<input type="number" value="200" id="height9" class="resizer" oninput="setsize9()"></td><td>
-<input type="checkbox" id="tile9" onclick="tilepic9()"></td><td>
-<input type="checkbox" id="resize9" onclick="resizepic9()">
+<input type="file" class="upload file-uploader9" name="upload image 9" accept ="image/*" onchange="upload(9)"></td><td>
+<input type="number" value="200" id="width9" class="resizer" oninput="setsize(9)"> x
+<input type="number" value="200" id="height9" class="resizer" oninput="setsize(9)"></td><td>
+<input type="checkbox" id="tile9" onclick="tilepic(9)"></td><td>
+<input type="checkbox" id="resize9" onclick="resizepic(9)">
 </td></tr><tr><td>
-<input type="file" class="upload file-uploader10" name="upload image 10" accept ="image/*" onchange="upload10()"></td><td>
-<input type="number" value="200" id="width10" class="resizer" oninput="setsize10()"> x
-<input type="number" value="200" id="height10" class="resizer" oninput="setsize10()"></td><td>
-<input type="checkbox" id="tile10" onclick="tilepic10()"></td><td>
-<input type="checkbox" id="resize10" onclick="resizepic10()"> top layer
+<input type="file" class="upload file-uploader10" name="upload image 10" accept ="image/*" onchange="upload(10)"></td><td>
+<input type="number" value="200" id="width10" class="resizer" oninput="setsize(10)"> x
+<input type="number" value="200" id="height10" class="resizer" oninput="setsize(10)"></td><td>
+<input type="checkbox" id="tile10" onclick="tilepic(10)"></td><td>
+<input type="checkbox" id="resize10" onclick="resizepic(10)"> top layer
 </td></tr></table>
 
 </div>
@@ -141,13 +144,7 @@ dragElement(document.getElementById("draggablediv10"));
 
 function dragElement(elmnt) {
   var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
-  if (document.getElementById(elmnt.id + "header")) {
-    // if present, the header is where you move the DIV from:
-    document.getElementById(elmnt.id + "header").onmousedown = dragMouseDown;
-  } else {
-    // otherwise, move the DIV from anywhere inside the DIV:
     elmnt.onmousedown = dragMouseDown;
-  }
 
   function dragMouseDown(e) {
     e = e || window.event;
@@ -180,196 +177,49 @@ function dragElement(elmnt) {
   }
 }
 
-
+//UPDATE 2026.12.15 CLEANED UP THE HORRIBLE REDUNDANT CODE!! eventally i should be able to update the code so you could add more than 10 images to upload and drag around!! once i figure out how creating elements works
 
 // https://dev.to/mirzaleka/upload-the-image-with-a-preview-using-html-css-javascript-53cb
 
-function upload1() {
-const fileUploadInput = document.querySelector('.file-uploader1');
-const uploadimage = fileUploadInput.files[0];
-const fileReader = new FileReader();
+function upload(number) {
+//the way it works is it gets the number when the function is called, which corresponds to the ids of the relevant elements, so it just works off those
+queryid = '.file-uploader' + number
+draggyid = 'draggablediv' + number
+
+fileUploadInput = document.querySelector(queryid);
+uploadimage = fileUploadInput.files[0];
+fileReader = new FileReader();
 fileReader.readAsDataURL(uploadimage);
 
 fileReader.onload = (fileReaderEvent) => {
-const picturething = document.getElementById("draggablediv1");
-picturething.style.backgroundImage = `url(${fileReaderEvent.target.result})`;
-
-}
-
-//trying to resize it & failed
-
-//const imagewidth = fileReader.naturalWidth
-//const imageheight = fileReader.naturalHeight
-//console.log(imageheight); 
-//console.log(imagewidth); 
-//
-//document.getElementById("draggablediv1").style.width = imagewidth+"px";
-//document.getElementById("draggablediv1").style.height = imageheight+"px";
-
-}
-
-//im so sorry
-
-function upload2() {
-const fileUploadInput = document.querySelector('.file-uploader2');
-const uploadimage = fileUploadInput.files[0];
-const fileReader = new FileReader();
-fileReader.readAsDataURL(uploadimage);
-fileReader.onload = (fileReaderEvent) => {
-const picturething = document.getElementById("draggablediv2");
+picturething = document.getElementById(draggyid);
 picturething.style.backgroundImage = `url(${fileReaderEvent.target.result})`;
 }}
 
-function upload3() {
-const fileUploadInput = document.querySelector('.file-uploader3');
-const uploadimage = fileUploadInput.files[0];
-const fileReader = new FileReader();
-fileReader.readAsDataURL(uploadimage);
-fileReader.onload = (fileReaderEvent) => {
-const picturething = document.getElementById("draggablediv3");
-picturething.style.backgroundImage = `url(${fileReaderEvent.target.result})`;
-}}
+//image width/height, tiling, resizing
 
-function upload4() {
-const fileUploadInput = document.querySelector('.file-uploader4');
-const uploadimage = fileUploadInput.files[0];
-const fileReader = new FileReader();
-fileReader.readAsDataURL(uploadimage);
-fileReader.onload = (fileReaderEvent) => {
-const picturething = document.getElementById("draggablediv4");
-picturething.style.backgroundImage = `url(${fileReaderEvent.target.result})`;
-}}
-
-function upload5() {
-const fileUploadInput = document.querySelector('.file-uploader5');
-const uploadimage = fileUploadInput.files[0];
-const fileReader = new FileReader();
-fileReader.readAsDataURL(uploadimage);
-fileReader.onload = (fileReaderEvent) => {
-const picturething = document.getElementById("draggablediv5");
-picturething.style.backgroundImage = `url(${fileReaderEvent.target.result})`;
-}}
-
-function upload6() {
-const fileUploadInput = document.querySelector('.file-uploader6');
-const uploadimage = fileUploadInput.files[0];
-const fileReader = new FileReader();
-fileReader.readAsDataURL(uploadimage);
-fileReader.onload = (fileReaderEvent) => {
-const picturething = document.getElementById("draggablediv6");
-picturething.style.backgroundImage = `url(${fileReaderEvent.target.result})`;
-}}
-
-function upload7() {
-const fileUploadInput = document.querySelector('.file-uploader7');
-const uploadimage = fileUploadInput.files[0];
-const fileReader = new FileReader();
-fileReader.readAsDataURL(uploadimage);
-fileReader.onload = (fileReaderEvent) => {
-const picturething = document.getElementById("draggablediv7");
-picturething.style.backgroundImage = `url(${fileReaderEvent.target.result})`;
-}}
-
-function upload8() {
-const fileUploadInput = document.querySelector('.file-uploader8');
-const uploadimage = fileUploadInput.files[0];
-const fileReader = new FileReader();
-fileReader.readAsDataURL(uploadimage);
-fileReader.onload = (fileReaderEvent) => {
-const picturething = document.getElementById("draggablediv8");
-picturething.style.backgroundImage = `url(${fileReaderEvent.target.result})`;
-}}
-
-function upload9() {
-const fileUploadInput = document.querySelector('.file-uploader9');
-const uploadimage = fileUploadInput.files[0];
-const fileReader = new FileReader();
-fileReader.readAsDataURL(uploadimage);
-fileReader.onload = (fileReaderEvent) => {
-const picturething = document.getElementById("draggablediv9");
-picturething.style.backgroundImage = `url(${fileReaderEvent.target.result})`;
-}}
-
-function upload10() {
-const fileUploadInput = document.querySelector('.file-uploader10');
-const uploadimage = fileUploadInput.files[0];
-const fileReader = new FileReader();
-fileReader.readAsDataURL(uploadimage);
-fileReader.onload = (fileReaderEvent) => {
-const picturething = document.getElementById("draggablediv10");
-picturething.style.backgroundImage = `url(${fileReaderEvent.target.result})`;
-}}
-
-//and i have to do this yet again!! but this does allow me to set size for each image manually
-
-function setsize1() {
-imgwidth = document.getElementById("width1").value + 'px';
-imgheight = document.getElementById("height1").value + 'px';
-document.getElementById("draggablediv1").style.width = imgwidth;
-document.getElementById("draggablediv1").style.height = imgheight;
+function setsize(number) {
+widthid = 'width' + number
+heightid = 'height' + number
+draggyid = 'draggablediv' + number
+imgwidth = document.getElementById(widthid).value + 'px';
+imgheight = document.getElementById(heightid).value + 'px';
+document.getElementById(draggyid).style.width = imgwidth;
+document.getElementById(draggyid).style.height = imgheight;
 }
-
-function setsize2() {
-imgwidth = document.getElementById("width2").value + 'px';
-imgheight = document.getElementById("height2").value + 'px';
-document.getElementById("draggablediv2").style.width = imgwidth;
-document.getElementById("draggablediv2").style.height = imgheight;
+function tilepic(number) {
+tileid = 'tile' + number
+draggyid = 'draggablediv' + number
+if (document.getElementById(tileid).checked)
+{document.getElementById(draggyid).style.backgroundRepeat='repeat'} else
+{document.getElementById(draggyid).style.backgroundRepeat='no-repeat'}
 }
-
-function setsize3() {
-imgwidth = document.getElementById("width3").value + 'px';
-imgheight = document.getElementById("height3").value + 'px';
-document.getElementById("draggablediv3").style.width = imgwidth;
-document.getElementById("draggablediv3").style.height = imgheight;
-}
-
-function setsize4() {
-imgwidth = document.getElementById("width4").value + 'px';
-imgheight = document.getElementById("height4").value + 'px';
-document.getElementById("draggablediv4").style.width = imgwidth;
-document.getElementById("draggablediv4").style.height = imgheight;
-}
-
-function setsize5() {
-imgwidth = document.getElementById("width5").value + 'px';
-imgheight = document.getElementById("height5").value + 'px';
-document.getElementById("draggablediv5").style.width = imgwidth;
-document.getElementById("draggablediv5").style.height = imgheight;
-}
-
-function setsize6() {
-imgwidth = document.getElementById("width6").value + 'px';
-imgheight = document.getElementById("height6").value + 'px';
-document.getElementById("draggablediv6").style.width = imgwidth;
-document.getElementById("draggablediv6").style.height = imgheight;
-}
-
-function setsize7() {
-imgwidth = document.getElementById("width7").value + 'px';
-imgheight = document.getElementById("height7").value + 'px';
-document.getElementById("draggablediv7").style.width = imgwidth;
-document.getElementById("draggablediv7").style.height = imgheight;
-}
-
-function setsize8() {
-imgwidth = document.getElementById("width8").value + 'px';
-imgheight = document.getElementById("height8").value + 'px';
-document.getElementById("draggablediv8").style.width = imgwidth;
-document.getElementById("draggablediv8").style.height = imgheight;
-}
-
-function setsize9() {
-imgwidth = document.getElementById("width9").value + 'px';
-imgheight = document.getElementById("height9").value + 'px';
-document.getElementById("draggablediv9").style.width = imgwidth;
-document.getElementById("draggablediv9").style.height = imgheight;
-}
-
-function setsize10() {
-imgwidth = document.getElementById("width10").value + 'px';
-imgheight = document.getElementById("height10").value + 'px';
-document.getElementById("draggablediv10").style.width = imgwidth;
-document.getElementById("draggablediv10").style.height = imgheight;
+function resizepic(number) {
+resizeid = 'resize' + number
+draggyid = 'draggablediv' + number
+if (document.getElementById(resizeid).checked)
+{document.getElementById(draggyid).style.backgroundSize='contain'} else
+{document.getElementById(draggyid).style.backgroundSize='auto'}
 }
 
 // source https://www.bloggersentral.com/2009/12/create-show-hide-or-peek-boo.html i got this before it became ai riddled to hell jesus christ
@@ -378,109 +228,5 @@ if (document.getElementById('spoiler') .style.visibility=='hidden')
 {document.getElementById('spoiler') .style.visibility='visible'}
 else
 {document.getElementById('spoiler') .style.visibility='hidden'}
-}
-
-// now for image tiling. also partly edited from the above code
-function tilepic1() {
-if (document.getElementById('tile1').checked)
-{document.getElementById('draggablediv1').style.backgroundRepeat='repeat'} else
-{document.getElementById('draggablediv1').style.backgroundRepeat='no-repeat'}
-}
-function tilepic2() {
-if (document.getElementById('tile2').checked)
-{document.getElementById('draggablediv2').style.backgroundRepeat='repeat'} else
-{document.getElementById('draggablediv2').style.backgroundRepeat='no-repeat'}
-}
-function tilepic3() {
-if (document.getElementById('tile3').checked)
-{document.getElementById('draggablediv3').style.backgroundRepeat='repeat'} else
-{document.getElementById('draggablediv3').style.backgroundRepeat='no-repeat'}
-}
-function tilepic4() {
-if (document.getElementById('tile4').checked)
-{document.getElementById('draggablediv4').style.backgroundRepeat='repeat'} else
-{document.getElementById('draggablediv4').style.backgroundRepeat='no-repeat'}
-}
-function tilepic5() {
-if (document.getElementById('tile5').checked)
-{document.getElementById('draggablediv5').style.backgroundRepeat='repeat'} else
-{document.getElementById('draggablediv5').style.backgroundRepeat='no-repeat'}
-}
-function tilepic6() {
-if (document.getElementById('tile6').checked)
-{document.getElementById('draggablediv6').style.backgroundRepeat='repeat'} else
-{document.getElementById('draggablediv6').style.backgroundRepeat='no-repeat'}
-}
-function tilepic7() {
-if (document.getElementById('tile7').checked)
-{document.getElementById('draggablediv7').style.backgroundRepeat='repeat'} else
-{document.getElementById('draggablediv7').style.backgroundRepeat='no-repeat'}
-}
-function tilepic8() {
-if (document.getElementById('tile8').checked)
-{document.getElementById('draggablediv8').style.backgroundRepeat='repeat'} else
-{document.getElementById('draggablediv8').style.backgroundRepeat='no-repeat'}
-}
-function tilepic9() {
-if (document.getElementById('tile9').checked)
-{document.getElementById('draggablediv9').style.backgroundRepeat='repeat'} else
-{document.getElementById('draggablediv9').style.backgroundRepeat='no-repeat'}
-}
-function tilepic10() {
-if (document.getElementById('tile10').checked)
-{document.getElementById('draggablediv10').style.backgroundRepeat='repeat'} else
-{document.getElementById('draggablediv10').style.backgroundRepeat='no-repeat'}
-}
-
-// same but for image size
-function resizepic1() {
-if (document.getElementById('resize1').checked)
-{document.getElementById('draggablediv1').style.backgroundSize='contain'} else
-{document.getElementById('draggablediv1').style.backgroundSize='auto'}
-}
-function resizepic2() {
-if (document.getElementById('resize2').checked)
-{document.getElementById('draggablediv2').style.backgroundSize='contain'} else
-{document.getElementById('draggablediv2').style.backgroundSize='auto'}
-}
-function resizepic3() {
-if (document.getElementById('resize3').checked)
-{document.getElementById('draggablediv3').style.backgroundSize='contain'} else
-{document.getElementById('draggablediv3').style.backgroundSize='auto'}
-}
-function resizepic4() {
-if (document.getElementById('resize4').checked)
-{document.getElementById('draggablediv4').style.backgroundSize='contain'} else
-{document.getElementById('draggablediv4').style.backgroundSize='auto'}
-}
-function resizepic5() {
-if (document.getElementById('resize5').checked)
-{document.getElementById('draggablediv5').style.backgroundSize='contain'} else
-{document.getElementById('draggablediv5').style.backgroundSize='auto'}
-}
-function resizepic6() {
-if (document.getElementById('resize6').checked)
-{document.getElementById('draggablediv6').style.backgroundSize='contain'} else
-{document.getElementById('draggablediv6').style.backgroundSize='auto'}
-}
-function resizepic7() {
-if (document.getElementById('resize7').checked)
-{document.getElementById('draggablediv7').style.backgroundSize='contain'} else
-{document.getElementById('draggablediv7').style.backgroundSize='auto'}
-}
-function resizepic8() {
-if (document.getElementById('resize8').checked)
-{document.getElementById('draggablediv8').style.backgroundSize='contain'} else
-{document.getElementById('draggablediv8').style.backgroundSize='auto'}
-}
-function resizepic9() {
-if (document.getElementById('resize9').checked)
-{document.getElementById('draggablediv9').style.backgroundSize='contain'} else
-{document.getElementById('draggablediv9').style.backgroundSize='auto'}
-}
-function resizepic10() {
-if (document.getElementById('resize10').checked)
-{document.getElementById('draggablediv10').style.backgroundSize='contain'} else
-{document.getElementById('draggablediv10').style.backgroundSize='auto'}
 }
 </script></html>
