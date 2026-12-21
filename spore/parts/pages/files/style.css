@@ -257,7 +257,8 @@ width: 30px;
 height: 15px;
 float: right;
 border-radius: 4px;
-background-color: var(--c) /* did this because for every color swatch block it takes less space to use --c: #808080 than background-color: #808080 */
+background-color: var(--c); /* did this because for every color swatch block it takes less space to use --c: #808080 than background-color: #808080 */
+box-shadow: inset 1px 1px 0 #ffffff80, inset -1px -1px 0 #00000080;
 }
 .themecolor { height: 30px; top: -15px; position: relative; }
 
@@ -508,6 +509,10 @@ display: inline-block;
 .vehicles        {background-image: url(buttons/CIP_butn-section-vhcl-norm.png);}
 .vehicles:hover  {background-image: url(buttons/CIP_butn-section-vhcl-hl.png);}
 .vehicles:active {background-image: url(buttons/CIP_butn-section-vhcl-norm.png);}
+
+.matpaint        {background-image: url(buttons/button-pntByNmbr-norm.png);}
+.matpaint:hover  {background-image: url(buttons/button-pntByNmbr-hl.png);}
+.matpaint:active {background-image: url(buttons/button-pntByNmbr-act.png);}
 
 /* to copy
 

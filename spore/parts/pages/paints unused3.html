@@ -6,16 +6,32 @@
 <h1>Unused block paints</h1>
 
 <div class="normalwrap">Work in progress!!
-The majority of these still have leftover textures. Thumbnails are diffuse textures colored accordingly with the blend factors, if they don't have colors then I use blue and red for color 1 and 2 respectively<br><br>
+The majority of these still have leftover textures. Thumbnails are diffuse textures colored accordingly with the blend factors, if they don't have colors then I use blue and red for color 1 and 2 respectively. These might be colored inaccurate to how the game tints them, I've been using a gradient for the alpha channel, but it seems like the game might make separate color "layers" from the alpha channel and layer them on top of one another, which has a somewhat different result. I'll update the images later
+
+<details><summary>Current texture editing process</summary><ol class="nav">
+Using Paint.NET, this is done across multiple textures in a single file so I only need to make files for each of the blend mode combinations and then just rip from them. This isn't shown on the images on here yet!!! other than identity_paint I guess
+<li>Take the diffuse texture</li>
+<li>Split the alpha and the color channels</li>
+<li>Make a new layer for color 1 and make its transparency a multiplication of that color's blend factor by 255</li>
+<li>Do the same for color 2; color 1 is on a higher-placed layer than color 2</li>
+<li>Pick the color 1 and 2 for a paint if it's set (just fill in the area of the texture with a solid color), if it's unset then just use the default blue for layer 1 and default orange for layer 2</li>
+<li>Use alpha mask (you can do this with several plugins) on both the color 1 and color 2 layers</li>
+<li>Flip alpha on color 1 (the black areas in the alpha is where color 1 goes)</li>
+<li>Take the specBump texture</li>
+<li>Remove its transparency, so we just discard the specular</li>
+<li>Make it greyscale (BoltBait's Black and White+, set Paint.NET method, and Brightness to -15)</li>
+<li>Set the greyscaled bump layer to overlay blend mode</li>
+</ol></details><br>
+
 Colors, used paints and descriptions come from the skinPaint_script~ files. Colors shown are as converted from floats with my color value converters, and might be ever so slightly off from their actual ingame color<br><br>
-I think what defines a paint only using one color is the blend factor on one of the colors being set to 0<br>
+I think what defines a paint only using one color is the blend factor on one of the colors being set to 0 (here this only applies to BE_Simple_01 and BE_Simple_05). Unset blend factors seem to default to 0.5<br>
 Color 1 is actually still visible in these instances! If you hold alt and click a part colored with one of these paints, the shade of grey to the left of the default paint color will change to the color 1 color<br><br>
-Unset colors can still be changed if the paint is selected in the editor
+Unset colors can still be changed if the paint is selected in the editor (like with Cheat Engine), otherwise they seem to default to whatever the last used default colors were<br><br>
 <hr>
 
 This one may be used?? It uses white.rw4 for the diffuse texture and Black.rw4 for the specbump<br>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>identity_paint<hr>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/identity_paint.png"><br>identity_paint<hr>
 <span class="miscinfo">"Identity"</span></div>
 <b>Color 1:</b> -<br><span class="miscinfo">
 <b>Blend factor:</b> 0.5</span><br>
@@ -283,7 +299,7 @@ Others that are certainly unused<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Brick_Large_01<hr>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_Brick_Large_01.png"><br>BE_Basic_Brick_Large_01<hr>
 <span class="miscinfo">"BE_Basic_Brick_Large_01"</span></div>
 <b>Color 1:</b> -<br><span class="miscinfo">
 <b>Blend factor:</b> 0.65</span><br>
@@ -294,81 +310,146 @@ Others that are certainly unused<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Brick_Large_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_Brick_Large_02.png"><br>BE_Basic_Brick_Large_02<hr>
+<span class="miscinfo">"BE_Basic_Brick_Large_02"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "brick"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Brick_Large_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_Brick_Large_03.png"><br>BE_Basic_Brick_Large_03<hr>
+<span class="miscinfo">"BE_Basic_Brick_Large_03"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "brick"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Brick_Large_04<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_Brick_Large_04.png"><br>BE_Basic_Brick_Large_04<hr>
+<span class="miscinfo">"BE_Basic_Brick_Large_04"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "brick"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Brick_Small_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_Brick_Small_03.png"><br>BE_Basic_Brick_Small_03<hr>
+<span class="miscinfo">"BE_Basic_Brick_Small_03"</span></div>
+<b>Color 1:</b> (0.722, 0.576, 0.514) <div class="color" style="--c: #b89383"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> (0.38, 0.09, 0.122) <div class="color" style="--c: #61171f"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "brick"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_burlap_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_burlap_01.png"><br>BE_basic_burlap_01<hr>
+<span class="miscinfo">"BE_basic_burlap_01"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "fabric"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_leaf_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_leaf_01.png"><br>BE_basic_leaf_01<hr>
+<span class="miscinfo">"BE_basic_leaf_01"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "organic"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_leaf_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_leaf_02.png"><br>BE_basic_leaf_02<hr>
+<span class="miscinfo">"BE_basic_leaf_02"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "organic"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_leaf_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
-<b>Parent:</b> TemplateBlockPaint
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_leaf_03.png"><br>BE_basic_leaf_03<hr>
+<span class="miscinfo">"BE_basic_leaf_02"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "organic"<br>
+<b>Parent:</b> TemplateBlockPaint<br>This paint is actually completely identical to BE_basic_leaf_02 for whatever reason, including the texture, but it does have its own that isn't referenced, so this is the texture that's shown here
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Pebble_Stone_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_Pebble_Stone_02.png"><br>BE_Basic_Pebble_Stone_02<hr>
+<span class="miscinfo">"BE_Basic_Pebble_Stone_02"</span></div>
+<b>Color 1:</b> (0.706, 0.761, 0.58) <div class="color" style="--c: #b4c294"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> (0.675, 0.898, 0.996) <div class="color" style="--c: #ace5fe"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
 <div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Pebble_Stone_05<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<span class="miscinfo">"BE_Basic_Pebble_Stone_05"</span></div>
+<b>Color 1:</b> (0.439, 0.314, 0.275) <div class="color" style="--c: #705046"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> (0.769, 0.827, 0.671) <div class="color" style="--c: #c4d3ab"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Pebble_Stone_06<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_Pebble_Stone_06.png"><br>BE_Basic_Pebble_Stone_06<hr>
+<span class="miscinfo">" BE_Basic_Pebble_Stone_06"</span></div>
+<b>Color 1:</b> (0.706, 0.761, 0.58) <div class="color" style="--c: #b4c294"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> (0.675, 0.898, 0.996) <div class="color" style="--c: #ace5fe"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Pebble_Stone_07<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_Pebble_Stone_07.png"><br>BE_Basic_Pebble_Stone_07<hr>
+<span class="miscinfo">"BE_Basic_Pebble_Stone_07"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Pebble_Stone_08<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_Pebble_Stone_08.png"><br>BE_Basic_Pebble_Stone_08<hr>
+<span class="miscinfo">"BE_Basic_Pebble_Stone_08"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
@@ -395,321 +476,586 @@ INFO FROM PYTHON SCRIPT double click this line and replace</div>
 <br>Textures are not present in the game files, meant to use be_basic_pebble_stone_large_02__diffuse and be_basic_pebble_stone_large_02__specBump
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Pebble_Stone_Small_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_Pebble_Stone_Small_01.png"><br>BE_Basic_Pebble_Stone_Small_01<hr>
+<span class="miscinfo">"BE_Basic_Pebble_Stone_Small_01"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_01.png"><br>BE_basic_plain_wood_01<hr>
+<span class="miscinfo">"BE_basic_plain_wood_01"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_02.png"><br>BE_basic_plain_wood_02<hr>
+<span class="miscinfo">"BE_basic_plain_wood_02"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_03.png"><br>BE_basic_plain_wood_03<hr>
+<span class="miscinfo">"BE_basic_plain_wood_03"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_04<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_04.png"><br>BE_basic_plain_wood_04<hr>
+<span class="miscinfo">"BE_basic_plain_wood_04"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_05<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_05.png"><br>BE_basic_plain_wood_05<hr>
+<span class="miscinfo">"BE_basic_plain_wood_05"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_06<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_06.png"><br>BE_basic_plain_wood_06<hr>
+<span class="miscinfo">"BE_basic_plain_wood_06"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_07<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_07.png"><br>BE_basic_plain_wood_07<hr>
+<span class="miscinfo">"BE_basic_plain_wood_07"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_08<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_08.png"><br>BE_basic_plain_wood_08<hr>
+<span class="miscinfo">"BE_basic_plain_wood_08"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_09<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_09.png"><br>BE_basic_plain_wood_09<hr>
+<span class="miscinfo">"BE_basic_plain_wood_09"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_10<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_10.png"><br>BE_basic_plain_wood_10<hr>
+<span class="miscinfo">"BE_basic_plain_wood_10"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_12<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_12.png"><br>BE_basic_plain_wood_12<hr>
+<span class="miscinfo">"BE_basic_plain_wood_12"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
+<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently
+</span></div></div>
 
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_13.png"><br>BE_basic_plain_wood_13<hr>
+<span class="miscinfo">"BE_basic_plain_wood_13"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
+<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently
+</span></div></div>
+
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_14.png"><br>BE_basic_plain_wood_14<hr>
+<span class="miscinfo">"BE_basic_plain_wood_14"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
+<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently
+</span></div></div>
+
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_15.png"><br>BE_basic_plain_wood_15<hr>
+<span class="miscinfo">"BE_basic_plain_wood_15"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
+<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently
+</span></div></div>
+
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_shake_01.png"><br>BE_Basic_shake_01<hr>
+<span class="miscinfo">"BE_Basic_shake_01"</span></div>
+<b>Color 1:</b> (0.098, 0.161, 0.212) <div class="color" style="--c: #192936"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> (0.298, 0.541, 0.835) <div class="color" style="--c: #4c8ad5"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "shake"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_13<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_shake_02.png"><br>BE_Basic_shake_02<hr>
+<span class="miscinfo">"BE_Basic_shake_02"</span></div>
+<b>Color 1:</b> (0.212, 0.098, 0.18) <div class="color" style="--c: #36192e"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> (0.722, 0.49, 0.635) <div class="color" style="--c: #b87da2"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "shake"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_14<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
-<b>Parent:</b> TemplateBlockPaint
-</span></div></div>
-
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_plain_wood_15<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
-<b>Parent:</b> TemplateBlockPaint
-</span></div></div>
-
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_shake_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
-<b>Parent:</b> TemplateBlockPaint
-</span></div></div>
-
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_shake_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
-<b>Parent:</b> TemplateBlockPaint
-</span></div></div>
-
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_shake_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_shake_03.png"><br>BE_Basic_shake_03<hr>
+<span class="miscinfo">"BE_Basic_shake_03"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "shake"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
 <div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_stucco_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<span class="miscinfo">"BE_basic_stucco_03"</span></div>
+<b>Color 1:</b> (0.11, 0.18, 0.231) <div class="color" style="--c: #1c2e3b"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> (0.565, 0.729, 0.745) <div class="color" style="--c: #90babe"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
 <div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_stucco_04<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<span class="miscinfo">"BE_basic_stucco_04"</span></div>
+<b>Color 1:</b> (0.333, 0.22, 0.196) <div class="color" style="--c: #553832"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> (0.89, 0.682, 0.165) <div class="color" style="--c: #e3ae2a"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_stucco_05<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_stucco_05.png"><br>BE_basic_stucco_05<hr>
+<span class="miscinfo">"BE_basic_stucco_05"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_stucco_07<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_stucco_07.png"><br>BE_basic_stucco_07<hr>
+<span class="miscinfo">"BE_basic_stucco_07"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_stucco_08<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_stucco_08.png"><br>BE_basic_stucco_08<hr>
+<span class="miscinfo">"BE_basic_stucco_08"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_thatching_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_thatching_01.png"><br>BE_basic_thatching_01<hr>
+<span class="miscinfo">"BE_basic_thatching_01"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "thatching"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_thatching_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_thatching_02.png"><br>BE_basic_thatching_02<hr>
+<span class="miscinfo">"BE_basic_thatching_02"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "thatching"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_thatching_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_thatching_03.png"><br>BE_basic_thatching_03<hr>
+<span class="miscinfo">"BE_basic_thatching_03"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "thatching"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_thatching_04<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_thatching_04.png"><br>BE_basic_thatching_04<hr>
+<span class="miscinfo">"BE_basic_thatching_04"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "thatching"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_thatching_05<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_thatching_05.png"><br>BE_basic_thatching_05<hr>
+<span class="miscinfo">"BE_basic_thatching_05"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "thatching"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_wood_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_wood_01.png"><br>BE_basic_wood_01<hr>
+<span class="miscinfo">"BE_basic_wood_01"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_wood_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_wood_02.png"><br>BE_basic_wood_02<hr>
+<span class="miscinfo">"BE_basic_wood_02"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_wood_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_wood_03.png"><br>BE_basic_wood_03<hr>
+<span class="miscinfo">"BE_basic_wood_03"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_wood_04<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_wood_04.png"><br>BE_basic_wood_04<hr>
+<span class="miscinfo">"BE_basic_wood_04"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_wood_05<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_wood_05.png"><br>BE_basic_wood_05<hr>
+<span class="miscinfo">"BE_basic_wood_05"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_wood_06<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_wood_06.png"><br>BE_basic_wood_06<hr>
+<span class="miscinfo">"BE_basic_wood_06"</span></div>
+<b>Color 1:</b> (0.176, 0.188, 0.094) <div class="color" style="--c: #2d3018"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.1</span><br>
+<b>Color 2:</b> (0.529, 0.761, 0.631) <div class="color" style="--c: #87c2a1"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_brick_Stone_wall_08<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_brick_Stone_wall_08.png"><br>BE_brick_Stone_wall_08<hr>
+<span class="miscinfo">"BE_brick_Stone_wall_08"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_brutalist_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_brutalist_01.png"><br>BE_brutalist_01<hr>
+<span class="miscinfo">"Brutalist 01"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "brutal"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_brutalist_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_brutalist_02.png"><br>BE_brutalist_02<hr>
+<span class="miscinfo">"Brutalist 02"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "brutal"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Concrete_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Concrete_01.png"><br>BE_Concrete_01<hr>
+<span class="miscinfo">"Concrete 01"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco|stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Concrete_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Concrete_02.png"><br>BE_Concrete_02<hr>
+<span class="miscinfo">"Concrete 02"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco|stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Concrete_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Concrete_03.png"><br>BE_Concrete_03<hr>
+<span class="miscinfo">"Concrete 03"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco|stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Concrete_04<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Concrete_04.png"><br>BE_Concrete_04<hr>
+<span class="miscinfo">"Concrete 04"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco|stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Concrete_05<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Concrete_05.png"><br>BE_Concrete_05<hr>
+<span class="miscinfo">"Concrete 05"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco|stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Concrete_06<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Concrete_06.png"><br>BE_Concrete_06<hr>
+<span class="miscinfo">"Concrete 06"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco|stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Concrete_07<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Concrete_07.png"><br>BE_Concrete_07<hr>
+<span class="miscinfo">"Concrete 07"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco|stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_concrete_trim_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_concrete_trim_03.png"><br>BE_concrete_trim_03<hr>
+<span class="miscinfo">" BE_concrete_trim_03"</span></div>
+<b>Color 1:</b> (0.184, 0.118, 0.122) <div class="color" style="--c: #2f1e1f"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> (0.643, 0.863, 0.737) <div class="color" style="--c: #a4dcbc"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "stucco|stone"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Facets_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Facets_01.png"><br>BE_Facets_01<hr>
+<span class="miscinfo">"Facets 01"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "facet"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Facets_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Facets_02.png"><br>BE_Facets_02<hr>
+<span class="miscinfo">"Facets 02"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "facet"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Facets_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Facets_03.png"><br>BE_Facets_03<hr>
+<span class="miscinfo">"Facets 03"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "facet"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Facets_04<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Facets_04.png"><br>BE_Facets_04<hr>
+<span class="miscinfo">"Facets 04"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "facet"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_giftwrap_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_giftwrap_01.png"><br>BE_giftwrap_01<hr>
+<span class="miscinfo">"Giftwrap 01"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "giftwrap"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_giftwrap_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_giftwrap_02.png"><br>BE_giftwrap_02<hr>
+<span class="miscinfo">"Giftwrap 02"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "giftwrap"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_giftwrap_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_giftwrap_03.png"><br>BE_giftwrap_03<hr>
+<span class="miscinfo">"Giftwrap 03"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "giftwrap"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_giftwrap_04<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_giftwrap_04.png"><br>BE_giftwrap_04<hr>
+<span class="miscinfo">"Giftwrap 04"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "giftwrap"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
@@ -807,7 +1153,7 @@ INFO FROM PYTHON SCRIPT double click this line and replace</div>
 <br>Textures are not present in the game files, meant to use be_rivets_01__diffuse and be_rivets_01__specBump
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_roof_01<hr>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_roof_01.png"><br>BE_roof_01<hr>
 <span class="miscinfo">"Roof 01"</span></div>
 <b>Color 1:</b> -<br><span class="miscinfo">
 <b>Blend factor:</b> 0.65</span><br>
@@ -890,7 +1236,7 @@ INFO FROM PYTHON SCRIPT double click this line and replace</div>
 <br>Textures are not present in the game files, meant to use be_roof_07__diffuse and be_roof_07__specBump
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Round_Pebble_Stone_02_Large_01<hr>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Round_Pebble_Stone_02_Large_01.png"><br>BE_Round_Pebble_Stone_02_Large_01<hr>
 <span class="miscinfo">"BE_Round_Pebble_Stone_02_Large_01"</span></div>
 <b>Color 1:</b> -<br><span class="miscinfo">
 <b>Blend factor:</b> 0.65</span><br>
@@ -901,32 +1247,8 @@ INFO FROM PYTHON SCRIPT double click this line and replace</div>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Simple_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
-<b>Parent:</b> TemplateBlockPaint
-</span></div></div>
-
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Simple_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
-<b>Parent:</b> TemplateBlockPaint
-</span></div></div>
-
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Simple_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
-<b>Parent:</b> TemplateBlockPaint
-</span></div></div>
-
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Simple_04<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
-<b>Parent:</b> TemplateBlockPaint
-</span></div></div>
-
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Simple_05<hr>
-<span class="miscinfo">"Simple 05"</span></div>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Simple_01.png"><br>BE_Simple_01<hr>
+<span class="miscinfo">"Simple 01"</span></div>
 <b>Color 1:</b> (0.25, 0.25, 0.25) <div class="color" style="--c: #404040"></div><br><span class="miscinfo">
 <b>Blend factor:</b> 1</span><br>
 <b>Color 2:</b> (0, 0, 0) <div class="color" style="--c: #000000"></div><br><span class="miscinfo">
@@ -936,7 +1258,51 @@ INFO FROM PYTHON SCRIPT double click this line and replace</div>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_stonewall_01<hr>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Simple_02.png"><br>BE_Simple_02<hr>
+<span class="miscinfo">"Simple 02"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.85</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.85</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "simple"<br>
+<b>Parent:</b> TemplateBlockPaint
+</span></div></div>
+
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Simple_02.png"><br>BE_Simple_03<hr>
+<span class="miscinfo">"Simple 03"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.85</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.85</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "simple"<br>
+<b>Parent:</b> TemplateBlockPaint<br>Technically has a unique texture, it's identical to the one for BE_Simple_02
+</span></div></div>
+
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Simple_02.png"><br>BE_Simple_04<hr>
+<span class="miscinfo">"Simple 04"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.85</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.85</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "simple"<br>
+<b>Parent:</b> TemplateBlockPaint<br>Technically has a unique texture, it's identical to the one for BE_Simple_02
+</span></div></div>
+
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Simple_01.png"><br>BE_Simple_05<hr>
+<span class="miscinfo">"Simple 05"</span></div>
+<b>Color 1:</b> (0.25, 0.25, 0.25) <div class="color" style="--c: #404040"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 1</span><br>
+<b>Color 2:</b> (0, 0, 0) <div class="color" style="--c: #000000"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "simple"<br>
+<b>Parent:</b> TemplateBlockPaint<br>Technically has a unique texture from BE_Simple_01 with a bit of noise in the uncolored portion, but it gets completely covered up by the tint it seems. It also has a slightly different normal map, but they're practically identical, so I'm using the same image here
+</span></div></div>
+
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_stonewall_01.png"><br>BE_stonewall_01<hr>
 <span class="miscinfo">"Stonewall 01"</span></div>
 <b>Color 1:</b> -<br><span class="miscinfo">
 <b>Blend factor:</b> 0.65</span><br>
@@ -1019,219 +1385,399 @@ INFO FROM PYTHON SCRIPT double click this line and replace</div>
 <br>Textures are not present in the game files, meant to use be_stonewall_07__diffuse and be_stonewall_07__specBump
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_01.png"><br>BE_tech_01<hr>
+<span class="miscinfo">"BE_Tech_01"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_02.png"><br>BE_tech_02<hr>
+<span class="miscinfo">"BE_Tech_02"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_03.png"><br>BE_tech_03<hr>
+<span class="miscinfo">"BE_Tech_03"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_04<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_04.png"><br>BE_tech_04<hr>
+<span class="miscinfo">"BE_Tech_04"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_05<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_05.png"><br>BE_tech_05<hr>
+<span class="miscinfo">"BE_Tech_05"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_07<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_07.png"><br>BE_tech_07<hr>
+<span class="miscinfo">"BE_Tech_07"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_08<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_08.png"><br>BE_tech_08<hr>
+<span class="miscinfo">"BE_Tech_08"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_09<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_09.png"><br>BE_tech_09<hr>
+<span class="miscinfo">"BE_Tech_09"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_10<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_10.png"><br>BE_tech_10<hr>
+<span class="miscinfo">"BE_Tech_10"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_11<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_11.png"><br>BE_tech_11<hr>
+<span class="miscinfo">"BE_Tech_11"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_12<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_12.png"><br>BE_tech_12<hr>
+<span class="miscinfo">"BE_Tech_12"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_13<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_13.png"><br>BE_tech_13<hr>
+<span class="miscinfo">"BE_Tech_13"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_14<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_14.png"><br>BE_tech_14<hr>
+<span class="miscinfo">"BE_Tech_14"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_15<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_15.png"><br>BE_tech_15<hr>
+<span class="miscinfo">"BE_Tech_15"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_tech_16<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_tech_16.png"><br>BE_tech_16<hr>
+<span class="miscinfo">"BE_Tech_16"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_21<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_21.png"><br>BE_Tech_21<hr>
+<span class="miscinfo">"BE_Tech_21"</span></div>
+<b>Color 1:</b> (0.675, 0.518, 0.745) <div class="color" style="--c: #ac84be"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> (0.471, 0.918, 0.965) <div class="color" style="--c: #78eaf6"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_22<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_22.png"><br>BE_Tech_22<hr>
+<span class="miscinfo">"BE_Tech_22"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_23<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_23.png"><br>BE_Tech_23<hr>
+<span class="miscinfo">"BE_Tech_23"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_24<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_24.png"><br>BE_Tech_24<hr>
+<span class="miscinfo">"BE_Tech_24"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_26<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_26.png"><br>BE_Tech_26<hr>
+<span class="miscinfo">"BE_Tech_26"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_27<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_27.png"><br>BE_Tech_27<hr>
+<span class="miscinfo">"BE_Tech_27"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_28<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_28.png"><br>BE_Tech_28<hr>
+<span class="miscinfo">"BE_Tech_28"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_41<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_41.png"><br>BE_Tech_41<hr>
+<span class="miscinfo">"BE_Tech_41"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_47<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_47.png"><br>BE_Tech_47<hr>
+<span class="miscinfo">"BE_Tech_47"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
 <div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_50<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<span class="miscinfo">"BE_Tech_50"</span></div>
+<b>Color 1:</b> (0.063, 0.239, 0.31) <div class="color" style="--c: #103d4f"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> (0.212, 0.51, 0.741) <div class="color" style="--c: #3682bd"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
 <div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_59<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
-<b>Parent:</b> TemplateBlockPaint
+<span class="miscinfo">"BE_Tech_59"</span></div>
+<b>Color 1:</b> (0.2, 0.29, 0.341) <div class="color" style="--c: #334a57"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> (0.565, 0.729, 0.745) <div class="color" style="--c: #90babe"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
+<b>Parent:</b> TemplateBlockPaint<br>The color channel (the actual normal map) on its specBump texture was blacked out, so it's lacking a bump here
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_64<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_64.png"><br>BE_Tech_64<hr>
+<span class="miscinfo">"BE_Tech_64"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
 <div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_65<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<span class="miscinfo">"BE_Tech_65"</span></div>
+<b>Color 1:</b> (0.451, 0.502, 0.325) <div class="color" style="--c: #738053"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.5</span><br>
+<b>Color 2:</b> (0.584, 0.302, 0.118) <div class="color" style="--c: #954d1e"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.7</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "tech"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tribe_fabric_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tribe_fabric_03.png"><br>BE_Tribe_fabric_03<hr>
+<span class="miscinfo">"BE_Tribe_fabric_03"</span></div>
+<b>Color 1:</b> (0.376, 0.255, 0.231) <div class="color" style="--c: #60413b"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.35</span><br>
+<b>Color 2:</b> (0.89, 0.843, 0.737) <div class="color" style="--c: #e3d7bc"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "fabric"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tribe_fabric_04<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tribe_fabric_04.png"><br>BE_Tribe_fabric_04<hr>
+<span class="miscinfo">"BE_Tribe_fabric_04"</span></div>
+<b>Color 1:</b> (0.525, 0.345, 0.114) <div class="color" style="--c: #86581d"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.35</span><br>
+<b>Color 2:</b> (0.765, 0.655, 0.51) <div class="color" style="--c: #c3a782"></div><br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "fabric"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_twigs_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_twigs_02.png"><br>BE_twigs_02<hr>
+<span class="miscinfo">"BE_twigs_02"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_twigs_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_twigs_03.png"><br>BE_twigs_03<hr>
+<span class="miscinfo">"BE_twigs_03"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_twigs_06<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_twigs_06.png"><br>BE_twigs_06<hr>
+<span class="miscinfo">"BE_twigs_06"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.8</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Wood_01<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Wood_01.png"><br>BE_Wood_01<hr>
+<span class="miscinfo">"Wood 01"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Wood_02<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Wood_02.png"><br>BE_Wood_02<hr>
+<span class="miscinfo">"Wood 02"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Wood_03<hr>
-INFO FROM PYTHON SCRIPT double click this line and replace</div>
-
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Wood_03.png"><br>BE_Wood_03<hr>
+<span class="miscinfo">"Wood 03"</span></div>
+<b>Color 1:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span><br>
+<b>Color 2:</b> -<br><span class="miscinfo">
+<b>Blend factor:</b> 0.65</span>
+<hr><span class="miscinfo">
+<b>modelRigBlockAMTag:</b> "wood"<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
@@ -1397,6 +1943,113 @@ INFO FROM PYTHON SCRIPT double click this line and replace</div>
 <b>Parent:</b> TemplateBlockPaint<br>
 <br>Textures are not present in the game files, meant to use wrinkle_test_01__diffuse and wrinkle_test_01__specBump
 </span></div></div>
+
+<!--
+regexes for finding images to replace
+
+-
+
+dummyfile.*?<hr>\R
+.*?</div>\R
+<b>Color 1:</b> -.*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.65.*?<br>\R
+<b>Color 2:</b> -.*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.8
+
+dummyfile.*?<hr>\R.*?</div>\R<b>Color 1:</b> -.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.65.*?<br>\R<b>Color 2:</b> -.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.8
+
+-
+
+dummyfile.*?<hr>\R
+.*?</div>\R
+<b>Color 1:</b> -.*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.65.*?<br>\R
+<b>Color 2:</b> -.*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.65
+
+dummyfile.*?<hr>\R.*?</div>\R<b>Color 1:</b> -.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.65.*?<br>\R<b>Color 2:</b> -.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.65
+
+-
+
+dummyfile.*?<hr>\R
+.*?</div>\R
+<b>Color 1:</b> -.*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.5.*?<br>\R
+<b>Color 2:</b> -.*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.7
+
+dummyfile.*?<hr>\R.*?</div>\R<b>Color 1:</b> -.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.5.*?<br>\R<b>Color 2:</b> -.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.7
+
+-
+
+dummyfile.*?<hr>\R
+.*?</div>\R
+<b>Color 1:</b> \(0\.176, 0\.188, 0\.094\).*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.1.*?<br>\R
+<b>Color 2:</b> \(0\.529, 0\.761, 0\.631\).*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.8
+
+dummyfile.*?<hr>\R.*?</div>\R<b>Color 1:</b> \(0\.176, 0\.188, 0\.094\).*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.1.*?<br>\R<b>Color 2:</b> \(0\.529, 0\.761, 0\.631\).*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.8
+
+-
+
+dummyfile.*?<hr>\R
+.*?</div>\R
+<b>Color 1:</b> \(0\.706, 0\.761, 0\.58\).*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.65.*?<br>\R
+<b>Color 2:</b> \(0\.675, 0\.898, 0\.996\).*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.8
+
+dummyfile.*?<hr>\R.*?</div>\R<b>Color 1:</b> \(0\.706, 0\.761, 0\.58\).*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.65.*?<br>\R<b>Color 2:</b> \(0\.675, 0\.898, 0\.996\).*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.8
+
+-
+
+dummyfile.*?<hr>\R
+.*?</div>\R
+<b>Color 1:</b> \(0\.25, 0\.25, 0\.25\).*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 1.*?<br>\R
+<b>Color 2:</b> \(0, 0, 0\).*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0
+
+dummyfile.*?<hr>\R.*?</div>\R<b>Color 1:</b> \(0\.25, 0\.25, 0\.25\).*?<br><span class="miscinfo">\R<b>Blend factor:</b> 1.*?<br>\R<b>Color 2:</b> \(0, 0, 0\).*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0
+
+-
+
+dummyfile.*?<hr>\R
+.*?</div>\R
+<b>Color 1:</b> -.*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.85.*?<br>\R
+<b>Color 2:</b> -.*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.85
+
+dummyfile.*?<hr>\R.*?</div>\R<b>Color 1:</b> -.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.85.*?<br>\R<b>Color 2:</b> -.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.85
+
+-
+
+DOING IT AGAIN LOL all blend factors to exist so i can base it just on that
+
+<img.*?<hr>\R
+<span.*?</div>\R
+<b>Color 1.*?miscinfo">\R
+<b>Blend factor:</b> 0\.65.*?<br>\R
+<b>Color 2:</b>.*?<br><span class="miscinfo">\R
+<b>Blend factor:</b> 0\.65
+
+<img.*?<hr>\R<span.*?</div>\R<b>Color 1.*?miscinfo">\R<b>Blend factor:</b> 0\.1.*?<br>\R<b>Color 2:</b>.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.8
+<img.*?<hr>\R<span.*?</div>\R<b>Color 1.*?miscinfo">\R<b>Blend factor:</b> 0\.5.*?<br>\R<b>Color 2:</b>.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.5
+<img.*?<hr>\R<span.*?</div>\R<b>Color 1.*?miscinfo">\R<b>Blend factor:</b> 0\.5.*?<br>\R<b>Color 2:</b>.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.7
+<img.*?<hr>\R<span.*?</div>\R<b>Color 1.*?miscinfo">\R<b>Blend factor:</b> 0\.35.*?<br>\R<b>Color 2:</b>.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.65
+<img.*?<hr>\R<span.*?</div>\R<b>Color 1.*?miscinfo">\R<b>Blend factor:</b> 0\.65.*?<br>\R<b>Color 2:</b>.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.8
+<img.*?<hr>\R<span.*?</div>\R<b>Color 1.*?miscinfo">\R<b>Blend factor:</b> 0\.65.*?<br>\R<b>Color 2:</b>.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.65
+<img.*?<hr>\R<span.*?</div>\R<b>Color 1.*?miscinfo">\R<b>Blend factor:</b> 0\.85.*?<br>\R<b>Color 2:</b>.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.85
+<img.*?<hr>\R<span.*?</div>\R<b>Color 1.*?miscinfo">\R<b>Blend factor:</b> 1.*?<br>\R<b>Color 2:</b>.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0
+<img.*?<hr>\R<span.*?</div>\R<b>Color 1.*?miscinfo">\R<b>Blend factor:</b> 0\.2.*?<br>\R<b>Color 2:</b>.*?<br><span class="miscinfo">\R<b>Blend factor:</b> 0\.9
+
+i guess these arent used by any with images
+<img.*?<hr>\R<span.*?</div>\R<b>Color 1.*?miscinfo">\R<b>Blend factor:</b> 0\.6.*?<br>\R<b>Color 2:</b>.*?<br><span class="miscinfo">\R<b>Blend factor:</b> -
+<img.*?<hr>\R<span.*?</div>\R<b>Color 1.*?miscinfo">\R<b>Blend factor:</b> -.*?<br>\R<b>Color 2:</b>.*?<br><span class="miscinfo">\R<b>Blend factor:</b> -
+
+-->
 
 </div>
 </body></html>

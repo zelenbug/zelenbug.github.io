@@ -11,11 +11,11 @@
 <a href="pages/paints flora.html"    class="tabbutton flepaints" target="iframe"><span class="tooltip">Flora paints</span></a>
 <a href="pages/paints unused1.html"  class="tabbutton unused"    target="iframe"><span class="tooltip">Unused skinpaints</span></a>
 <div class="divider"></div>
-<a href="pages/paints build.html"    class="tabbutton blepaints" target="iframe"><span class="tooltip">Building paints</span></a>
-<a href="pages/paints bldtheme.html" class="tabbutton blepaints" target="iframe"><span class="tooltip">Building paint themes</span></a>
-<a                                   class="tabbutton vlepaints" target="iframe"><span class="tooltip">Vehicle paints (no page yet)</span></a>
-<a href="pages/paints vcltheme.html" class="tabbutton vlepaints" target="iframe"><span class="tooltip">Vehicle paint themes</span></a>
+<a href="pages/paints build.html"    class="tabbutton matpaint"  target="iframe"><span class="tooltip">Block paints</span></a>
 <a href="pages/paints unused3.html"  class="tabbutton unused"    target="iframe"><span class="tooltip">Unused block paints</span></a>
+<div class="divider"></div>
+<a href="pages/paints bldtheme.html" class="tabbutton blepaints" target="iframe"><span class="tooltip">Building paint themes</span></a>
+<a href="pages/paints vcltheme.html" class="tabbutton vlepaints" target="iframe"><span class="tooltip">Vehicle paint themes</span></a>
 <a href="pages/paints unused2.html"  class="tabbutton unused"    target="iframe"><span class="tooltip">Unused block paint themes</span></a>
 <div class="divider"></div>
 <div class="tabtext">
@@ -41,7 +41,11 @@ Minimum screen width 1140px. Some other stuff:
 <button type="button" style="display: block;" onclick="spoiler2()">Additional info</button>
 <div id="spoiler2" style="visibility: hidden; width: 400px; right: 0px;">
 Base/coat/detail paints technically work the same as paint themes, they just apply an empty paint (hash 0x00000000) and empty colors to the other slots
-<br><br>I say minimum width 1140px but. Yeah not for plants, which are arranged in 4 columns for some reason
+<br><br>I say minimum width 1140px but that doesn't go for flora paints or material paints (not the unused ones), which are in 4 columns per row
+<hr>
+The paint themes for buildings and vehicles just having a list of arbitrary colors seems strange, but files in skinpaint_filter~ seem to define which rows of paints is used for each region (Details, Structure and WindowDoor for buildings; Body, Details and Locomotion for vehicles)
+<br><br>Buildings have 20 rows and vehicles 34 rows, but the amount of paints actually used in a paint theme might not match that amount (some vehicle themes have 51 rows, which I guess is why the last 17 rows, which don't seem to be used, will just be repeats of the same exact paint; seems to be the same exact paint used for the first slot)
+<br><br>I'm also not sure what it means if a single region has multiple paints assigned to it or which one the game will pick
 </div>
 
 </div></div></div></div>
