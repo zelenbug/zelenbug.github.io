@@ -94,7 +94,10 @@ This will read the model type, paints and blocks for any creation XML. Note that
 <button onclick="findallblocks(0)">Get all blocks</button>
 <button onclick="findallblocks(1)">Get all blocks (with paints on parts)</button>
 
+<br><br>You can directly upload a saved .xml (also accepted in .txt and the creation-specific formats) if you have it:<br><input type="file" accept=".txt, .xml, .bld, .cll, .crt, .flr, .ufo, .vcl" onchange="uploadxml()" id="fileupload">
+
 <br><br>Printing with paints on parts works for both buildings/vehicles AND creatures with Advanced Creature Paint!!
+<br>Another thing: you can select (Ctrl+A) and copy and paste the entire Spore Asset Tools page (open on the Server or PNG XML Model tabs), without pruning the stuff surrounding the actual XML, and it'll still read wthout issue!
 
 </div>
 
@@ -3059,16 +3062,19 @@ for (i = 0; i < separateLines.length; i++) {
 
 //looks for model type
 if (separateLines[i].includes('<modeltype>')) {
-//trims stuff
-thisblock = separateLines[i]
+//trims stuff, also trims anything past the actual hash
+thisblock = separateLines[i].toLowerCase()
 thisblock = thisblock.replace('<modeltype>', '').trim()
-thisblock = thisblock.replace('</modeltype>', '').trim()
+thisblock = thisblock.substring(0, 10)
 //finds model type
 blockid1 = blockmap.indexOf(thisblock) + 1;
 blockhash1 = blockmap[blockid1]
 
-blocksoutput = blocksoutput + 'Model type: ' + blockhash1 + '<br><br>Used paints:<br>'
+blocksoutput = blocksoutput + 'Model type: ' + blockhash1 + '<br>'
 }
+
+//divider only if there is paints
+if (separateLines[i].includes('<skineffect1')) { blocksoutput = blocksoutput + '<br>Used paints:<br>' }
 
 // -------------------------------------------------------------
 
@@ -3078,13 +3084,11 @@ if (separateLines[i].includes('<skineffect')) {
 //does this only if its not skineffectseed
 if (separateLines[i].includes('<skineffectseed') == false) {
 //trims stuff
-thisblock = separateLines[i]
+thisblock = separateLines[i].toLowerCase()
 thisblock = thisblock.replace('<skineffect1>', '').trim()
 thisblock = thisblock.replace('<skineffect2>', '').trim()
 thisblock = thisblock.replace('<skineffect3>', '').trim()
-thisblock = thisblock.replace('</skineffect1>', '').trim()
-thisblock = thisblock.replace('</skineffect2>', '').trim()
-thisblock = thisblock.replace('</skineffect3>', '').trim()
+thisblock = thisblock.substring(0, 10)
 
 //finds paint name and adds it onto the output
 blockid1 = blockmap.indexOf(thisblock) + 1;
@@ -3106,7 +3110,7 @@ blocksoutput = blocksoutput + '<br>Used blocks:'
 if (separateLines[i].includes('<blockid>')) {
 
 //trims stuff
-thisblock = separateLines[i]
+thisblock = separateLines[i].toLowerCase()
 thisblock = thisblock.replace('<blockid>', '').trim()
 thisblock = thisblock.replace('</blockid>', '').trim()
 
@@ -3135,9 +3139,9 @@ blocksoutput = blocksoutput + ')<br>'
 if (separateLines[i].includes('<paintid>') & withpaint == 1) {
 
 //trims stuff
-thisblock = separateLines[i]
+thisblock = separateLines[i].toLowerCase()
 thisblock = thisblock.replace('<paintid>', '').trim()
-thisblock = thisblock.replace('</paintid>', '').trim()
+thisblock = thisblock.substring(0, 10)
 
 //splits the line then finds names for each hash
 blockid1 = blockmap.indexOf(thisblock) + 1;
@@ -3151,5 +3155,17 @@ blocksoutput = blocksoutput + ' ' + blockhash1 + ';'
 
 //after the loop is done it just spits out the output
 document.getElementById("usedblocks").innerHTML = blocksoutput.toString()
+}
+
+//reads xml files and spits them out to the input box
+function uploadxml() {
+// https://stackoverflow.com/questions/31746837/reading-uploaded-text-file-contents-in-html
+fileToLoad = document.getElementById("fileupload").files[0];
+fileReader = new FileReader()
+fileReader.onload = function(fileLoadedEvent){
+textFromFileLoaded = fileLoadedEvent.target.result;
+document.getElementById("inputblocks").value = textFromFileLoaded;
+};
+fileReader.readAsText(fileToLoad, "UTF-8");
 }
 </script></html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html><html><head>
+<title>draggable images</title>
+<style>
+body {font: 16px trebuchet ms, sans-serif;}
+
+.draggydiv {
+position: absolute;
+background-repeat: no-repeat;
+width: 200px;
+height: 200px;
+}
+.draggydiv:hover {animation: hoverimg 3s infinite}
+.draggydiv:active {animation: none} /* unsure about this ? */
+
+.upload {width: 250px}
+.resizer {width: 50px;}
+
+#spoiler {
+width: 550px;
+padding: 5px;
+border: 2px solid #8F8F9D;
+border-radius: 5px;
+background-color: #E3E3E8c0;
+z-index: 500;
+position: relative;
+}
+
+@keyframes hoverimg {
+0% {background-color: #8000FF40;}
+50% {background-color: #00FFFF40;}
+100% {background-color: #8000FF40;}
+}
+
+table {border-collapse: collapse;}
+hr { height: 2px; border-width: 0; background-color: #8F8F9D }
+</style></head><body>
+
+<button onclick="spoiler()" style="z-index: 500; position: relative;">open/close image selection</button>
+<div id="spoiler">
+
+lets you upload and drag any image around! dragging and dropping images onto uploaders from file explorer also works! <a href="index.html">back to index</a><br>
+sources for gifs that you can use: <a href="https://gifcities.org" target="_blank">gifcities</a>, <a href="https://pixelsea.neocities.org" target="_blank">pixel sea</a>, <a href="https://www.animatedimages.org" target="_blank">animatedimages.org</a>
+<hr>
+<table><tr><td>select image to upload</td><td>width/height</td><td>tile</td><td>resize
+</td></tr><tr><td>
+<input type="file" class="upload file-uploader1" name="upload image 1" accept ="image/*" onchange="upload(1)"></td><td>
+<input type="number" value="200" id="width1" class="resizer" oninput="setsize(1)"> x
+<input type="number" value="200" id="height1" class="resizer" oninput="setsize(1)"></td><td>
+<input type="checkbox" id="tile1" onclick="tilepic(1)"></td><td>
+<input type="checkbox" id="resize1" onclick="resizepic(1)"> bottom layer
+</td></tr><tr><td>
+<input type="file" class="upload file-uploader2" name="upload image 2" accept ="image/*" onchange="upload(2)"></td><td>
+<input type="number" value="200" id="width2" class="resizer" oninput="setsize(2)"> x
+<input type="number" value="200" id="height2" class="resizer" oninput="setsize(2)"></td><td>
+<input type="checkbox" id="tile2" onclick="tilepic(2)"></td><td>
+<input type="checkbox" id="resize2" onclick="resizepic(2)">
+</td></tr><tr><td>
+<input type="file" class="upload file-uploader3" name="upload image 3" accept ="image/*" onchange="upload(3)"></td><td>
+<input type="number" value="200" id="width3" class="resizer" oninput="setsize(3)"> x
+<input type="number" value="200" id="height3" class="resizer" oninput="setsize(3)"></td><td>
+<input type="checkbox" id="tile3" onclick="tilepic(3)"></td><td>
+<input type="checkbox" id="resize3" onclick="resizepic(3)">
+</td></tr><tr><td>
+<input type="file" class="upload file-uploader4" name="upload image 4" accept ="image/*" onchange="upload(4)"></td><td>
+<input type="number" value="200" id="width4" class="resizer" oninput="setsize(4)"> x
+<input type="number" value="200" id="height4" class="resizer" oninput="setsize(4)"></td><td>
+<input type="checkbox" id="tile4" onclick="tilepic(4)"></td><td>
+<input type="checkbox" id="resize4" onclick="resizepic(4)">
+</td></tr><tr><td>
+<input type="file" class="upload file-uploader5" name="upload image 5" accept ="image/*" onchange="upload(5)"></td><td>
+<input type="number" value="200" id="width5" class="resizer" oninput="setsize(5)"> x
+<input type="number" value="200" id="height5" class="resizer" oninput="setsize(5)"></td><td>
+<input type="checkbox" id="tile5" onclick="tilepic(5)"></td><td>
+<input type="checkbox" id="resize5" onclick="resizepic(5)">
+</td></tr><tr><td>
+<input type="file" class="upload file-uploader6" name="upload image 6" accept ="image/*" onchange="upload(6)"></td><td>
+<input type="number" value="200" id="width6" class="resizer" oninput="setsize(6)"> x
+<input type="number" value="200" id="height6" class="resizer" oninput="setsize(6)"></td><td>
+<input type="checkbox" id="tile6" onclick="tilepic(6)"></td><td>
+<input type="checkbox" id="resize6" onclick="resizepic(6)">
+</td></tr><tr><td>
+<input type="file" class="upload file-uploader7" name="upload image 7" accept ="image/*" onchange="upload(7)"></td><td>
+<input type="number" value="200" id="width7" class="resizer" oninput="setsize(7)"> x
+<input type="number" value="200" id="height7" class="resizer" oninput="setsize(7)"></td><td>
+<input type="checkbox" id="tile7" onclick="tilepic(7)"></td><td>
+<input type="checkbox" id="resize7" onclick="resizepic(7)">
+</td></tr><tr><td>
+<input type="file" class="upload file-uploader8" name="upload image 8" accept ="image/*" onchange="upload(8)"></td><td>
+<input type="number" value="200" id="width8" class="resizer" oninput="setsize(8)"> x
+<input type="number" value="200" id="height8" class="resizer" oninput="setsize(8)"></td><td>
+<input type="checkbox" id="tile8" onclick="tilepic(8)"></td><td>
+<input type="checkbox" id="resize8" onclick="resizepic(8)">
+</td></tr><tr><td>
+<input type="file" class="upload file-uploader9" name="upload image 9" accept ="image/*" onchange="upload(9)"></td><td>
+<input type="number" value="200" id="width9" class="resizer" oninput="setsize(9)"> x
+<input type="number" value="200" id="height9" class="resizer" oninput="setsize(9)"></td><td>
+<input type="checkbox" id="tile9" onclick="tilepic(9)"></td><td>
+<input type="checkbox" id="resize9" onclick="resizepic(9)">
+</td></tr><tr><td>
+<input type="file" class="upload file-uploader10" name="upload image 10" accept ="image/*" onchange="upload(10)"></td><td>
+<input type="number" value="200" id="width10" class="resizer" oninput="setsize(10)"> x
+<input type="number" value="200" id="height10" class="resizer" oninput="setsize(10)"></td><td>
+<input type="checkbox" id="tile10" onclick="tilepic(10)"></td><td>
+<input type="checkbox" id="resize10" onclick="resizepic(10)"> top layer
+</td></tr></table>
+
+</div>
+
+<div id="draggablediv1" class="draggydiv"></div>
+<br><br><br>
+<div id="draggablediv2" class="draggydiv"></div>
+<br><br><br>
+<div id="draggablediv3" class="draggydiv"></div>
+<br><br><br>
+<div id="draggablediv4" class="draggydiv"></div>
+<br><br><br>
+<div id="draggablediv5" class="draggydiv"></div>
+<br><br><br>
+<div id="draggablediv6" class="draggydiv"></div>
+<br><br><br>
+<div id="draggablediv7" class="draggydiv"></div>
+<br><br><br>
+<div id="draggablediv8" class="draggydiv"></div>
+<br><br><br>
+<div id="draggablediv9" class="draggydiv"></div>
+<br><br><br>
+<div id="draggablediv10" class="draggydiv"></div>
+<br><br><br>
+
+</body><script>
+// https://www.w3schools.com/howto/howto_js_draggable.asp
+
+// Make the DIV element draggable:
+dragElement(document.getElementById("draggablediv1"));
+dragElement(document.getElementById("draggablediv2"));
+dragElement(document.getElementById("draggablediv3"));
+dragElement(document.getElementById("draggablediv4"));
+dragElement(document.getElementById("draggablediv5"));
+dragElement(document.getElementById("draggablediv6"));
+dragElement(document.getElementById("draggablediv7"));
+dragElement(document.getElementById("draggablediv8"));
+dragElement(document.getElementById("draggablediv9"));
+dragElement(document.getElementById("draggablediv10"));
+
+function dragElement(elmnt) {
+  var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+    elmnt.onmousedown = dragMouseDown;
+
+  function dragMouseDown(e) {
+    e = e || window.event;
+    e.preventDefault();
+    // get the mouse cursor position at startup:
+    pos3 = e.clientX;
+    pos4 = e.clientY;
+    document.onmouseup = closeDragElement;
+    // call a function whenever the cursor moves:
+    document.onmousemove = elementDrag;
+  }
+
+  function elementDrag(e) {
+    e = e || window.event;
+    e.preventDefault();
+    // calculate the new cursor position:
+    pos1 = pos3 - e.clientX;
+    pos2 = pos4 - e.clientY;
+    pos3 = e.clientX;
+    pos4 = e.clientY;
+    // set the element's new position:
+    elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+    elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+  }
+
+  function closeDragElement() {
+    // stop moving when mouse button is released:
+    document.onmouseup = null;
+    document.onmousemove = null;
+  }
+}
+
+//UPDATE 2026.12.15 CLEANED UP THE HORRIBLE REDUNDANT CODE!! eventally i should be able to update the code so you could add more than 10 images to upload and drag around!! once i figure out how creating elements works
+
+// https://dev.to/mirzaleka/upload-the-image-with-a-preview-using-html-css-javascript-53cb
+
+function upload(number) {
+//the way it works is it gets the number when the function is called, which corresponds to the ids of the relevant elements, so it just works off those
+queryid = '.file-uploader' + number
+draggyid = 'draggablediv' + number
+
+fileUploadInput = document.querySelector(queryid);
+uploadimage = fileUploadInput.files[0];
+fileReader = new FileReader();
+fileReader.readAsDataURL(uploadimage);
+
+fileReader.onload = (fileReaderEvent) => {
+picturething = document.getElementById(draggyid);
+picturething.style.backgroundImage = `url(${fileReaderEvent.target.result})`;
+}}
+
+//image width/height, tiling, resizing
+
+function setsize(number) {
+widthid = 'width' + number
+heightid = 'height' + number
+draggyid = 'draggablediv' + number
+imgwidth = document.getElementById(widthid).value + 'px';
+imgheight = document.getElementById(heightid).value + 'px';
+document.getElementById(draggyid).style.width = imgwidth;
+document.getElementById(draggyid).style.height = imgheight;
+}
+function tilepic(number) {
+tileid = 'tile' + number
+draggyid = 'draggablediv' + number
+if (document.getElementById(tileid).checked)
+{document.getElementById(draggyid).style.backgroundRepeat='repeat'} else
+{document.getElementById(draggyid).style.backgroundRepeat='no-repeat'}
+}
+function resizepic(number) {
+resizeid = 'resize' + number
+draggyid = 'draggablediv' + number
+if (document.getElementById(resizeid).checked)
+{document.getElementById(draggyid).style.backgroundSize='contain'} else
+{document.getElementById(draggyid).style.backgroundSize='auto'}
+}
+
+// source https://www.bloggersentral.com/2009/12/create-show-hide-or-peek-boo.html i got this before it became ai riddled to hell jesus christ
+function spoiler() {
+if (document.getElementById('spoiler') .style.visibility=='hidden')
+{document.getElementById('spoiler') .style.visibility='visible'}
+else
+{document.getElementById('spoiler') .style.visibility='hidden'}
+}
+</script></html>

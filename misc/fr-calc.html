@@ -1,0 +1,1250 @@
+<!DOCTYPE html><html><head>
+<title>Flight Rising calculators</title>
+<style>
+body { font: 16px trebuchet ms, sans-serif; background-color: #1C1815;}
+a { color: #731d08; text-decoration: none; }
+a:hover, a:focus {text-decoration: underline;}
+
+#main {
+max-width: 1200px;
+min-width: 500px;
+padding: 40px;
+margin: 0 auto;
+background-color: #F5F3ED;
+border-radius: 8px;
+}
+
+.container {
+width: 75%;
+margin: 10px auto;
+text-align: center;
+}
+
+.output {
+border: 1px solid #cccccc;
+padding: 5px;
+margin: 5px;
+height: 110px;
+border-radius: 8px;
+background-color: #e9e6de;
+}
+
+h2 {color: #731d08}
+
+.inputcontain {display: inline-block; margin: 2px}
+
+#scryimg, #scrylink, #widget {
+width: 450px;
+height: 100px;
+resize: none;
+display: block;
+overflow-wrap: break-word;
+}
+
+#lair1, #avat1, #colb1, #coli1, #lair2, #avat2, #colb2, #coli2 {
+width: 300px;
+height: 150px;
+overflow-wrap: break-word;
+overflow-y: auto;
+}
+</style></head><body>
+
+<div id="main">
+
+<a href="https://www1.flightrising.com/" target="_blank">Flight Rising linkie</a>!!!!!! This is a bunch of calculators I put together for it
+<br><a href="https://www1.flightrising.com/forums/gde/3503270" target="_blank">Original thread</a>
+
+<hr>
+
+<h2>Item date calculator</h2>
+Calculates the approximate month an item was added to the game. This is based around the IDs whatever the latest added item in a fest or NotN is, so the items that released at the end of a month after a fest or NotN might be misplaced. Dates filled up to Rockbreaker's Ceremony 2026.
+
+<div class="container">
+<label for="itemid">Insert ID of item</label><br>
+<input type="number" id="itemid" oninput="getdate()">
+<div class="output" id="itemdate"></div>
+</div>
+
+Sometimes there'll be oddities, like with some items filling in old unused item IDs (like 2021 skin chests; 37915 should definitely not have been in January). Other times it also seems like an item got added to the database way before actually being implemented, too.
+
+<hr>
+
+<h2>Scry image to link converter</h2>
+
+Converts scry images to links. This can be used on the images of dragons from Roundsey, by the way!
+
+<div class="container">
+<div class="inputcontain">
+<label for="scryimg">Scry image</label>
+<textarea oninput="scryconvert()" id="scryimg" placeholder="https://www1.flightrising.com/dgen/preview/dragon?age=1&body=1&bodygene=0&breed=1&element=1&eyetype=0&gender=1&tert=1&tertgene=0&winggene=0&wings=1&auth=e888d7b1833669ef53a42aeec0723d653a10eb8b&dummyext=prev.png"></textarea>
+</div><br>
+<div class="inputcontain">
+<label for="scrylink">Scry link</label>
+<div id="scrylink" class="output"></div>
+</div>
+</div>
+
+<hr>
+
+<h2>Various small dragon images converter</h2>
+
+Copy the widget or image from the dragon's profile, and insert it here to convert it to a smaller image, avatar, or coli banner. If you provide the widget, these will also be available with links.
+
+<div class="container">
+<div class="inputcontain">
+<label for="widget">Dragon widget or image link</label>
+<textarea oninput="dragicon()" id="widget" placeholder="[url=https://www1.flightrising.com/dragon/1][img]https://www1.flightrising.com/rendern/350/1/1_350.png[/img][/url]"></textarea>
+</div>
+<br><hr><div class="inputcontain">Without the link:</div><br>
+<div class="inputcontain">
+Small lair image<br>
+<div id="lair2" class="output"></div>
+</div>
+<div class="inputcontain">
+Avatar image<br>
+<div id="avat2" class="output"></div>
+</div>
+<div class="inputcontain">
+Coli banner<br>
+<div id="colb2" class="output"></div>
+</div>
+<div class="inputcontain">
+Coli battle sprite<br>
+<div id="coli2" class="output"></div>
+</div>
+<br><hr><div class="inputcontain">With the link (if provided):</div><br>
+<div class="inputcontain">
+Small lair image<br>
+<div id="lair1" class="output"></div>
+</div>
+<div class="inputcontain">
+Avatar image<br>
+<div id="avat1" class="output"></div>
+</div>
+<div class="inputcontain">
+Coli banner<br>
+<div id="colb1" class="output"></div>
+</div>
+<div class="inputcontain">
+Coli battle sprite<br>
+<div id="coli1" class="output"></div>
+</div>
+</div>
+
+<hr>
+
+<h2>April Fools 2022 fortune calculator</h2>
+
+Referenced off of <a href="https://www1.flightrising.com/forums/gde/3122720" target="_blank">here</a>
+
+<div class="container">
+<div class="inputcontain">
+<label for="userid2022">Insert owner's user ID</label><br>
+<input type="number" id="userid2022" oninput="apr2022()">
+</div><div class="inputcontain">
+<label for="dragonid2022">Insert dragon ID</label><br>
+<input type="number" id="dragonid2022" oninput="apr2022()">
+</div>
+<div class="output" id="out2022"></div>
+</div>
+
+<hr>
+
+<h2>April Fools 2026 award calculator</h2>
+
+Referenced off of <a href="https://www1.flightrising.com/forums/gde/3469800" target="_blank">here</a>. In addition, the dragon's award will be "Happy Birthday!" if their hatchdate is April 1st, but it might take a while to kick into effect
+
+<div class="container">
+<div class="inputcontain">
+<label for="userid2026">Insert owner's user ID</label><br>
+<input type="number" id="userid2026" oninput="apr2026()">
+</div><div class="inputcontain">
+<label for="dragonid2026">Insert dragon ID</label><br>
+<input type="number" id="dragonid2026" oninput="apr2026()">
+</div><div class="inputcontain">
+<label for="measure2026">Custom parameters (see output)</label><br>
+<input type="text" id="par1_2026" oninput="apr2026()">
+<input type="text" id="par2_2026" oninput="apr2026()">
+<input type="text" id="par3_2026" oninput="apr2026()">
+</div>
+<div class="output" id="out2026"></div>
+</div>
+
+<hr>
+
+<h2>Other resources I recommend</h2>
+
+I'm gonna recommend other useful resources here!!
+<ul>
+<li><a href="https://www1.flightrising.com/forums/gde/1388514" target="_blank">Festival Coliseum Guide</a> - updated for every festival, lists best grinding locations and other information for a fest. Though I'm sure you're already aware of it!</li>
+<li><a href="https://www1.flightrising.com/forums/gde/2973903" target="_blank">Comprehensive Gene Guide 2.0</a> - a compilation of the threads that list every color for a gene, and related stuff</li>
+<li><a href="https://www1.flightrising.com/forums/gde/3046364" target="_blank">Updated Dragon Leveling Guide!</a> - the most up-to-date guide for training your coli dragons</li>
+<li><a href="https://www1.flightrising.com/forums/gde/3269795" target="_blank">Blue's Tools</a> - Predict Morphology Lite (very useful for seeing the same genes across multiple breeds!!), Color-Gene Match Helper and other tools</li>
+<li><a href="https://www1.flightrising.com/forums/gde/3335668" target="_blank">hailstormx's Breed Size Chart</a> - the most up-to-date resource of breed size measures that I'm aware of</li>
+<li><a href="https://www1.flightrising.com/forums/gde/3384316" target="_blank">[CLOBBER] No-Hit Workshop &amp; Portal</a> - a coli build using Clobber that can defeat bosses damageless and works well on harder venues</li>
+<li><a href="https://www1.flightrising.com/forums/gde/3396134" target="_blank">Canon Lore Compendium</a> - a thoroughly sourced compilation of canon FR lore</li>
+<li><a href="https://www1.flightrising.com/forums/gde/3409857" target="_blank">All Matching Genes + Compatibility Guide</a> - all genes matching between the moderns and ancients, as well as stats</li>
+<li><a href="https://www1.flightrising.com/forums/gde/3410459" target="_blank">How to Make Skins</a> - a guide on making skins, with free blueprints for those starting out. Additional useful Tumblr post: <a href="https://aequorin-fr.tumblr.com/post/724742615582588928/fr-skin-contests-and-you-and-me" target="_blank">FR Skin Contests and You (and Me)</a></li>
+</ul>
+
+</div>
+</body><script>
+
+function getdate() {
+out = 'Not a number, or maybe you added a space to it?'
+id = document.getElementById("itemid").value;
+
+//just checks against a bunch of ids
+if (id > 0) {out='Item added around the site\'s launch around February(?) to June 2013'}
+if (id > 838) {out='Item added around June 2013 (post-launch)'} //starting from beta test skins which might have been june 5 at the earliest. maybe..??
+if (id > 1327) {out='Item added around July 2013'}
+if (id > 1495) {out='Item added around August 2013'}
+if (id > 1625) {out='Item added around September 2013'}
+if (id > 1791) {out='Item added around October 2013'}
+if (id > 2002) {out='Item added around November 2013'}
+if (id > 2210) {out='Item added around December 2013'}
+
+if (id > 2423) {out='Item added around January 2014'} //based on coatl release which was jan 4
+if (id > 2634) {out='Item added around February 2014'}
+if (id > 2917) {out='Item added around March 2014'}
+if (id > 3163) {out='Item added around April 2014'}
+if (id > 3327) {out='Item added around May 2014'}
+if (id > 3658) {out='Item added around June 2014'}
+if (id > 4156) {out='Item added around July 2014'}
+if (id > 4942) {out='Item added around August 2014'}
+if (id > 5511) {out='Item added around September 2014'}
+if (id > 6073) {out='Item added around October 2014'}
+if (id > 6733) {out='Item added around November 2014'}
+if (id > 7328) {out='Item added around December 2014'}
+
+if (id > 7705) {out='Item added around January 2015'}
+if (id > 8419) {out='Item added around February 2015'}
+if (id > 8974) {out='Item added around March 2015'}
+if (id > 9494) {out='Item added around April 2015'}
+if (id > 10016) {out='Item added around May 2015'}
+if (id > 10537) {out='Item added around June 2015'}
+if (id > 11226) {out='Item added around July 2015'} //this one is based on summer swelter since it came right after the brightshine items
+if (id > 11981) {out='Item added around August 2015'}
+if (id > 12550) {out='Item added around September 2015'}
+if (id > 13255) {out='Item added around October 2015'}
+if (id > 14123) {out='Item added around November 2015'} //based on a skin named "october party" which came right after the riot of rot items. i cant not include october party in october
+if (id > 14691) {out='Item added around December 2015'}
+
+if (id > 15321) {out='Item added around January 2016'}
+if (id > 15889) {out='Item added around February 2016'}
+if (id > 16288) {out='Item added around March 2016'}
+if (id > 17016) {out='Item added around April 2016'}
+if (id > 17531) {out='Item added around May 2016'}
+if (id > 18031) {out='Item added around June 2016'}
+if (id > 18615) {out='Item added around July 2016'}
+if (id > 19057) {out='Item added around August 2016'}
+if (id > 19339) {out='Item added around September 2016'}
+if (id > 19726) {out='Item added around October 2016'}
+if (id > 20177) {out='Item added around November 2016'} //for some reason the riot of rot chests came way earlier than the other fest items. probably just filled unused slots, very strange that so did lace and opal genes seemingly though despite being added feb and april 2017
+if (id > 20635) {out='Item added around December 2016'}
+
+if (id > 20866) {out='Item added around January 2017'}
+if (id > 21154) {out='Item added around February 2017'}
+if (id > 21593) {out='Item added around March 2017'}
+if (id > 21993) {out='Item added around April 2017'}
+if (id > 22272) {out='Item added around May 2017'}
+if (id > 22941) {out='Item added around June 2017'}
+if (id > 23316) {out='Item added around July 2017'}
+if (id > 23598) {out='Item added around August 2017'}
+if (id > 23998) {out='Item added around September 2017'}
+if (id > 24271) {out='Item added around October 2017'}
+if (id > 24540) {out='Item added around November 2017'}
+if (id > 24914) {out='Item added around December 2017'}
+
+if (id > 25224) {out='Item added around January 2018'}
+if (id > 25628) {out='Item added around February 2018'}
+if (id > 25951) {out='Item added around March 2018'}
+if (id > 26162) {out='Item added around April 2018'}
+if (id > 26360) {out='Item added around May 2018'}
+if (id > 26652) {out='Item added around June 2018'} 
+if (id > 26942) {out='Item added around July 2018'}
+if (id > 27225) {out='Item added around August 2018'}
+if (id > 27494) {out='Item added around September 2018'}
+if (id > 27766) {out='Item added around October 2018'}
+if (id > 28152) {out='Item added around November 2018'}
+if (id > 28506) {out='Item added around December 2018'}
+
+if (id > 28861) {out='Item added around January 2019'}
+if (id > 29058) {out='Item added around February 2019'}
+if (id > 29303) {out='Item added around March 2019'}
+if (id > 29600) {out='Item added around April 2019'} //for some reason swirl is just in the middle of the mistjam items
+if (id > 29802) {out='Item added around May 2019'}
+if (id > 30213) {out='Item added around June 2019'} //for some reason some gaoler genes come soon after this even though the breed didnt get added yet. since theres a user skin in between those and the fest items i decided not to include it in may 2019
+if (id > 30561) {out='Item added around July 2019'}
+if (id > 31015) {out='Item added around August 2019'}
+if (id > 31398) {out='Item added around September 2019'}
+if (id > 31686) {out='Item added around October 2019'}
+if (id > 32058) {out='Item added around November 2019'}
+if (id > 32413) {out='Item added around December 2019'} //based on banescale breedchange and fade and blend, which were right after the rockbreaker items, banes werent out yet
+
+if (id > 32735) {out='Item added around January 2020'}
+if (id > 33107) {out='Item added around February 2020'}
+if (id > 33529) {out='Item added around March 2020'}
+if (id > 33805) {out='Item added around April 2020'}
+if (id > 34254) {out='Item added around May 2020'}
+if (id > 34633) {out='Item added around June 2020'} //for some reason the pet apparel is in the middle of the greenskeeper items
+if (id > 35033) {out='Item added around July 2020'} //based on the lightning scene which comes right after the brightshine items for some reason
+if (id > 35408) {out='Item added around August 2020'}
+if (id > 35703) {out='Item added around September 2020'}
+if (id > 36046) {out='Item added around October 2020'}
+if (id > 36390) {out='Item added around November 2020'}
+if (id > 36760) {out='Item added around December 2020'}
+
+if (id > 37402) {out='Item added around January 2021'}
+if (id > 37930) {out='Item added around February 2021'} //for some reason items from like all upcoming fests are clumped up around here in the middle of gala items, from id 37874 to this one
+if (id > 38404) {out='Item added around March 2021'}
+if (id > 38800) {out='Item added around April 2021'}
+if (id > 39216) {out='Item added around May 2021'}
+if (id > 39570) {out='Item added around June 2021'}
+if (id > 40095) {out='Item added around July 2021'}
+if (id > 40673) {out='Item added around August 2021'}
+if (id > 41115) {out='Item added around September 2021'}
+if (id > 41631) {out='Item added around October 2021'}
+if (id > 42031) {out='Item added around November 2021'}
+if (id > 42345) {out='Item added around December 2021'}
+
+if (id > 42698) {out='Item added around January 2022'}
+if (id > 43118) {out='Item added around February 2022'}
+if (id > 43499) {out='Item added around March 2022'}
+if (id > 44229) {out='Item added around April 2022'}
+if (id > 44804) {out='Item added around May 2022'}
+if (id > 45216) {out='Item added around June 2022'}
+if (id > 45801) {out='Item added around July 2022'}
+if (id > 46260) {out='Item added around August 2022'}
+if (id > 46755) {out='Item added around September 2022'}
+if (id > 47131) {out='Item added around October 2022'}
+if (id > 47498) {out='Item added around November 2022'}
+if (id > 47896) {out='Item added around December 2022'}
+
+if (id > 48188) {out='Item added around January 2023'}
+if (id > 48652) {out='Item added around February 2023'}
+if (id > 49105) {out='Item added around March 2023'}
+if (id > 49671) {out='Item added around April 2023'}
+if (id > 50223) {out='Item added around May 2023'}
+if (id > 50681) {out='Item added around June 2023'}
+if (id > 51001) {out='Item added around July 2023'}
+if (id > 51344) {out='Item added around August 2023'}
+if (id > 51892) {out='Item added around September 2023'}
+if (id > 52374) {out='Item added around October 2023'}
+if (id > 52778) {out='Item added around November 2023'}
+if (id > 53372) {out='Item added around December 2023'}
+
+if (id > 53747) {out='Item added around January 2024'}
+if (id > 54527) {out='Item added around February 2024'}
+if (id > 55010) {out='Item added around March 2024'}
+if (id > 55568) {out='Item added around April 2024'}
+if (id > 56069) {out='Item added around May 2024'}
+if (id > 56946) {out='Item added around June 2024'}
+if (id > 57854) {out='Item added around July 2024'} //based on sisyphus and bonebeetle as they came right after the brightshine items, but actually debuted in july
+if (id > 58615) {out='Item added around August 2024'}
+if (id > 59166) {out='Item added around September 2024'}
+if (id > 59506) {out='Item added around October 2024'}
+if (id > 60033) {out='Item added around November 2024'}
+if (id > 60590) {out='Item added around December 2024'}
+
+if (id > 61079) {out='Item added around January 2025'}
+if (id > 61658) {out='Item added around February 2025'}
+if (id > 62129) {out='Item added around March 2025'}
+if (id > 62562) {out='Item added around April 2025'}
+if (id > 63150) {out='Item added around May 2025'} //based on girin whose id comes right after the wavecrest items, despite actually being added in may
+if (id > 63604) {out='Item added around June 2025'}
+if (id > 64196) {out='Item added around July 2025'}
+if (id > 64729) {out='Item added around August 2025'}
+if (id > 65066) {out='Item added around September 2025'}
+if (id > 65345) {out='Item added around October 2025'}
+if (id > 65725) {out='Item added around November 2025'}
+if (id > 66124) {out='Item added around December 2025'}
+
+if (id > 66695) {out='Item added around January 2026'}
+if (id > 67231) {out='Item added around February 2026'}
+if (id > 67593) {out='Item added around March 2026'}
+if (id > 67979) {out='Item added around April 2026'}
+if (id > 68317) {out='Item added around May 2026'}
+if (id > 68634) {out='Item added around June 2026'}
+if (id > 68916) {out='Item added around July 2026'}
+if (id > 69307) {out='Item added around August 2026'}
+if (id > 69729) {out='Item added around September 2026'}
+if (id > 70081) {out='Item added around October 2026'}
+if (id > 70534) {out='Item added around November 2026'}
+if (id > 70895) {out='Item added around December 2026 or later'}
+
+//if (id > 999999) {out='Item added around January 2026'}
+//if (id > 999999) {out='Item added around February 2026'}
+//if (id > 999999) {out='Item added around March 2026'}
+//if (id > 999999) {out='Item added around April 2026'}
+//if (id > 999999) {out='Item added around May 2026'}
+//if (id > 999999) {out='Item added around June 2026'}
+//if (id > 999999) {out='Item added around July 2026'}
+//if (id > 999999) {out='Item added around August 2026'}
+//if (id > 999999) {out='Item added around September 2026'}
+//if (id > 999999) {out='Item added around October 2026'}
+//if (id > 999999) {out='Item added around November 2026'}
+//if (id > 999999) {out='Item added around December 2026'}
+
+out = out + '<br><br><a href="https://www1.flightrising.com/game-database/item/' + id + '" target="_blank">Game Database link</a>'
+document.getElementById("itemdate").innerHTML = out
+}
+
+// --------------------------------
+
+function apr2022() {
+userid = document.getElementById("userid2022").value;
+dragid = document.getElementById("dragonid2022").value;
+calc = Number(userid)+Number(dragid)
+calc = calc % 236 //normally its +1 but since im checking an array that undoes the +1
+
+document.getElementById("out2022").innerHTML = fortune[calc]
+}
+
+fortune = [ 
+"The odds are not in your favor. Expect a wegg.",
+"A wary stranger will become a familiar friend.",
+"Trouble is <b>brewing</b>.",
+"A <b>forgetful friend</b> will seek your guidance.",
+"When defeat looks certain, a bold strategy can win the day.",
+"When you’re uncertain of your next steps, ask a <b>stone-faced acquaintance</b> to lead the way.",
+"A <b>croaker </b>in hand is worth two (2) in the <b>Mire</b>.",
+"A <b>Glorious Gift</b> is sure to be rendered to your care.",
+"Be wary of what you awaken when you dig.",
+"Your clan's future is bright.",
+"The unplanned project is the best project.",
+"Surely it won't hurt if you check the auction house just one more time?",
+"Dragons who list fast often list for the incorrect amount.",
+"Help a friend remember their 10 questions and they may help you one day.",
+"With your current build, doom awaits you in Redrock Cove.",
+"A dragon you once thought your ally lair plans your early demise.",
+"Sometimes it's not the dragon with the triples, but the dragon with the beautiful eyes that will win your heart.",
+"But what did your familiar awaken to?",
+"Dragons with unfinished bios are often sold.",
+"Unnamed offspring are in your lineage future.",
+"Try oh try, for the XXY.",
+"According to all known laws of aviation, there is no way that a Snapper should be able to fly.",
+"You will someday snag the \"FIRST!!!\" on a newspost.",
+"Dragons who circumvent the profanity filter do so at their clan's peril.",
+"Progens are never gonna give you up, never gonna let you down...",
+"You will never know what becomes of offspring exalted to the Tidelord.",
+"A Shocking Streak is in your future if you Switch it up.",
+"Treasure hoarded away will be there just when you need it most.",
+"The exchange rate fluctuations are like the whims of a mad god.",
+"Someday the world will see your scales shine.",
+"A great future awaits those who organize their lairs chronologically.",
+"A storied future awaits the fandragon.",
+"A dragon with a clear head is a dragon well-fed.",
+"Dragons who eat well may earn life's bonuses.",
+"Doom looms for those who presume they can always resume Glimmer and Gloom.",
+"Studies show that dragons who bond with their familiars daily lead healthier, happier lives.",
+"Someday you may learn who Marva truly is... but it is not this day.",
+"A trading post dragon you know may harbor a secret...",
+"A passing Flutterbun giggles at you, this could mean good things.",
+"A new friend waits for you in the Auction House.",
+"Baldwin's cauldron is particularly bubbly today. Be wary.",
+"Have you asked <i>why</i> is your familiar?",
+"Clan lore comes to fruition...",
+"An image of the unfinished project dragon flashes before you...",
+"It's going to be a rough day, take some time to bond with your familiars.",
+"Only I can see your truth...for 1,000 gold.",
+"You dream all your eliminates miss, today's not your day.",
+"The wind beneath your wings is particularly strong today.",
+"Your flight's deity smiles today.",
+"The Marketplace restock favors you.",
+"Never call an Ancient Breed old...it will certainly bring misfortune.",
+"Oof...*<i>inhales</i>* that's no good.",
+"Something lurks behind you...made you look!",
+"Hello [DRAGONNAME]! You are one of [NUMBER] lucky winners! Visit [MAPLOCATION] to claim your prize!",
+"Pay your gems forward and you'll have good luck for a year. Who are we kidding? You're a dragon—HOARD THEM.",
+"Why isn't it called Fortnight of the Nocturne?",
+"The prophecy you seek is written on a different scroll. Good luck finding it!",
+"You will gather items in the correct location today. I can feel it.",
+"A dozen eggs. A teaspoon of sugar. Three cups flour. Darn it, wrong parchment.",
+"All other prophecies are wrong except for this one.",
+"You may not have chosen your tertiary gene color, but it's unique to you. Wear it proud!",
+"Do you like me? Yes No Next question",
+"I see treasure in your future... though, it is not yours.",
+"If you unroll this parchment a little further, you'll find a cheat code to win <i>Flight Rising</i>.",
+"Your future looks Marva-lous!",
+"Today is the tomorrow you dreamed about yesterday.",
+"The real prophecy is written in invisible ink.",
+"Run.",
+"<b>Plundered goods</b> await you.",
+"Don't overlook the value of <b>flattery</b>.",
+"When life gives you <b>molted scales</b>, make <b>Venomscale Bracers</b>.",
+"Rewards come to those that dig and dig and dig.",
+"A certain <b>enthusiastic collector</b>'s wishlist is never satisfied.",
+"No raffle was ever won by a ticket unpurchased.",
+"<b>YOU ARE VERY STRONG!</b>",
+"Long buried wonders are unearthed where the three headed horror walks.",
+"Two heads are better than one. Three or more is a sign to run.",
+"The winds of the <b>Zephyr Steppes</b> play a song for you.",
+"The waters of the <b>Shoredeep</b> Presage hold a secret for you.",
+"The swaying branches of the <b>Behemoth</b> points you to your destiny.",
+"A knotty mystery awaits you in the <b>Foxfire Bramble</b>.",
+"Your future will be forged in the <b>Great Furnace</b>.",
+"Your current life will take on a new charge at the <b>Tempest Spire</b>.",
+"The <b>Sundial Terrace</b> will tell you more than the time of day if you know how to look.",
+"A treasure of unrealized value is yours to find in the <b>Colonnades of Antiquity</b>.",
+"A hidden message is written to you in the glowing blossoms of the <b>Starwood Strand</b>.",
+"The <b>Abiding Boneyard</b> will test your strength and find you stronger for the challenge.",
+"You will lose your path but find yourself in the <b>Reclaimer's Glacier</b>.",
+"Isn't it annoying when you get a fortune that's not actually a fortune?",
+"This scroll will explode in <b>ten seconds</b>...",
+"You will play <i>Flight Rising</i> today!",
+"You are very fortunate!",
+"Okay, now it's your turn to do my fortune!",
+"Looks like everything's going your way! For now...",
+"Please, they're making us write these at talonpoint! <b>Send help!</b>",
+"Gonna level with you, this fortune is best left unknown. Trust me, you'll be happier for it.",
+"A mysterious Pearlcatcher will walk into your life and really complicate things. Maybe stay home today.",
+"The tides bring trouble to some and fortune to others.",
+"You'll find that missing <b>Mistral Mahjong</b> tile under the table.",
+"Your efforts will be rewarded if you mediate a dispute between <b>Glimmer and Gloom</b>.",
+"A dragon CAN change its stripes—with the right scroll, that is.",
+"Your fate can change quicker than an <b>ultimate buttersnake</b>.",
+"That tertiary color looks perfect on you!",
+"The Marketplace will stock in your favor.",
+"A watched cauldron never boils.",
+"That next boss encounter will certainly bequeath a familiar. Or is it the one after that...?",
+"Good things don't always come in Gilded Chests.",
+"If you arrange all these scrolls you can reveal a secret message. What's this? It reads... \"GET BACK TO WORK.\" Oh.",
+"Don't let your Curious Parasol open indoors.",
+"One dragon's duplicate is another dragon's transmutation material.",
+"The magic in your nests seems favorable today.",
+"Blue goo comes to those who wait.",
+"The Auction House item you've been yearning for has just dropped in price.",
+"It doesn't want you to know this, but that potted cactus really likes hugs.",
+"Rotate three times counter clockwise to... Wait. This is the instruction manual for a Pocketmouse.",
+"If you get a frame-perfect tap in the Trading Post, you can clip behind Pinkerton and gain access to—<i>The rest of this scroll is torn away</i>...",
+"The dragon this scroll appears for is one of uncommon beauty.",
+"The print on this scroll is too small... Perhaps the dragon reading it needs glasses?",
+"Today is the perfect day to edit this dragon's bio.",
+"The answer to your quandary awaits in the <b>Forbidden Portal</b>.",
+"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin at felis ante. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per incept himenaeos.",
+"A wise dragon periodically clears their browser's cache.",
+"To exalt, or not to exalt, that is the question. Or is it exhalt? Exhault? Exhult? Exult? <i>I can't remember!</i>",
+"Your flight's deity frowns today. Uh oh!",
+"Writer's block is <i>the worst</i>.",
+"Remember to incubate your nests!",
+"Luminax is sad. Why did you run away?",
+"Gaoler is the new gif.",
+"I have a good feeling about your odds in the Blooming Grove.",
+"I'd stay clear of the <b>Boreal Wood</b> for now.",
+"You'll meet a <b>trickster</b> if you visit the <b>Bamboo Falls</b>.",
+"Take the path less traveled in the <b>Woodland Path</b>. Not that one, the other one!",
+"The eerie silence of the once boisterous <b>Rainsong Jungle</b> is broken by a sharp sudden snap! Don't turn around.",
+"A dancing ember will lead you safely through the <b>Scorched Forest</b>.",
+"Be extra cautious around any cacti you encounter in the <b>Sandswept Delta</b>. They aren't all what they seem.",
+"You'll find what you lost in the <b>Forgotten Cave</b>.",
+"I wouldn't make any plans to visit the <b>Thunderhead Savanna</b> today.",
+"It would be wise to catch tonight's setting sun on the tranquil beaches of <b>Redrock Cove.",
+"You will find a valuable trinket below the murky surface of the <b>Waterway</b>.",
+"You are certain to achieve victory in the <b>Arena</b>, if you dare to accept the challenge.",
+"Watch your step if you visit the <b>Volcanic Vents</b>.",
+"A impulse trip to the <b>Crystal Pools</b> would prove most profitable.",
+"A visit to the <b>Harpy's Roost</b> will be enlightening... just remember to look up.",
+"Your fortune is unclear. You will either find something in the <b>Ghostlight Ruins</b> or something... will find you.",
+"Don't poke at the mushrooms in the <b>Mire</b> or you may find something unexpected poking back.",
+"A gold hued messenger has something to tell you in the <b>Kelp Beds</b>. Bring a friend who can understand porpoise.",
+"Don't dawdle in the <b>Golem Workshop</b> and <i>definitely</i> don't stop to investigate what made that clunk sound.",
+"It's called the <b>Forbidden Portal</b>. I doubt <i>anything</i> I write here is going to dissuade you from going if the name doesn't already.",
+"It's a good day to read the <b>Aged Tome</b> that's been sitting in your hoard for years.",
+"A <b>certain dragon</b> has been thinking of you.",
+"A foray into advanced <b>alchemical research</b> will be well rewarded.",
+"An overlooked deal is awaiting you in the <b>Auction House</b>.",
+"An organized lair is a happy lair.",
+"A <b>random scry</b> will make you cry.<br><br>[<a href=\"https://www1.flightrising.com/scrying/predict\" target=\"_blank\">Links to a random dragon in the Scrying Workshop</a>]",
+"You will soon see a cute dragon.<br><br>[<a href=\"https://www1.flightrising.com/scrying/predict?age=0\" target=\"_blank\">Links to a random hatchling-aged dragon in the Scrying Workshop</a>]",
+"The answers for the next 10 rounds of <b>Higher or Lower</b> are: higher, higher, lower, higher, higher, lower, lower, lower, higher, lower.",
+"Your lucky <b>Mistral Mahjong</b> layout for today is butterfly.",
+"You'll do well in <b>Shock Switch</b> today. The fairground game, not the electrical prank that certain unprofessional dragons in the Lightning flight play on each other.",
+"Your memory will serve you well in <b>Runestones of the Arcanist</b>.",
+"Your personal best <b>Jigsaw score</b> is ripe to be surpassed!",
+"<b>Tidal Trouble</b> will be no trouble at all for you.",
+"Challenge yourself in <b>Shock Switch</b> and you will gain more than mere treasure.",
+"All your plans will fall into place in <b>Glimmer and Gloom</b>.",
+"Expect the unexpected... unless you're already expecting that.",
+"An extra lucky find awaits if you <b>gather</b> in the right spot.",
+"A keen eye will catch the apparel you were looking for at a great price!",
+"You will find your answer in the <b>Hewn City</b>.",
+"A dip in the tidepools of the <b>Tsunami Flats</b> would do you well.",
+"A trip through the <b>Highland Scrub</b> will be equal parts challenging and rewarding.",
+"You will run into an old friend in <b>Cinderslag</b>.",
+"Take a break at the <b>Snowsquall Tundra</b> before you continue your journey.",
+"You will find an enlightening document deep in the <b>Tourmaline Archives</b>.",
+"You will make a new ally at the <b>Rotrock Rim</b>. Or is it two allies?",
+"When you grow weary, <b>Cloudsong</b> will rejuvenate your spirit for adventure.",
+"Your quest will find new meaning at the <b>Greatwyrm's Breach</b>.",
+"<b>Murkbarrow Close</b> will prove more welcoming than you expected.",
+"You'll make it to the <b>Worldedge Wetlands</b>, but your journey will take you even further.",
+"A long kept secret will soon come to light.",
+"When the battle seems lost, a friend will <b>eliminate</b> the threat.",
+"A chance encounter with an old friend will clear up an even older mystery.",
+"A long neglected task is ready to be conquered.",
+"Heed the <b>elder longneck's warning</b>.",
+"A <b>centaur in need</b> will pay back your kindness threefold.",
+"A <b>masked harpy</b> will provide the answer you seek... if you listen carefully.",
+"A <b>serthis medic</b> has the potion you seek.",
+"A <b>bored maren</b> knows a safer route, and will share the knowledge for an entertaining story.",
+"A <b>young hatchling</b> will notice what everyone else overlooked.",
+"Today is a good day to learn a new skill.",
+"A friend is hoping to hear from you today.",
+"A chance encounter with a stranger will send your life into a new direction.",
+"Your hard work is about to pay off!",
+"A lucky break will present itself shortly. Be ready for it!",
+"Your plan is about to hit an unexpected bump. Adjust quickly and you'll be better for the experience.",
+"Rough waters ahead. Don't lose focus.",
+"A <b>clan elder</b> will entrust you with an important task.",
+"A member of your clan will call in a favor.",
+"A quarrel within your clan must be resolved now, or it will grow into a greater conflict.",
+"A dragon with no clan will seek the shelter of your home and the warmth of your heart.",
+"A clan with free space is a clan that's about to expand.",
+"An <b>experienced warrior</b> seeking an apprentice has noticed you.",
+"Your clan should seek new territory to gather.",
+"A rival clan will challenge you... to a <b>Mistral Mahjong</b> tournament.",
+"There is a <b>traitor</b> in your clan.",
+"You will find a <b>forgotten treasure</b> buried in your hoard.",
+"A <b>new familiar</b> will bring your clan luck.",
+"Your nest will welcome a <b>lucky hatch</b> soon.",
+"A <b>beloved dragon</b> will soon be leaving for an adventure.",
+"I see a <b>six (6) egg nest</b> in your future. Wait... <b>how?!</b>",
+"A loyal familiar is about to <b>awaken</b>!",
+"The familiar you've been looking for will soon appear!",
+"A <b>daring new accent</b> will turn a few heads.",
+"Loading...",
+"I predict that this scroll will vanish within <b>24 hours</b>.",
+"The future is unknowable. To believe otherwise is to exclude the possibility of free will.",
+"Mistakes were made. You can probably try that again, though.",
+"This scroll is presented to [DRAGONNAME] in recognition of [HIS/HER/THEIR] many achievements in the field of [BATTLE/RESEARCH/ART/ALCHEMY/FLOWERS].",
+"Your gathering team will return <b>triumphant</b>! Their efforts will procure one (1) beetle and... that's it.",
+"The contents of this specific scroll were written by the <b>Which Waystone Pro</b>, who proceeded to use up all of the available space to credit this work rather than write an actual prediction.",
+"You will soon break your personal record for correct guesses in <b>Higher or Lower</b>. However, Scribbles remains the champion.",
+"You will plan to visit the <b>Trading Post</b> but, once again, accidentally go to the <b>Crossroads</b> instead.",
+"I predicted you'd click on me.",
+"You will receive a chest that contains a <span style=\"font-size: 80%\">chest that contains a <span style=\"font-size: 80%\">chest that contains a <span style=\"font-size: 80%\">chest that contains a <span style=\"font-size: 98%\">chest that...</span></span></span></span>",
+"It's actually a sign of good luck when <b>Swipp</b>, <b>Pipp</b>, and <b>Tripp</b> offer you the same item.",
+"Be extra careful before accepting <b>Crim's</b> next offer.",
+"<b>Tomo</b> is going to tell you a shocking secret about <b>Joxar</b>... as soon as she remembers what it is.",
+"<b>Pinkerton</b> has saved an extra special item for you today.",
+"Five of <b>Fiona's</b> fantastic and friendly familiars will fancy your flattery.",
+"You will find something unusual at the bottom of <b>Baldwin's cauldron.</b>",
+"The best gift you can give <b>Galore</b> is an unexpected visit.",
+"A song is stuck in your head. Something about a baby granite thresher doo, doo, doo, doo, doo, doo...",
+"Feeling stuck? A <b>scatter scroll</b> always mixes things up. Whether that's a good thing is another matter.<br><br>[Links to the Scrying Workshop with the dragon's colors scattered]",
+"Have you considered this primary gene?<br><br>[Links to the Scrying Workshop with a random primary gene]",
+"Feel like trying out a new secondary gene?<br><br>[Links to the Scrying Workshop with a random secondary gene]",
+"Hear me out. What would you say to this tert?<br><br>[Links to the Scrying Workshop with a random tertiary gene]",
+"Be careful when handling that scatter scroll! Oops...<br><br>[Links to the Scrying Workshop with the dragon's colors scattered]",
+"You were so small back then! <b>[or, if the dragon is a hatchling]</b> You look so big!<br><br>[Links to the Scrying Workshop with the dragon's age switched]"
+]
+
+// --------------------------------
+
+function apr2026() {
+userid = document.getElementById("userid2026").value;
+dragid = document.getElementById("dragonid2026").value;
+calc = Number(userid)+Number(dragid)
+calc = calc % 465 //normally its +1 but since im checking an array that undoes the +1
+
+param1 = document.getElementById("par1_2026").value
+
+if (calc==455) {
+param1 = param1.toLowerCase()
+if (document.getElementById("par1_2026").value=='aether') {output = 'Ate the most books<br><br>[Insert dragon\'s breed in the first parameter box]'}
+else {output = 'Read the most books<br><br>[Insert dragon\'s breed in the first parameter box, case insensitive]'}
+}
+
+else if (calc==456) {
+param1 = param1.toLowerCase()
+if (document.getElementById("par1_2026").value=='aberration') {output = 'Two of a kind<br><br>[Insert dragon\'s breed in the first parameter box]'}
+else {output = 'One of a kind<br><br>[Insert dragon\'s breed in the first parameter box, case insensitive]'}
+}
+
+else if (calc==457) {
+param2 = document.getElementById("par2_2026").value
+param3 = document.getElementById("par3_2026").value
+output = 'Coolest dragon with a ' + param1 + ', ' + param2 +', and ' + param3 + ' color combo.<br><br>[Insert dragon\'s colors (copy paste for accuracy) into the parameter boxes]'
+}
+
+else if (calc==458) {output = 'Best dragon with a ' + param1 + ' wingspan<br><br>[Insert dragon\'s wingspan in the first parameter box (copy paste with m for accuracy)]'}
+else if (calc==459) {output = 'Nearly ' + param1 + ' longer than a tufted leaf beetle<br><br>[Insert dragon\'s length in the first parameter box (copy paste with m for accuracy)]'}
+else if (calc==460) {output = 'knitted a ' + param1 + ' long scarf<br><br>[Insert dragon\'s length in the first parameter box (copy paste with m for accuracy)]'}
+else if (calc==461) {output = 'Able to lift ' + param1 + '<br><br>[Insert dragon\'s weight in the first parameter box (copy paste with kg for accuracy)]'}
+else if (calc==462) {output = 'Exquisite use of the ' + param1 + ' primary gene<br><br>[Insert primary gene in the first parameter box (copy paste with breed name for ancients)]'}
+else if (calc==463) {output = 'Lovely demonstration of the ' + param1 + ' secondary gene<br><br>[Insert secondary gene in the first parameter box (copy paste with breed name for ancients)]'}
+
+else if (calc==464) {
+param1 = param1.toLowerCase()
+if (param1=='earth') {output='Used Earthquake! Its supereffective!<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+else if (param1=='plague') {output='Only weakness is Ground and Psychic types<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+else if (param1=='wind') {output='Used Brave Bird! Its supereffective!<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+else if (param1=='water') {output='Used Scald! Its supereffective!<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+else if (param1=='lightning') {output='Only weakness is Ground type<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+else if (param1=='ice') {output='Used Ice Beam! Its supereffective!<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+else if (param1=='shadow') {output='Only weakness is Ground and other Ghost types<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+else if (param1=='light') {output='Only weakness is Steel and Poison types<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+else if (param1=='arcane') {output='Only weakness is Bug and Ghost types<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+else if (param1=='nature') {output='Used Razor Leaf! Its supereffective!<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+else if (param1=='fire') {output='Used Fire Blast! Its supereffective!<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+else {output='<br><br>[Insert dragon\'s flight in the first parameter box, case insensitive]'}
+}
+
+//any other award
+else {output = award[calc]}
+document.getElementById("out2026").innerHTML = output
+}
+
+award = [ "Used a scatter scroll and rolled the exact same color combination",
+"Stuck inside a mimic award",
+"Most accurate pebble thrower",
+"Highest pogo stick jump (without crashing)",
+"Best rhyme for \"orange\"",
+"Keeper of the book of secret clan cooking recipes",
+"Certified perfect pitch",
+"Loudest clapping sound with a single claw",
+"Hide-and-seek champion",
+"Swiftest swapper at Swipp's Swap Stand",
+"Knows everything that can ever be known",
+"Very reliable friend",
+"Most surprising backstory",
+"Caught the Windsinger's tail",
+"World's best boss",
+"Created a renaissance movement in the cave painting community",
+"Best secrets keeper",
+"Egg was confused for a rock",
+"Able to name all Everbloom Gardens flora",
+"Won first place in the deity-themed bake sale competition",
+"Best sneeze",
+"Bounced higher than anyone else while wearing springs",
+"Figured out how to change elements, but then forgot",
+"Successfully avoided mixing up Glass and Gloss' names",
+"Best sweet songbird imitation",
+"Recommended every song in Earthshaker's classic rock playlist",
+"Most bramble accumulated while traveling through Foxfire Bramble",
+"Ate two gallons of frostbite dryad produced ice cream without getting brain freeze",
+"Can play a violin so soulfully that it brings a tear to Icewarden's eye",
+"Most memorable name",
+"Most raindrops counted in a single storm",
+"Participated - good for you!",
+"Swapped Pinkerton and Crim's collections",
+"Quickest braider",
+"Largest foraging compendium",
+"Fastest tokay gecko wrangler",
+"Prettiest pocket gravel",
+"Best checkerboard board flipper",
+"Most accidental needlepricks at Sophie's Splendid Stitches<br><br>[Originally was \"pricks\" but the forums filter it]",
+"Guessed the number Flipp was thinking at Swipp's Swap Stand",
+"Most socks lost and found",
+"Survived drinking plague goop",
+"Keeps getting the same piece of apparel in every spare inventory crate",
+"An isopuppy followed you home",
+"Largest personal library of mystery books",
+"Voted most smol",
+"Forgot why you entered this room",
+"Weirdly good at predicting the weather",
+"Goodest taters",
+"Most likely to scare the Shade",
+"Most likely to succeed in library science",
+"Recipient of the \"Didn’t get an award\" award",
+"Your emo ballad has moved the Shadowbinder",
+"Crafted the most dribbly candles for Night of the Nocturne",
+"Fainted the most in the coliseum",
+"Can easily distinguish Midnight from Abyss",
+"Got lost in Boreal Wood with a longneck wanderer for 20 days",
+"Finished a doctoral dissertation on the migratory patterns of rainbow sprites",
+"Used up all available resources at Arlo's Ancient Artifacts",
+"Subtle magical markers indicate you have a distant swiftwing ancestor",
+"Bravest coppercoil spider catcher",
+"Best at singing in the shower",
+"Most coarse, rough and irritating sand. Great Pillar, it's everywhere!",
+"Hasn't heard about fae necks yet",
+"Received a coupon for one free courier delivery by Pearl",
+"Sold the most bootleg copies of Toridae Mythology",
+"Can reliably flip a coin so it lands on heads 90% of the time",
+"Poetry slam champion",
+"Properly pronounces \"pauciloquy\"",
+"Featured in \"Better Lairs and Hoards\" magazine",
+"Longest gone without stubbing their toe",
+"Has signatures from all eleven deities",
+"Roasted marshmallows near the Flamecaller and got away with it",
+"Furthest slide down a snowdrift",
+"Can tie 45 different sailing knots",
+"Best dancer in Sornieth",
+"Has so much treasure it broke the counter",
+"Learned a new technique for catching hippocamp mackerel from a maren fisher",
+"Best at playing music with a blade of jungle grass",
+"Biggest boulder lifted (approximately the size of a large boulder)",
+"Good eater",
+"Found a lost ambush stone and scared yourself in the process",
+"Survived having brunch with the Plaguebringer - this time",
+"Most convincing fish size exaggerator",
+"Forgot more about ball-jointed bogsneak than you will ever know",
+"Your hollowed log drum kit skills have impressed the Gladekeeper",
+"Most accurate aspen tree identifier",
+"Able to navigate using only the stars and wind currents",
+"Best pie recipe",
+"Conqueror of all six Mahjong layouts",
+"Won \"Best of Show\" in tapestry weaving",
+"Saltiest dragon award",
+"Helped Edgar deliver an extra heavy parcel",
+"Most shiny and vibrant noggle",
+"Finally collected enough chess pieces to make a set - how do you play again?",
+"Found two snowflakes that were the same",
+"\"Super Cool Person\" plaque (awarded by Sinclair at Swipp's Swap Stand)",
+"Reminded Tomo about Scribbles' Birthday",
+"Fastest runner in the Sunbeam Ruins Marathon",
+"A chip off the 'ol Waystone",
+"Best floral arrangement",
+"Reads books faster than an aether can eat them",
+"The Arcanist appreciates your chiptune rendition of his favorite pop fusion country song",
+"Keenest bird spotter",
+"Most impressive gravel collection",
+"Snatched the last Platinum Ore from Swipp's Swap Stand",
+"Caught a spotted grasshopper with the most spots",
+"Found the coolest stick",
+"Cloud shape spotter champion",
+"The best at planning - just look at these plans!",
+"Featured Fallbrush Fraud Flatterer at Fiona's Fantastic Familiars",
+"Most knowledgeable herbalist in Wispwillow Grove",
+"Attempted to give the Gladekeeper a poodle cut",
+"Came in second place against the Earthshaker in a staring contest",
+"Sewer sludge baking champion",
+"Secretly keeping everything going and running smoothly",
+"Going to be the next featured dragon - probably",
+"Found a thorntail treasure cache (entirely gravel)",
+"Best ice cube collection from Reclaimers Glacier",
+"Owns 100 mammertee plushies",
+"Received a subtle nod of approval from Arvelle",
+"Finder of the quintessentially graveliest piece of gravel ever",
+"Saw a baku move once",
+"Lost to the Arcanist in a game of 52 card pickup",
+"Artifracture beta tester",
+"Most special eyes",
+"Saw a really big noggle",
+"Discovered a new digsite filled with fluted bat spoons",
+"Slacked off without the Stormcatcher noticing",
+"Master of the Runestones",
+"\"Keeps falling up\" award",
+"Finder of the missing jigsaw piece",
+"Wrote the most conspiracy theories about genes",
+"Invented a card trading game featuring cheerful residues",
+"The favorite perch for wild birds, whether you like it or not",
+"Greatest nonsensical argument made",
+"Largest miniature collection",
+"Really good at finding lost pearlcatcher pearls",
+"Transmuted three blue sludges in a row",
+"Fed Fiona's adopted roc, Prudence, without losing a limb.",
+"Largest hoard of broken bottles",
+"Stared at the Millmeadow Windmills without getting dizzy",
+"Twenty days witout a typo",
+"Dominance MVP",
+"Most experimental off-recipe combination thrown into Baldwin's Bubbling Brew",
+"Stung by a jellyfish",
+"Sings lead vocals for \"Molten Scar\", Flamecaller's favorite heavy metal band",
+"Most suitable familiar",
+"Best bedtime story teller",
+"A very good dragon",
+"Pipp's favorite customer at Swipp's Swap Stand",
+"Best recital of \"The Epic Poem of the Shattered Pillar\"",
+"Most jokes about genes and jeans",
+"Most fluent when translating the Coatl language",
+"Fastest pebble counter",
+"Never told a lie, except for this one",
+"Avoided the gaze of a nearby all-seeing eye",
+"Really knowledgeable of all train related facts and can't wait for them to be invented",
+"\"Knows what the next ancient will be\" award",
+"Longest successful eliminate streak",
+"\"Most saved outfits \"award",
+"Eidetic memory for cloud shapes",
+"Dared to compliment the Icewarden's cute ears",
+"Most creative cotton candy concoction created for Susie's Sweet Sentiments",
+"Surprised Marva with an unexpected yet delightful prank",
+"Opened a stuck sugar star jar",
+"Fastest balloon popper",
+"Drew a perfect circle in a single swift stroke",
+"Recent benefactor of the floracat distribution system",
+"Got that bug out of their nose",
+"Found a rock that looks kind of like a Snapper",
+"Ate the most counterfeit chocolate doubloons",
+"Most humble dragon in all Sornieth",
+"Discovered a hidden 12th element",
+"Can play 78 musical instruments (not well)",
+"Composed a bamboo pan flute symphony for the Windsinger",
+"Invented a new way to blink",
+"Rock skipping champion",
+"The bright notes from your everlux-sting harp have reached the Lightweaver",
+"Great taste in music",
+"Hatched in the wrong nest",
+"Most eliminates missed in a row",
+"Most camouflaged when coliseum camping",
+"Was the cutest little egg",
+"Always looks both ways before crossing the street",
+"\"Buried in snow\" award",
+"Successfully drew a green banded shrimp",
+"Used spectroscopy to analyze the Lightweaver (results inconclusive)",
+"Your discordant jazz improvisations please the Plaguebringer",
+"Always knows the exact time of day to the second",
+"Started the newest dance craze",
+"Most enthusiastic wisp fruit collector",
+"Coziest gamer",
+"Got Tripp to laugh at Swipp's Swap Stand",
+"Fastest completed crossword - wait, that's not how you spell \"mannequin\"",
+"Figured out how magnets work",
+"The Tidelord's favorite li'l guy",
+"Largest hoard of left over Night of the Nocturne items",
+"Shiniest scales in the clan",
+"Glimmer & Gloom: Mediator of the year",
+"From afar the Tidelord hears the brassy notes of your rippleconch horn fanfare",
+"Stranded the longest in the Frigid Floes",
+"Looked right at Luminax without crying",
+"Organized a dozen rocks into a perfect circle - so satisfying!",
+"Possesses an expansive yarn hoard that will likely be inherited by their hatchlings",
+"Found a four-leaf clover",
+"Furthest distance ridden on a unicycle",
+"Canned arcane runes into alphabet soup",
+"Entire lair filled with battered vases",
+"Most likely to spend all their gold on model kits",
+"Most boop-able nose",
+"Recipient of the Higgins' Award for tolerable dinner guest",
+"Best back-scratcher",
+"Most kicks in their sleep",
+"Forging apprentice under cinder mith smiths",
+"Has a voice so soft and sweet that it can lull a snapper to sleep",
+"Sneezed the alphabet - quite impressive!",
+"Returned from a day of hunting with one collared lemming",
+"Wrote a poem about a chatty raven that refuses to fly away",
+"Knows all the lyrics to that one obscure difficult song",
+"Fastest button sewer",
+"Best Marva impersonation",
+"Got sucked into the Twisting Crescendo and lived",
+"Started Sorneith's first chain letter - the couriers would like to have a word with you!",
+"\"Broke the color wheel\" award",
+"Most pity votes",
+"Zapped by the Tempest Spire and lived",
+"Deftly avoided a terrible Crim trade",
+"Furthest glide without moving wings",
+"Most seasonally fashionable dragon (awarded by Sage)",
+"Counted the most stars visible in the night sky",
+"Gave Galore a Glorious Gift",
+"Brews the best tasting cup of tea",
+"Hatched with style",
+"Wrote a magnificent symphony on a killer keyboard",
+"Discovered Sophie's least favorite vegetable",
+"Honorary trading post merchant",
+"Most candy stars bedazzled on their apparel",
+"Highest flying paper kite",
+"Coolest seashell collection you've ever seen ever",
+"Untangled the most cords in Wiretangle Walk",
+"Most keys jingled",
+"Most Improved",
+"Lightning fast Shock Switch champion",
+"Most skilled hairdresser this side of the Central Sea",
+"Ate the most bittercrisp apples in under five minutes",
+"Synthesized edible arcane crystal candy",
+"Assigned to fill in as Avery's supervisor",
+"Sculpted the most accurate depiction of Marva",
+"Stuck on a floating door in flotsam town",
+"Longest jump rope session",
+"Most inscrutable handwriting",
+"The worst sunburn in Emberglow Hearth",
+"Sharpest pixels",
+"Most prickly pears eaten in the Charged Barrens",
+"Most catocala moths caught in one day",
+"Longest uninterrupted journaling streak",
+"Most likely to hoard and repurpose fine jars",
+"Has a leaked copy of the not yet released game Dagron Wars VIII",
+"Wrote the most fan theories about imperials",
+"Opened 200 chest and found no eggs award",
+"Tallest tower constructed out of discarded Roundsey's Raffle Roulette tickets",
+"Most iron treasure chests found while digging",
+"Longest time spent window shopping at the market",
+"Untroubled by tides: best bubble bursting",
+"The Stormcatcher's favorite EDM DJ",
+"Coolest wiggliest worm collection",
+"Owns property on every Sorneith moon",
+"Fanciest scribble loops",
+"Tangled in yarn",
+"Honorary Cannoneer - Avast! Watch yer aim, seadog! (awarded by Patches)",
+"Most organized collection of deity plushies",
+"Bested Arvelle in a duel",
+"Has never lost a battle ever in their whole life and never will award",
+"Most beautifully whistled song",
+"Plucked a pretty painted protobeast from Pinkerton's Plundered Pile",
+"Prettiest claws around",
+"Lowest limbo",
+"Received a custom painted portrait from Dripp at Swipp's Swap Stand",
+"Bested the Shadowbinder in a riddle contest",
+"Did absolutely nothing longer than anyone else",
+"Best paper hat crafter (awarded by Joxar)",
+"Invented a new swimming technique - it's not good, but it is original",
+"Best Obelisk impersonation",
+"Wrote a surprising short story titled \"The Raffle\"",
+"Still waiting for an Auction House delivery from Spitfire",
+"Most gravel found in their cereal",
+"Caught a gander of a goose today",
+"Soared with a sugar glider today",
+"Most reliable source of gossip",
+"Most trusted source for sage advice",
+"Beaniest toe beans",
+"Unbelievably good at Higher or Lower - are you cheating?",
+"Wrote a hit song in both Fire and Ice flights",
+"Found out what their higher purpose will be when exalted",
+"Stole a scroll from each of the eleven Sanctums",
+"Sucessfully said \"Some serthis seamstresses sew sassy silk sashes\" seven times fast",
+"Found a needlepuff in a haystack",
+"Can turn sweet strawberries into sour strawberries",
+"Talks to every person they see and takes on any task great or small",
+"Longest time balanced on tail",
+"Pet a corgi today",
+"Met a mainecoon today",
+"Fed a golden polish chicken today",
+"Had a ball hanging with a python today",
+"Loudest blinking",
+"Befriended a red eared slider today",
+"Talked to a toad today",
+"Donated the most sour kelp to Wayfinder Merrigan's crew",
+"Level 4 blast powder certified (Awarded by Velya and the Dragonhome Preservation Guild)",
+"Rescued an orange tabby from a tree",
+"Caught their own tail",
+"Most accurate self portrait painted with condiments",
+"Warrior recognition of hard work",
+"Learned a spell for finding lost accessories",
+"Pushed a watermelon the furthest up a hill using birch twigs",
+"Made a meal containing ingredients starting with every character of the Sornieth alphabet",
+"Woke up early (deserves praise)",
+"Built the most ellaborate house of cards",
+"Learned how to talk like a pirate from a scarlet macaw",
+"Cheese rolling champion on the Cloudscape Crags",
+"Destroyed the most crops by forgetting to water them",
+"Rescued a local village from famine by synthesizing a new potato species",
+"Perfected Ultra Instinct",
+"Hurt itself in its confusion!",
+"Neglected to read the most stopsigns",
+"Has never done anything wrong. Ever. In their life.",
+"Used a broomstick upside down",
+"Found a rock that turned out to be a geode",
+"Snuggliest nest",
+"When their face does that thing",
+"Snorted while laughing",
+"Was right about something once",
+"Can pronounce Sesquipnedal-ianituryakjwerp",
+"Burninated the most cottages",
+"Knows that reference",
+"Has completed all of their commissions!",
+"Once squired for Arvelle",
+"Has the most secret of secrets",
+"Created a large stampede of ceradae in the carrion canyon with their roar",
+"Has the most gum stuck to their feet",
+"The best snake oil seller",
+"Accidentally created a cult that worshipped gravel",
+"Created a monument to honor gravel",
+"Painted on their own genes",
+"Stolen most of their apparel from Crims pile",
+"Hatched from a microscopic egg",
+"ERROR: Too powerful to be contained in this page. Has found a way out through the matrix. BEWARE",
+"Bestest Buddy",
+"#1 Napper in Sornieth",
+"Fiona's Finest Friend",
+"Fiona's Finest Friend",
+"Pillaged the most ant colonies",
+"Created a bread so soft and delicious the recipe was immortalized on temple walls",
+"The lead role in the live-action adaptation of The Third Age",
+"Survived being winked at by Arvelle",
+"Well renowned blacksmith that crafts mithril armor, but for small bugs only",
+"Forgot to file their taxes",
+"Acquired a taste for freeform jazz",
+"Cant stop itching!!",
+"01000100 01110010 01100001 01100111 01101111 01101110 00100000 01110011 01100101 01100011 01110010 01100101 01110100 01110011",
+"Loading marvirus.exe...",
+"Saw a ghost and became friends",
+"Won a game of sports",
+"Got a full 8 hours of sleep",
+"Found the perfect rug - it really ties the room together",
+"Mastered an impressive magic trick",
+"Graduated magic school",
+"Assembled some-flat packed furniture without losing any parts",
+"Hit an archery target for the first time. It wasn't YOUR target, but it was A target.",
+"Properly applied PEMDAS to a mathematics question",
+"Built a shoddy energy reactor from used pinball machine parts",
+"Arvelle once praised your weapon maintenance",
+"Spared no expense",
+"Perfected your spiral yoga pose",
+"Assisted a guardian with their charge",
+"Snuck up on a bogsneak",
+"Is currently engaged in an annoying imitation game with a nocturne. Is currently engaged in an annoying imitation game with a nocturne. Stop mimicking me. Stop mimicking me.",
+"Can mask your magical energies so well that even a skydancer might overlook you",
+"Composed a symphony for fathom-song intended to be heard exclusively under water",
+"Mediated a dispute between an aberration and themself",
+"Designed a brush for extra thick gaoler coats",
+"Performed the lead role in the popular ballet \"Cirri Sky\"",
+"Got a reserved imperial into a chatty mood with your bright personality",
+"Can outrun an entire pack of mirrors",
+"Best navigator of the Viridian Labyrinth",
+"Made an omelette without breaking any eggs",
+"Most judicious cook in the kitchen",
+"Caught the longest oarfish",
+"Longest time spent coaxing a Ridgeback to the water",
+"Found a secret taped to the back of this plaque",
+"I'm trapped in this award, please refresh the page to release me!",
+"Flossed fangs every evening",
+"Best at finishing this award's...",
+"Is hanging in there",
+"Just has to finish this last report and then they can go home",
+"Spotted a rare corycat",
+"Is aware of the horrors",
+"Fastest map folder",
+"Put on a play at the Obscured Crescent",
+"Found the coolest bug",
+"Brewed the shiniest slimes in Baldwin's cauldron",
+"Skipped wing day",
+"Tracked the tiniest auction house fluctuation",
+"Most ticklish tail",
+"Fit the most scrolls in a single case",
+"Made a short story long",
+"Fell down the longest flight of stairs",
+"Tried adding fool's gold to the clan coffers",
+"Picked a peck of pickled puckerberries",
+"Discovered the secret ingredient of every anniversary cake",
+"Found something neat between a rock and a hard place",
+"Shoveled snow for Sage",
+"Raked leaves for Sage",
+"Fetched an umbrella for Sage",
+"Made a cold drink for Sage",
+"Left out food for a stray skycat",
+"Eats sweet wishes straight out of the jar",
+"Brought Avery a bean juice",
+"Rembered to wash claws after handling blacktongue peppers",
+"Never forgets a friend's hatchday",
+"Spent a lovely day with a tundra without saying a single word",
+"Impressed a pack of wildclaws with your hunting skills",
+"Discussed the nature of causality with an auraboa",
+"Joined a banescale choir",
+"Makes honey scented wax head polish for dusthides",
+"Writes on only the finest everlux crafted paper",
+"Considered by many sandsurges to be a potential Project Manager candidate",
+"Spent the last few years building up an immunity to Undertide venom",
+"Falls asleep to the rhythmic movements of a veilspun swarm",
+"First annual tail wrestling champion",
+"Knows the owlcats are not what they seem",
+"Spotted a spare rune on an Immaculate Tablet",
+"Collected a Super-Charged Sprocket",
+"Used a Glowing Ember as a den warmer",
+"Scried the unknowable from a Magical Shard",
+"Hid something from an All-Seeing Shroom",
+"Has a Deepearth Geode rock collection",
+"Keeps all the drinks in an Eternal Snow pile",
+"Found an extra bright Shimmering Pinecone",
+"Wrote a recipe for potato onion stew on a Messenger Scroll",
+"Broke a Giant Sand Dollar but glued it back together",
+"Fed a Bladed Flatleaf to a springbok",
+"Stopped a zombie outbreak only using an umbrella",
+"Learned the Wuxi Finger Hold",
+"Exceptionally good at catching sheep and collecting treasure at the same time. Now just needs a dragonfly.",
+"Has the most magnets stuck to their body",
+"Activated a volcano by blinking",
+"Grew the most rancid smelling rafflesia in a gardening contest. All the neighbors complained.",
+"Created a new type of plague at last week's potluck",
+"Discovered an unknown undesigned gene",
+"Simply the best!",
+"Most Congenial Dragon",
+"Did a good job. We're proud of you!",
+"Had this really weird dream where there was a river but it wasn't really a river and when you swam in it you could hear the thoughts of trees, but it was a different language so you couldn't really understand them. But you knew that what they were saying was important and then all the trees moved around you like a huge whirlpool and - you woke up",
+"Ate the most books (If dragon is an aether) / Read the most books (If dragon is not an aether)",
+"Two of a kind (If dragon is an aberration) / One of a kind (If dragon is not an aberration)",
+"Coolest dragon with a [primary color], [secondary color], [tertiary color] color combo.",
+"Best dragon with a [dragon wingspan] wingspan",
+"Nearly [dragon length] longer than a tufted leaf beetle",
+"knitted a [dragon length] long scarf",
+"Able to lift [dragon weight]",
+"Exquisite use of the [dragon primary gene] primary gene",
+"Lovely demonstration of the [dragon secondary gene] secondary gene",
+"Element themed award"
+]
+
+function scryconvert() {
+scrypic = document.getElementById("scryimg").value
+if (scrypic.includes('&dummyext=prev.png')) {
+scrypic2 = scrypic.split('&auth=')
+scrylinkie = scrypic2[0].replace('https://www1.flightrising.com/dgen/preview/dragon', 'https://www1.flightrising.com/scrying/predict')
+document.getElementById("scrylink").innerHTML = '<a target="_blank" href="' + scrylinkie + '">' + scrylinkie + '</a>'
+}}
+
+function dragicon() {
+//clears then reasd value
+document.getElementById("lair1").innerHTML = ''
+document.getElementById("avat1").innerHTML = ''
+document.getElementById("coli1").innerHTML = ''
+document.getElementById("colb1").innerHTML = ''
+document.getElementById("lair2").innerHTML = ''
+document.getElementById("avat2").innerHTML = ''
+document.getElementById("coli2").innerHTML = ''
+document.getElementById("colb2").innerHTML = ''
+dawidget = document.getElementById("widget").value
+
+//if it has the url
+if (dawidget.includes('[url=http')) {
+widgetsplit = dawidget.split('][img]')
+draglink = widgetsplit[0] + ']' //makes just the opening url tag
+
+origpic = widgetsplit[1].replace('[/img]', '')
+origpic = origpic.replace('[/url]', '')
+
+//lair image
+smallpic = origpic.replace('/rendern/350/', '/rendern/avatars/')
+smallpic = smallpic.replace('_350.png', '.png')
+document.getElementById("lair1").innerHTML = draglink + '[img]' + smallpic + '[/img][/url]'
+document.getElementById("lair2").innerHTML = '[img]' + smallpic + '[/img]'
+
+//avatar
+avapic = origpic.replace('/rendern/350/', '/rendern/portraits/')
+avapic = avapic.replace('_350.png', 'p.png')
+document.getElementById("avat1").innerHTML = draglink + '[img]' + avapic + '[/img][/url]'
+document.getElementById("avat2").innerHTML = '[img]' + avapic + '[/img]'
+
+//coli battle sprite
+colpic = origpic.replace('/rendern/350/', '/rendern/coliseum/battlesprites/')
+colpic = colpic.replace('_350.png', '.png')
+document.getElementById("coli1").innerHTML = draglink + '[img]' + colpic + '[/img][/url]'
+document.getElementById("coli2").innerHTML = '[img]' + colpic + '[/img]'
+
+//coli banner
+banpic = origpic.replace('/rendern/350/', '/rendern/coliseum/portraits/')
+banpic = banpic.replace('_350.png', '.png')
+document.getElementById("colb1").innerHTML = draglink + '[img]' + banpic + '[/img][/url]'
+document.getElementById("colb2").innerHTML = '[img]' + banpic + '[/img]'
+
+}
+
+//otherwise assume its an image
+else {
+console.log(dawidget)
+mtimesplit = dawidget.split('?mtime')
+origpic = mtimesplit[0]
+origpic = origpic.replace('[img]', '')
+origpic = origpic.replace('[/img]', '')
+
+//lair image
+smallpic = origpic.replace('/rendern/350/', '/rendern/avatars/')
+smallpic = smallpic.replace('_350.png', '.png')
+document.getElementById("lair2").innerHTML = '[img]' + smallpic + '[/img]'
+
+//avatar
+avapic = origpic.replace('/rendern/350/', '/rendern/portraits/')
+avapic = avapic.replace('_350.png', 'p.png')
+document.getElementById("avat2").innerHTML = '[img]' + avapic + '[/img]'
+
+//coli battle sprite
+colpic = origpic.replace('/rendern/350/', '/rendern/coliseum/battlesprites/')
+colpic = colpic.replace('_350.png', '.png')
+document.getElementById("coli2").innerHTML = '[img]' + colpic + '[/img]'
+
+//coli banner
+banpic = origpic.replace('/rendern/350/', '/rendern/coliseum/portraits/')
+banpic = banpic.replace('_350.png', '.png')
+document.getElementById("colb2").innerHTML = '[img]' + banpic + '[/img]'
+
+}
+}
+</script></html>
