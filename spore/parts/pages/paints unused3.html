@@ -5,11 +5,10 @@
 
 <h1>Unused block paints</h1>
 
-<div class="normalwrap">Work in progress!!
-The majority of these still have leftover textures. Thumbnails are diffuse textures colored accordingly with the blend factors, if they don't have colors then I use blue and red for color 1 and 2 respectively. These might be colored inaccurate to how the game tints them, I've been using a gradient for the alpha channel, but it seems like the game might make separate color "layers" from the alpha channel and layer them on top of one another, which has a somewhat different result. I'll update the images later
+<div class="normalwrap">The majority of these still have leftover textures. Thumbnails are diffuse textures colored accordingly with the blend factors, if they don't have colors then I use the default blue and default orange for color 1 and 2 respectively. These might be somewhat off from how the game colors them, but it's as close as I could get.<br><br>
 
-<details><summary>Current texture editing process</summary><ol class="nav">
-Using Paint.NET, this is done across multiple textures in a single file so I only need to make files for each of the blend mode combinations and then just rip from them. This isn't shown on the images on here yet!!! other than identity_paint I guess
+<details><summary>Texture editing process</summary><ol class="nav">
+Using Paint.NET, this is done across multiple textures in a single file so I only need to make files for each of the blend mode combinations and then just rip from them.
 <li>Take the diffuse texture</li>
 <li>Split the alpha and the color channels</li>
 <li>Make a new layer for color 1 and make its transparency a multiplication of that color's blend factor by 255</li>
@@ -18,7 +17,7 @@ Using Paint.NET, this is done across multiple textures in a single file so I onl
 <li>Use alpha mask (you can do this with several plugins) on both the color 1 and color 2 layers</li>
 <li>Flip alpha on color 1 (the black areas in the alpha is where color 1 goes)</li>
 <li>Take the specBump texture</li>
-<li>Remove its transparency, so we just discard the specular</li>
+<li>Remove its transparency, so just discard the specular</li>
 <li>Make it greyscale (BoltBait's Black and White+, set Paint.NET method, and Brightness to -15)</li>
 <li>Set the greyscaled bump layer to overlay blend mode</li>
 </ol></details><br>
@@ -409,7 +408,7 @@ Others that are certainly unused<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Basic_Pebble_Stone_05<hr>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_Pebble_Stone_05.png"><br>BE_Basic_Pebble_Stone_05<hr>
 <span class="miscinfo">"BE_Basic_Pebble_Stone_05"</span></div>
 <b>Color 1:</b> (0.439, 0.314, 0.275) <div class="color" style="--c: #705046"></div><br><span class="miscinfo">
 <b>Blend factor:</b> 0.65</span><br>
@@ -605,7 +604,7 @@ Others that are certainly unused<br>
 <b>Blend factor:</b> 0.8</span>
 <hr><span class="miscinfo">
 <b>modelRigBlockAMTag:</b> "wood"<br>
-<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently
+<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently and have unique normal maps
 </span></div></div>
 
 <div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_13.png"><br>BE_basic_plain_wood_13<hr>
@@ -616,7 +615,7 @@ Others that are certainly unused<br>
 <b>Blend factor:</b> 0.8</span>
 <hr><span class="miscinfo">
 <b>modelRigBlockAMTag:</b> "wood"<br>
-<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently
+<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently and have unique normal maps
 </span></div></div>
 
 <div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_14.png"><br>BE_basic_plain_wood_14<hr>
@@ -627,7 +626,7 @@ Others that are certainly unused<br>
 <b>Blend factor:</b> 0.8</span>
 <hr><span class="miscinfo">
 <b>modelRigBlockAMTag:</b> "wood"<br>
-<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently
+<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently and have unique normal maps
 </span></div></div>
 
 <div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_plain_wood_15.png"><br>BE_basic_plain_wood_15<hr>
@@ -638,7 +637,7 @@ Others that are certainly unused<br>
 <b>Blend factor:</b> 0.8</span>
 <hr><span class="miscinfo">
 <b>modelRigBlockAMTag:</b> "wood"<br>
-<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently
+<b>Parent:</b> TemplateBlockPaint<br>These four do have unique textures, they're tinted slightly differently and have unique normal maps
 </span></div></div>
 
 <div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Basic_shake_01.png"><br>BE_Basic_shake_01<hr>
@@ -674,7 +673,7 @@ Others that are certainly unused<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_stucco_03<hr>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_stucco_03.png"><br>BE_basic_stucco_03<hr>
 <span class="miscinfo">"BE_basic_stucco_03"</span></div>
 <b>Color 1:</b> (0.11, 0.18, 0.231) <div class="color" style="--c: #1c2e3b"></div><br><span class="miscinfo">
 <b>Blend factor:</b> 0.65</span><br>
@@ -685,7 +684,7 @@ Others that are certainly unused<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_basic_stucco_04<hr>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_basic_stucco_04.png"><br>BE_basic_stucco_04<hr>
 <span class="miscinfo">"BE_basic_stucco_04"</span></div>
 <b>Color 1:</b> (0.333, 0.22, 0.196) <div class="color" style="--c: #553832"></div><br><span class="miscinfo">
 <b>Blend factor:</b> 0.65</span><br>
@@ -1649,7 +1648,7 @@ Others that are certainly unused<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_50<hr>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_50.png"><br>BE_Tech_50<hr>
 <span class="miscinfo">"BE_Tech_50"</span></div>
 <b>Color 1:</b> (0.063, 0.239, 0.31) <div class="color" style="--c: #103d4f"></div><br><span class="miscinfo">
 <b>Blend factor:</b> 0.5</span><br>
@@ -1660,7 +1659,7 @@ Others that are certainly unused<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_59<hr>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_59.png"><br>BE_Tech_59<hr>
 <span class="miscinfo">"BE_Tech_59"</span></div>
 <b>Color 1:</b> (0.2, 0.29, 0.341) <div class="color" style="--c: #334a57"></div><br><span class="miscinfo">
 <b>Blend factor:</b> 0.5</span><br>
@@ -1668,7 +1667,7 @@ Others that are certainly unused<br>
 <b>Blend factor:</b> 0.7</span>
 <hr><span class="miscinfo">
 <b>modelRigBlockAMTag:</b> "tech"<br>
-<b>Parent:</b> TemplateBlockPaint<br>The color channel (the actual normal map) on its specBump texture was blacked out, so it's lacking a bump here
+<b>Parent:</b> TemplateBlockPaint<br>The color channel (the actual normal map) on its specBump texture was blacked out, so it's lacking a normal map here
 </span></div></div>
 
 <div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_64.png"><br>BE_Tech_64<hr>
@@ -1682,7 +1681,7 @@ Others that are certainly unused<br>
 <b>Parent:</b> TemplateBlockPaint
 </span></div></div>
 
-<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/dummyfile.png"><br>BE_Tech_65<hr>
+<div class="partcontainer"><div class="part"><div class="center"><img class="partimg" loading="lazy" src="files/placeholder/BE_Tech_65.png"><br>BE_Tech_65<hr>
 <span class="miscinfo">"BE_Tech_65"</span></div>
 <b>Color 1:</b> (0.451, 0.502, 0.325) <div class="color" style="--c: #738053"></div><br><span class="miscinfo">
 <b>Blend factor:</b> 0.5</span><br>
