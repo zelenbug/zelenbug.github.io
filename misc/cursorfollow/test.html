@@ -1,0 +1,299 @@
+<!DOCTYPE html><html><head>
+<title>cool dragon</title>
+<style>
+body { font: 16px trebuchet ms, sans-serif; }
+a { color: #0000EE; text-decoration: none; }
+a:visited { color: #551A8B; } a:hover, a:focus {text-decoration: underline;}
+
+.mover {
+width: 300px;
+height: 300px;
+position: absolute;
+left: 0;
+top: 0;
+background-size: 100%;
+image-rendering: pixelated;
+}
+#movey1 {background-image: url(1.png);}
+#movey2 {background-image: url(2.png);}
+#movey3 {background-image: url(3.png);}
+#movey4 {background-image: url(4.png);}
+#movey5 {background-image: url(5.png);}
+#movey6 {background-image: url(6.png);}
+#movey7 {background-image: url(7.png);}
+#movey8 {background-image: url(8.png);}
+#movey9 {background-image: url(9.png);}
+#movey10 {background-image: url(10.png);}
+#movey11 {background-image: url(11.png);}
+#movey12 {background-image: url(12.png);}
+#movey13 {background-image: url(13.png);}
+#movey14 {background-image: url(14.png);}
+#movey15 {background-image: url(15.png);}
+#movey16 {background-image: url(16.png);}
+#movey17 {background-image: url(17.png);}
+#movey18 {background-image: url(18.png);}
+#movey19 {background-image: url(19.png);}
+#movey20 {background-image: url(20.png);}
+</style></head><body>
+
+trying to make those cool 3d dragons i always saw on deviantart flash games.. but in js!! i cant find a way to get this thingy to move properly when you stop moving your mouse. i guess its funny when you stop moving and you can clearly see all of its segments though<br>
+its design isnt an oc or anything, i just pulled this out of my butt just for this html page
+
+<div id="movey20" class="mover"></div>
+<div id="movey19" class="mover"></div>
+<div id="movey18" class="mover"></div>
+<div id="movey17" class="mover"></div>
+<div id="movey16" class="mover"></div>
+<div id="movey15" class="mover"></div>
+<div id="movey14" class="mover"></div>
+<div id="movey13" class="mover"></div>
+<div id="movey12" class="mover"></div>
+<div id="movey11" class="mover"></div>
+<div id="movey10" class="mover"></div>
+<div id="movey9" class="mover"></div>
+<div id="movey8" class="mover"></div>
+<div id="movey7" class="mover"></div>
+<div id="movey6" class="mover"></div>
+<div id="movey5" class="mover"></div>
+<div id="movey4" class="mover"></div>
+<div id="movey3" class="mover"></div>
+<div id="movey2" class="mover"></div>
+<div id="movey1" class="mover"></div>
+
+</body><script>
+//https://stackoverflow.com/questions/2601097/how-to-get-the-mouse-position-without-events-without-moving-the-mouse
+pos1x=0
+pos1y=0
+pos2x=0
+pos2y=0
+pos3x=0
+pos3y=0
+pos4x=0
+pos4y=0
+pos5x=0
+pos5y=0
+pos6x=0
+pos6y=0
+pos7x=0
+pos7y=0
+pos8x=0
+pos8y=0
+pos9x=0
+pos9y=0
+pos10x=0
+pos10y=0
+pos11x=0
+pos11y=0
+pos12x=0
+pos12y=0
+pos13x=0
+pos13y=0
+pos14x=0
+pos14y=0
+pos15x=0
+pos15y=0
+pos16x=0
+pos16y=0
+pos17x=0
+pos17y=0
+pos18x=0
+pos18y=0
+pos19x=0
+pos19y=0
+pos20x=0
+pos20y=0
+
+document.addEventListener('mousemove', move, false)
+
+function move(event) {
+
+mousex = event.clientX - 100
+mousey = event.clientY - 100 //mousie...
+
+if (pos1x!=mousex) {
+pos1x = pos1x + (mousex - pos1x) / 10
+document.getElementById("movey1").style.left = pos1x + "px";
+}
+if (pos1y!=mousey) {
+pos1y = pos1y + (mousey - pos1y) / 10
+document.getElementById("movey1").style.top = pos1y + "px";
+}
+
+//the rest follow each element in the chain
+
+if (pos2x!=pos1x) {
+pos2x = pos2x + (pos1x - pos2x) / 2
+document.getElementById("movey2").style.left = pos2x + "px";
+}
+if (pos2y!=pos1y) {
+pos2y = pos2y + (pos1y - pos2y) / 2
+document.getElementById("movey2").style.top = pos2y + "px";
+}
+
+if (pos3x!=pos2x) {
+pos3x = pos3x + (pos2x - pos3x) / 2
+document.getElementById("movey3").style.left = pos3x + "px";
+}
+if (pos3y!=pos2y) {
+pos3y = pos3y + (pos2y - pos3y) / 2
+document.getElementById("movey3").style.top = pos3y + "px";
+}
+
+if (pos4x!=pos3x) {
+pos4x = pos4x + (pos3x - pos4x) / 2
+document.getElementById("movey4").style.left = pos4x + "px";
+}
+if (pos4y!=pos3y) {
+pos4y = pos4y + (pos3y - pos4y) / 2
+document.getElementById("movey4").style.top = pos4y + "px";
+}
+
+if (pos5x!=pos4x) {
+pos5x = pos5x + (pos4x - pos5x) / 2
+document.getElementById("movey5").style.left = pos5x + "px";
+}
+if (pos5y!=pos4y) {
+pos5y = pos5y + (pos4y - pos5y) / 2
+document.getElementById("movey5").style.top = pos5y + "px";
+}
+
+if (pos6x!=pos5x) {
+pos6x = pos6x + (pos5x - pos6x) / 2
+document.getElementById("movey6").style.left = pos6x + "px";
+}
+if (pos6y!=pos5y) {
+pos6y = pos6y + (pos5y - pos6y) / 2
+document.getElementById("movey6").style.top = pos6y + "px";
+}
+
+if (pos7x!=pos6x) {
+pos7x = pos7x + (pos6x - pos7x) / 2
+document.getElementById("movey7").style.left = pos7x + "px";
+}
+if (pos7y!=pos6y) {
+pos7y = pos7y + (pos6y - pos7y) / 2
+document.getElementById("movey7").style.top = pos7y + "px";
+}
+
+if (pos8x!=pos7x) {
+pos8x = pos8x + (pos7x - pos8x) / 2
+document.getElementById("movey8").style.left = pos8x + "px";
+}
+if (pos8y!=pos7y) {
+pos8y = pos8y + (pos7y - pos8y) / 2
+document.getElementById("movey8").style.top = pos8y + "px";
+}
+
+if (pos9x!=pos8x) {
+pos9x = pos9x + (pos8x - pos9x) / 2
+document.getElementById("movey9").style.left = pos9x + "px";
+}
+if (pos9y!=pos8y) {
+pos9y = pos9y + (pos8y - pos9y) / 2
+document.getElementById("movey9").style.top = pos9y + "px";
+}
+
+if (pos10x!=pos9x) {
+pos10x = pos10x + (pos9x - pos10x) / 2
+document.getElementById("movey10").style.left = pos10x + "px";
+}
+if (pos10y!=pos9y) {
+pos10y = pos10y + (pos9y - pos10y) / 2
+document.getElementById("movey10").style.top = pos10y + "px";
+}
+
+if (pos11x!=pos10x) {
+pos11x = pos11x + (pos10x - pos11x) / 2
+document.getElementById("movey11").style.left = pos11x + "px";
+}
+if (pos11y!=pos10y) {
+pos11y = pos11y + (pos10y - pos11y) / 2
+document.getElementById("movey11").style.top = pos11y + "px";
+}
+
+if (pos12x!=pos11x) {
+pos12x = pos12x + (pos11x - pos12x) / 2
+document.getElementById("movey12").style.left = pos12x + "px";
+}
+if (pos12y!=pos11y) {
+pos12y = pos12y + (pos11y - pos12y) / 2
+document.getElementById("movey12").style.top = pos12y + "px";
+}
+
+if (pos13x!=pos12x) {
+pos13x = pos13x + (pos12x - pos13x) / 2
+document.getElementById("movey13").style.left = pos13x + "px";
+}
+if (pos13y!=pos12y) {
+pos13y = pos13y + (pos12y - pos13y) / 2
+document.getElementById("movey13").style.top = pos13y + "px";
+}
+
+if (pos14x!=pos13x) {
+pos14x = pos14x + (pos13x - pos14x) / 2
+document.getElementById("movey14").style.left = pos14x + "px";
+}
+if (pos14y!=pos13y) {
+pos14y = pos14y + (pos13y - pos14y) / 2
+document.getElementById("movey14").style.top = pos14y + "px";
+}
+
+if (pos15x!=pos14x) {
+pos15x = pos15x + (pos14x - pos15x) / 2
+document.getElementById("movey15").style.left = pos15x + "px";
+}
+if (pos15y!=pos14y) {
+pos15y = pos15y + (pos14y - pos15y) / 2
+document.getElementById("movey15").style.top = pos15y + "px";
+}
+
+if (pos16x!=pos15x) {
+pos16x = pos16x + (pos15x - pos16x) / 2
+document.getElementById("movey16").style.left = pos16x + "px";
+}
+if (pos16y!=pos15y) {
+pos16y = pos16y + (pos15y - pos16y) / 2
+document.getElementById("movey16").style.top = pos16y + "px";
+}
+
+if (pos17x!=pos16x) {
+pos17x = pos17x + (pos16x - pos17x) / 2
+document.getElementById("movey17").style.left = pos17x + "px";
+}
+if (pos17y!=pos16y) {
+pos17y = pos17y + (pos16y - pos17y) / 2
+document.getElementById("movey17").style.top = pos17y + "px";
+}
+
+if (pos18x!=pos17x) {
+pos18x = pos18x + (pos17x - pos18x) / 2
+document.getElementById("movey18").style.left = pos18x + "px";
+}
+if (pos18y!=pos17y) {
+pos18y = pos18y + (pos17y - pos18y) / 2
+document.getElementById("movey18").style.top = pos18y + "px";
+}
+
+if (pos19x!=pos18x) {
+pos19x = pos19x + (pos18x - pos19x) / 2
+document.getElementById("movey19").style.left = pos19x + "px";
+}
+if (pos19y!=pos18y) {
+pos19y = pos19y + (pos18y - pos19y) / 2
+document.getElementById("movey19").style.top = pos19y + "px";
+}
+
+if (pos20x!=pos19x) {
+pos20x = pos20x + (pos19x - pos20x) / 2
+document.getElementById("movey20").style.left = pos20x + "px";
+}
+if (pos20y!=pos19y) {
+pos20y = pos20y + (pos19y - pos20y) / 2
+document.getElementById("movey20").style.top = pos20y + "px";
+}
+
+}
+
+</script>
+
+</html>

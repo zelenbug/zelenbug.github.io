@@ -1886,8 +1886,27 @@ Ignores skinpaint particles
 <tr><td>CE_mouth_beak_herbivore_04_dan</td><td>Ridged Bill</td></tr>
 </table><br>
 
-CE_mouth_beak_herbivore_04_dan is referenced in the cake editor files (Spore_Game.package\cake_editor_palette_items~\cake_page_parts.prop). Cake editor stuff is in the building editor page<br><br>
+CE_mouth_beak_herbivore_04_dan is referenced in the cake editor files (Spore_Game.package\cake_editor_palette_items~\cake_page_parts.prop). Cake editor stuff is in the building editor page
+
+<hr>
+
+Another thing: these are not in the final game's data at all, but we have internal names for aquatic tripod parts, found in the material names in GonzagoGL's Data\models\Underwater\swimmingtripod.obj! Part meshes ripped from that model
+
+<table><tr>
+<td><img loading="lazy" src="files/placeholder/bp_eye_tripod_left.png"><br>bp_eye_tripod_left<hr><b>Materials:</b><br>bp_eye_tripod_left_phong7SG<br>phong12SG</td>
+<td><img loading="lazy" src="files/placeholder/bp_foot_claws_web_left.png"><br>bp_foot_claws_web_left<hr><b>Materials:</b><br>bp_foot_claws_web_shinySG<br>bp_foot_claws_web_left_phong11SG</td>
+<td><img loading="lazy" src="files/placeholder/bp_horn_curled.png"><br>bp_horn_curled<hr><b>Material:</b><br>bp_horn_curled_phong7SG<br>&nbsp;</td>
+<td><img loading="lazy" src="files/placeholder/bp_mouth_tripod_rounded.png"><br>bp_mouth_tripod_rounded<hr><b>Materials:</b><br>phong8SG<br>bp_mouth_tripod_rounded_shinySG</td>
+</tr></table>
+
+<br>(The remaining material is initialShadingGroup1 for the torso and limbs)<br><br>
+
+A notable thing about these is that symmetric parts in final have "-symmetric" appended to the filename, like "ce_details_armor_02-symmetric", but these have "_left" instead. In both instances the symmetric model is defined as the left model (modelLeftFile key in the a part's .prop file is what lists the .prop file for the symmetric model; although sometimes it uses modelRightFile instead). For some reason both sides and center for the eye and fins (or feet, I guess) use the left models here
+
+<hr>
 
 <a href="!empty part template.html">Here's my Secret Webbed Page I've been using to store templates to copy and paste from. Lol</a>
+
+</div>
 
 </body></html>
