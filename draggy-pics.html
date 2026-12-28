@@ -1,7 +1,9 @@
 <!DOCTYPE html><html><head>
 <title>draggable images</title>
 <style>
-body {font: 16px trebuchet ms, sans-serif;}
+body {font: 16px trebuchet ms, sans-serif; color: black;}
+a { color: #0000EE; text-decoration: none; }
+a:hover, a:focus {text-decoration: underline;}
 
 .draggydiv {
 position: absolute;
@@ -16,7 +18,7 @@ height: 200px;
 .resizer {width: 50px;}
 
 #spoiler {
-width: 550px;
+width: 600px;
 padding: 5px;
 border: 2px solid #8F8F9D;
 border-radius: 5px;
@@ -33,99 +35,102 @@ position: relative;
 
 table {border-collapse: collapse;}
 hr { height: 2px; border-width: 0; background-color: #8F8F9D }
+
+.scrolly {max-height: 40vh; overflow-y: auto;}
+.sep {height: 3em}
+.addpics {width: 22px; height: 22px}
 </style></head><body>
 
 <button onclick="spoiler()" style="z-index: 500; position: relative;">open/close image selection</button>
 <div id="spoiler">
 
-lets you upload and drag any image around! dragging and dropping images onto uploaders from file explorer also works! <a href="index.html">back to index</a><br>
-sources for gifs that you can use: <a href="https://gifcities.org" target="_blank">gifcities</a>, <a href="https://pixelsea.neocities.org" target="_blank">pixel sea</a>, <a href="https://www.animatedimages.org" target="_blank">animatedimages.org</a>
+lets you upload and drag any image around! on desktop, dragging and dropping images onto the uploaders from file explorer also works
+<br>note that the topmost image will be layered below the bottom images
+<br><br>sources for gifs that you can use: <a href="https://gifcities.org" target="_blank">gifcities</a>, <a href="https://pixelsea.neocities.org" target="_blank">pixel sea</a>, <a href="https://www.animatedimages.org" target="_blank">animatedimages.org</a>
+<br><a href="index.html">back to index</a>
 <hr>
-<table><tr><td>select image to upload</td><td>width/height</td><td>tile</td><td>resize
-</td></tr><tr><td>
+<button class="addpics" onclick="addimage()">+</button>
+<button class="addpics" onclick="deleteimage()">-</button> add/delete image
+<div class="scrolly">
+<table id="imagelist"><tr><td>select image to upload</td><td>width/height</td><td>tile</td><td>resize
+</td></tr><tr id="tr1"><td>
 <input type="file" class="upload file-uploader1" name="upload image 1" accept ="image/*" onchange="upload(1)"></td><td>
 <input type="number" value="200" id="width1" class="resizer" oninput="setsize(1)"> x
 <input type="number" value="200" id="height1" class="resizer" oninput="setsize(1)"></td><td>
 <input type="checkbox" id="tile1" onclick="tilepic(1)"></td><td>
-<input type="checkbox" id="resize1" onclick="resizepic(1)"> bottom layer
-</td></tr><tr><td>
+<input type="checkbox" id="resize1" onclick="resizepic(1)">
+</td></tr><tr id="tr2"><td>
 <input type="file" class="upload file-uploader2" name="upload image 2" accept ="image/*" onchange="upload(2)"></td><td>
 <input type="number" value="200" id="width2" class="resizer" oninput="setsize(2)"> x
 <input type="number" value="200" id="height2" class="resizer" oninput="setsize(2)"></td><td>
 <input type="checkbox" id="tile2" onclick="tilepic(2)"></td><td>
 <input type="checkbox" id="resize2" onclick="resizepic(2)">
-</td></tr><tr><td>
+</td></tr><tr id="tr3"><td>
 <input type="file" class="upload file-uploader3" name="upload image 3" accept ="image/*" onchange="upload(3)"></td><td>
 <input type="number" value="200" id="width3" class="resizer" oninput="setsize(3)"> x
 <input type="number" value="200" id="height3" class="resizer" oninput="setsize(3)"></td><td>
 <input type="checkbox" id="tile3" onclick="tilepic(3)"></td><td>
 <input type="checkbox" id="resize3" onclick="resizepic(3)">
-</td></tr><tr><td>
+</td></tr><tr id="tr4"><td>
 <input type="file" class="upload file-uploader4" name="upload image 4" accept ="image/*" onchange="upload(4)"></td><td>
 <input type="number" value="200" id="width4" class="resizer" oninput="setsize(4)"> x
 <input type="number" value="200" id="height4" class="resizer" oninput="setsize(4)"></td><td>
 <input type="checkbox" id="tile4" onclick="tilepic(4)"></td><td>
 <input type="checkbox" id="resize4" onclick="resizepic(4)">
-</td></tr><tr><td>
+</td></tr><tr id="tr5"><td>
 <input type="file" class="upload file-uploader5" name="upload image 5" accept ="image/*" onchange="upload(5)"></td><td>
 <input type="number" value="200" id="width5" class="resizer" oninput="setsize(5)"> x
 <input type="number" value="200" id="height5" class="resizer" oninput="setsize(5)"></td><td>
 <input type="checkbox" id="tile5" onclick="tilepic(5)"></td><td>
 <input type="checkbox" id="resize5" onclick="resizepic(5)">
-</td></tr><tr><td>
+</td></tr><tr id="tr6"><td>
 <input type="file" class="upload file-uploader6" name="upload image 6" accept ="image/*" onchange="upload(6)"></td><td>
 <input type="number" value="200" id="width6" class="resizer" oninput="setsize(6)"> x
 <input type="number" value="200" id="height6" class="resizer" oninput="setsize(6)"></td><td>
 <input type="checkbox" id="tile6" onclick="tilepic(6)"></td><td>
 <input type="checkbox" id="resize6" onclick="resizepic(6)">
-</td></tr><tr><td>
+</td></tr><tr id="tr7"><td>
 <input type="file" class="upload file-uploader7" name="upload image 7" accept ="image/*" onchange="upload(7)"></td><td>
 <input type="number" value="200" id="width7" class="resizer" oninput="setsize(7)"> x
 <input type="number" value="200" id="height7" class="resizer" oninput="setsize(7)"></td><td>
 <input type="checkbox" id="tile7" onclick="tilepic(7)"></td><td>
 <input type="checkbox" id="resize7" onclick="resizepic(7)">
-</td></tr><tr><td>
+</td></tr><tr id="tr8"><td>
 <input type="file" class="upload file-uploader8" name="upload image 8" accept ="image/*" onchange="upload(8)"></td><td>
 <input type="number" value="200" id="width8" class="resizer" oninput="setsize(8)"> x
 <input type="number" value="200" id="height8" class="resizer" oninput="setsize(8)"></td><td>
 <input type="checkbox" id="tile8" onclick="tilepic(8)"></td><td>
 <input type="checkbox" id="resize8" onclick="resizepic(8)">
-</td></tr><tr><td>
+</td></tr><tr id="tr9"><td>
 <input type="file" class="upload file-uploader9" name="upload image 9" accept ="image/*" onchange="upload(9)"></td><td>
 <input type="number" value="200" id="width9" class="resizer" oninput="setsize(9)"> x
 <input type="number" value="200" id="height9" class="resizer" oninput="setsize(9)"></td><td>
 <input type="checkbox" id="tile9" onclick="tilepic(9)"></td><td>
 <input type="checkbox" id="resize9" onclick="resizepic(9)">
-</td></tr><tr><td>
+</td></tr><tr id="tr10"><td>
 <input type="file" class="upload file-uploader10" name="upload image 10" accept ="image/*" onchange="upload(10)"></td><td>
 <input type="number" value="200" id="width10" class="resizer" oninput="setsize(10)"> x
 <input type="number" value="200" id="height10" class="resizer" oninput="setsize(10)"></td><td>
 <input type="checkbox" id="tile10" onclick="tilepic(10)"></td><td>
-<input type="checkbox" id="resize10" onclick="resizepic(10)"> top layer
+<input type="checkbox" id="resize10" onclick="resizepic(10)">
 </td></tr></table>
+</div>
 
 </div>
 
-<div id="draggablediv1" class="draggydiv"></div>
-<br><br><br>
-<div id="draggablediv2" class="draggydiv"></div>
-<br><br><br>
-<div id="draggablediv3" class="draggydiv"></div>
-<br><br><br>
-<div id="draggablediv4" class="draggydiv"></div>
-<br><br><br>
-<div id="draggablediv5" class="draggydiv"></div>
-<br><br><br>
-<div id="draggablediv6" class="draggydiv"></div>
-<br><br><br>
-<div id="draggablediv7" class="draggydiv"></div>
-<br><br><br>
-<div id="draggablediv8" class="draggydiv"></div>
-<br><br><br>
-<div id="draggablediv9" class="draggydiv"></div>
-<br><br><br>
+<div id="draggygoeshere">
+<div id="sep1" style="height: 3em"></div>
+<div id="draggablediv1" class="draggydiv"></div><div id="sep2" class="sep"></div>
+<div id="draggablediv2" class="draggydiv"></div><div id="sep3" class="sep"></div>
+<div id="draggablediv3" class="draggydiv"></div><div id="sep4" class="sep"></div>
+<div id="draggablediv4" class="draggydiv"></div><div id="sep5" class="sep"></div>
+<div id="draggablediv5" class="draggydiv"></div><div id="sep6" class="sep"></div>
+<div id="draggablediv6" class="draggydiv"></div><div id="sep7" class="sep"></div>
+<div id="draggablediv7" class="draggydiv"></div><div id="sep8" class="sep"></div>
+<div id="draggablediv8" class="draggydiv"></div><div id="sep9" class="sep"></div>
+<div id="draggablediv9" class="draggydiv"></div><div id="sep10" class="sep"></div>
 <div id="draggablediv10" class="draggydiv"></div>
-<br><br><br>
+</div>
 
 </body><script>
 // https://www.w3schools.com/howto/howto_js_draggable.asp
@@ -228,5 +233,115 @@ if (document.getElementById('spoiler') .style.visibility=='hidden')
 {document.getElementById('spoiler') .style.visibility='visible'}
 else
 {document.getElementById('spoiler') .style.visibility='hidden'}
+}
+
+//adds pics. first it sets the default value for the current to be added number, since we have 10 already
+num = 11
+function addimage() {
+//create the new image row
+elem = document.createElement("tr")
+elem.id = 'tr' + num
+document.getElementById("imagelist").appendChild(elem)
+
+//image upload -------------------------------------------------
+
+elem = document.createElement("td")
+elem.id = 'tdupload' + num
+document.getElementById('tr' + num).appendChild(elem)
+
+elem = document.createElement("input")
+elem.type = 'file'
+elem.className = 'upload file-uploader' + num
+elem.accept = 'image/*'
+fun = 'upload(' + num + ')'
+elem.setAttribute('onchange', fun)
+document.getElementById('tdupload' + num).appendChild(elem)
+
+//set size -------------------------------------------------
+
+elem = document.createElement("td")
+elem.id = 'tdsetsize' + num
+document.getElementById('tr' + num).appendChild(elem)
+
+elem = document.createElement("input")
+elem.type = 'number'
+elem.value = '200'
+elem.id = 'width' + num
+elem.className = 'resizer'
+fun = 'setsize(' + num + ')'
+elem.setAttribute('oninput', fun)
+document.getElementById('tdsetsize' + num).appendChild(elem)
+
+text = document.createTextNode(' x ')
+document.getElementById('tdsetsize' + num).appendChild(text)
+
+elem = document.createElement("input")
+elem.type = 'number'
+elem.value = '200'
+elem.id = 'height' + num
+elem.className = 'resizer'
+fun = 'setsize(' + num + ')'
+elem.setAttribute('oninput', fun)
+document.getElementById('tdsetsize' + num).appendChild(elem)
+
+//tile -------------------------------------------------
+
+elem = document.createElement("td")
+elem.id = 'tdtile' + num
+document.getElementById('tr' + num).appendChild(elem)
+
+elem = document.createElement("input")
+elem.type = 'checkbox'
+elem.id = 'tile' + num
+fun = 'tilepic(' + num + ')'
+elem.setAttribute('onclick', fun)
+document.getElementById('tdtile' + num).appendChild(elem)
+
+//resize -------------------------------------------------
+
+elem = document.createElement("td")
+elem.id = 'tdresize' + num
+document.getElementById('tr' + num).appendChild(elem)
+
+elem = document.createElement("input")
+elem.type = 'checkbox'
+elem.id = 'resize' + num
+fun = 'resizepic(' + num + ')'
+elem.setAttribute('onclick', fun)
+document.getElementById('tdresize' + num).appendChild(elem)
+
+//-------------------------------------------------
+
+//now for creating the actual draggy pic. first creates the spacing
+
+elem = document.createElement("div")
+elem.id = 'sep' + num
+elem.className = 'sep'
+
+//actual image
+
+document.getElementById('draggygoeshere').appendChild(elem)
+elem = document.createElement("div")
+elem.id = 'draggablediv' + num
+elem.className = 'draggydiv'
+document.getElementById('draggygoeshere').appendChild(elem)
+
+dragElement(document.getElementById('draggablediv' + num))
+
+//-------------------------------------------------
+
+//counts up the id to be used for the next added image
+num = num+1
+}
+
+//killing images. fairly straight forward
+function deleteimage() {
+if (num>0) {
+numtodelete = num-1
+document.getElementById('tr' + numtodelete).remove()
+document.getElementById('draggablediv' + numtodelete).remove()
+document.getElementById('sep' + numtodelete).remove()
+num = num-1
+}
 }
 </script></html>
