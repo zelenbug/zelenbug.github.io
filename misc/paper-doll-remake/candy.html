@@ -64,6 +64,7 @@
 <div class="selectclothes clicky" onclick="layer1fit5()"><img loading="lazy" src="files/1_fit5.png"><span class="tooltip">5th outfit from the original</span></div>
 <div class="selectclothes clicky" onclick="layer1fit7()"><img loading="lazy" src="files/1_fit7.png"><span class="tooltip">7th outfit from the original</span></div>
 <div class="selectclothes clicky" onclick="layer1fit11()"><img loading="lazy" src="files/1_fit11.png"><span class="tooltip">11th outfit from the original</span></div>
+<div class="selectclothes clicky" onclick="layer1golf()"><img loading="lazy" src="files/1_golf.png"><span class="tooltip">Golf cap</span></div>
 <div class="selectclothes clicky" onclick="layer1headband()"><img loading="lazy" src="files/1_headband.png"><span class="tooltip">Headband</span></div> <!-- from time for a change which i think is a bad episode but it was a good piece of clothing to add -->
 <div class="selectclothes clicky" onclick="layer1exerc()"><img loading="lazy" src="files/1_exerc.png"><span class="tooltip">Exercise headband</span></div>
 <div class="selectclothes clicky" onclick="layer1cowb()"><img loading="lazy" src="files/1_cowb.png"><span class="tooltip">Cowboy hat</span></div>
@@ -219,7 +220,9 @@
 <div class="selectclothes clicky" onclick="layer3fit7()"><img loading="lazy" src="files/3_fit7.png"><span class="tooltip">7th outfit from the original</span></div>
 <div class="selectclothes clicky" onclick="layer3fit11()"><img loading="lazy" src="files/3_fit11.png"><span class="tooltip">11th outfit from the original</span></div>
 <div class="selectclothes clicky" onclick="layer3fit12()"><img loading="lazy" src="files/3_fit12.png"><span class="tooltip">12th outfit from the original</span></div>
+<div class="selectclothes clicky" onclick="layer3swirly()"><img loading="lazy" src="files/3_swirly.png"><span class="tooltip">Another oversized shirt</span></div>
 <div class="selectclothes clicky" onclick="layer3blb()"><img loading="lazy" src="files/3_blb.png"><span class="tooltip">That oversized shirt</span></div>
+<div class="selectclothes clicky" onclick="layer3golf()"><img loading="lazy" src="files/3_golf.png"><span class="tooltip">Golf shirt</span></div>
 <div class="selectclothes clicky" onclick="layer3cowb()"><img loading="lazy" src="files/3_cowb.png"><span class="tooltip">Cowboy shirt</span></div>
 <div class="selectclothes clicky" onclick="layer3princess()"><img loading="lazy" src="files/3_princess.png"><span class="tooltip">Princess upper dress</span></div>
 <div class="selectclothes clicky" onclick="layer3hippie()"><img loading="lazy" src="files/3_hippie.png"><span class="tooltip">Hippie(?) shirt</span></div>
@@ -303,6 +306,7 @@
 <div class="selectclothes clicky" onclick="layer4fit11()"><img loading="lazy" src="files/4_fit11.png"><span class="tooltip">11th outfit from the original</span></div>
 <div class="selectclothes clicky" onclick="layer4fit12()"><img loading="lazy" src="files/4_fit12.png"><span class="tooltip">12th outfit from the original</span></div>
 <div class="selectclothes clicky" onclick="layer4fit18()"><img loading="lazy" src="files/4_fit18.png"><span class="tooltip">18th outfit from the original</span></div>
+<div class="selectclothes clicky" onclick="layer4golf()"><img loading="lazy" src="files/4_golf.png"><span class="tooltip">Golf pants</span></div>
 <div class="selectclothes clicky" onclick="layer4exerc()"><img loading="lazy" src="files/4_exerc.png"><span class="tooltip">Exercise pants</span></div>
 <div class="selectclothes clicky" onclick="layer4cowb()"><img loading="lazy" src="files/4_cowb.png"><span class="tooltip">Cowboy pants</span></div>
 <div class="selectclothes clicky" onclick="layer4princess()"><img loading="lazy" src="files/4_princess.png"><span class="tooltip">Princess lower dress</span></div>
@@ -383,8 +387,10 @@
 <div class="selectclothes clicky" onclick="layer5fit7()"><img loading="lazy" src="files/5_fit7.png"><span class="tooltip">7th outfit from the original</span></div>
 <div class="selectclothes clicky" onclick="layer5fit11()"><img loading="lazy" src="files/5_fit11.png"><span class="tooltip">11th outfit from the original</span></div>
 <div class="selectclothes clicky" onclick="layer5fit12()"><img loading="lazy" src="files/5_fit12.png"><span class="tooltip">12th outfit from the original</span></div>
-<div class="selectclothes clicky" onclick="layer5fit18()"><img loading="lazy" src="files/5_fit18.png"><span class="tooltip">18th outfit from the original</span></div>
 <div class="selectclothes clicky" onclick="layer5fit12alt()"><img loading="lazy" src="files/5_fit12alt.png"><span class="tooltip">12th outfit from the original (alternate)</span></div>
+<div class="selectclothes clicky" onclick="layer5fit18()"><img loading="lazy" src="files/5_fit18.png"><span class="tooltip">18th outfit from the original</span></div>
+<div class="selectclothes clicky" onclick="layer5swirly()"><img loading="lazy" src="files/5_swirly.png"><span class="tooltip">Long slippers</span></div> <!-- from you cant go home -->
+<div class="selectclothes clicky" onclick="layer5golf()"><img loading="lazy" src="files/5_golf.png"><span class="tooltip">Golf shoes</span></div>
 <div class="selectclothes clicky" onclick="layer5hippie()"><img loading="lazy" src="files/5_hippie.png"><span class="tooltip">Hippie(?) slippers</span></div>
 <div class="selectclothes clicky" onclick="layer5cowb()"><img loading="lazy" src="files/5_cowb.png"><span class="tooltip">Cowboy shoes</span></div>
 <div class="selectclothes clicky" onclick="layer5garden()"><img loading="lazy" src="files/5_garden.png"><span class="tooltip">Gardening shoes</span></div>
@@ -506,7 +512,12 @@ this is a Space Goofs fan project, based on the original flash game by Xilam (re
 <hr>
 
 <p><b>changelog</b><ul style="padding-left: 15px">
-<li><b>2026.12.10</b>
+<li><b>2026.12.31</b>
+<br>- added golf outfit and the swirly shirt &amp; slippers from the disguise from you cant go home (if you copy the pink color from the other oversized shirt and paste it over the slippers, you can replicate more of the outfit from bad luck blues as well)
+<br>- updated outfit code generation, codes are now shorter (since they just list the used clothes instead of hardcoding each clothing image layer) and the clothes changing will actually change which used colors are shown. if you have an old outfit code loaded, it will not update these values if you regenerate the outfit from here without changing the clothes, so keep that in mind
+<br>- updated the default outfit codes accordingly
+<br>- moved the 12th outfit alternate shoes to actually be next to their normal version
+</li><li><b>2026.12.10</b>
 <br>- added 7th, 18th outfits from the original game
 <br>- added gardening outfit from which witch is which
 <br>- added cowboy outfit from busy bees
@@ -544,7 +555,8 @@ this is a Space Goofs fan project, based on the original flash game by Xilam (re
 <br><s>- replace the used color indicators with a small box that just shows what the current color is</s>
 <br>- add some of the other outfit suggestions i got
 <br>- look more into the generate codebox problem
-<br>- for the code gen so it actually changes which color boxes get shown under a selected outfit (and simplifies outfit codes). instead of manually changing the images and colors separately, selecting a clothing piece should set a value which the code gen references, and then uses the same function that runs if you click on an outfit piece, then runs the colors. i have to add these values for each clothing piece though
+<br><s>- for the code gen so it actually changes which color boxes get shown under a selected outfit (and simplifies outfit codes). instead of manually changing the images and colors separately, selecting a clothing piece should set a value which the code gen references, and then uses the same function that runs if you click on an outfit piece, then runs the colors. i have to add these values for each clothing piece though</s>
+<br>- given that i have implemented the above, is there any way to have it highlight the currently used clothing piece in the menus??
 </p>
 
 </div>

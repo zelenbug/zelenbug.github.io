@@ -58,7 +58,7 @@ while True:
             print('document.getElementById("layer', i, '_1_used").style.visibility = "visible";', sep='')
             print('document.getElementById("layer', i, '_2_used").style.visibility = "visible";', sep='')
             print('document.getElementById("layer', i, '_3_used").style.visibility = "visible";', sep='')
+        print('\nlayer', i, 'set = \'layer', i, setname, '\'', sep='')
         print('}\n')
-        print('icon pic: ', i, '_', setname, sep='')
         print('\n---------\n')
         numba=numba+1

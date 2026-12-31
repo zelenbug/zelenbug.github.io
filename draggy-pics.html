@@ -39,6 +39,10 @@ hr { height: 2px; border-width: 0; background-color: #8F8F9D }
 .scrolly {max-height: 40vh; overflow-y: auto;}
 .sep {height: 3em}
 .addpics {width: 22px; height: 22px}
+
+summary {cursor: pointer}
+summary:hover {text-decoration: underline}
+ul {padding: 0 20px}
 </style></head><body>
 
 <button onclick="spoiler()" style="z-index: 500; position: relative;">open/close image selection</button>
@@ -46,8 +50,16 @@ hr { height: 2px; border-width: 0; background-color: #8F8F9D }
 
 lets you upload and drag any image around! on desktop, dragging and dropping images onto the uploaders from file explorer also works
 <br>note that the topmost image will be layered below the bottom images
-<br><br>sources for gifs that you can use: <a href="https://gifcities.org" target="_blank">gifcities</a>, <a href="https://pixelsea.neocities.org" target="_blank">pixel sea</a>, <a href="https://www.animatedimages.org" target="_blank">animatedimages.org</a>
 <br><a href="index.html">back to index</a>
+<details><summary>bonus resources</summary><div class="scrolly">
+sources for gifs that you can use: <a href="https://gifcities.org" target="_blank">gifcities</a>, <a href="https://pixelsea.neocities.org" target="_blank">pixel sea</a>, <a href="https://www.animatedimages.org" target="_blank">animatedimages.org</a>
+<br><br>if you like how you set up your images, you can save it with the use of inspect element on desktop (at least on firefox):<ul>
+<li>right click and open it, make sure you have the inspector tab</li>
+<li>navigate in the inspector to where &lt;div id=&quot;draggygoeshere&quot;&gt; is</li>
+<li>right click on it, hover over "Copy" and click "Inner HTML". you can then save the output<br>note that, due to how this tool works, this equates to saving every image you uploaded in here as well. so if you have large images, or a lot of images, the filesize will be quite large as well!!!</li>
+<li>you can then import your saved configurations by opening one and copying it (ctrl+a is your friend), using the minus button to delete all images in this page, using inspect element and right clicking &lt;div id=&quot;draggygoeshere&quot;&gt;, then using "Paste" and "Inner HTML"<br>note that this will not be reflected in the image upload window, although, if you add new images, you can change the parameters of the ones you just inserted. its also very possible you will break things. so be careful with it! but you can still use this to save your configuration of pics</li>
+</ul>
+</div></details>
 <hr>
 <button class="addpics" onclick="addimage()">+</button>
 <button class="addpics" onclick="deleteimage()">-</button> add/delete image

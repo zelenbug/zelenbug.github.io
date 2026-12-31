@@ -1,4 +1,13 @@
 //implements all clothes. probably coded like butt
+
+//first it has to set the default values for the outfit codes
+
+layer1set = 'layer1remove'
+layer2set = 'layer2remove'
+layer3set = 'layer3remove'
+layer4set = 'layer4default'
+layer5set = 'layer5remove'
+
 // ===================================================================================
 //layer 1 (hats)   -------------------------------------------------------------------
 
@@ -12,6 +21,8 @@ document.getElementById("layer1_3").style.backgroundImage = "none";
 document.getElementById("layer1_1_used").style.visibility = "hidden";
 document.getElementById("layer1_2_used").style.visibility = "hidden";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1remove'
 }
 
 //fit 2
@@ -39,6 +50,8 @@ color_layer1_3();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "visible";
 document.getElementById("layer1_3_used").style.visibility = "visible";
+
+layer1set = 'layer1fit2'
 }
 
 //the thing from time for a change
@@ -61,6 +74,8 @@ color_layer1_2();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "visible";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1headband'
 }
 
 //fit 5
@@ -78,6 +93,8 @@ color_layer1_1();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "hidden";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1fit5'
 }
 
 //biker wig
@@ -100,6 +117,8 @@ color_layer1_2();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "visible";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1biker'
 }
 
 //witch hat from dvd cover
@@ -122,6 +141,8 @@ color_layer1_2();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "visible";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1witch'
 }
 
 //our ancestors the humans
@@ -149,6 +170,8 @@ color_layer1_3();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "visible";
 document.getElementById("layer1_3_used").style.visibility = "visible";
+
+layer1set = 'layer1princess'
 }
 
 //fit 11
@@ -166,6 +189,8 @@ color_layer1_1();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "hidden";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1fit11'
 }
 
 //madame zelza disguise
@@ -188,6 +213,8 @@ color_layer1_2();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "visible";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1flowers'
 }
 
 //exercise fit from sweet tooth blues
@@ -205,6 +232,8 @@ color_layer1_1();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "hidden";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1exerc'
 }
 
 //operation guinea pig
@@ -227,6 +256,8 @@ color_layer1_2();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "visible";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1hippie'
 }
 
 //7th fit
@@ -249,6 +280,8 @@ color_layer1_2();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "visible";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1fit7'
 }
 
 //which witch is which
@@ -271,6 +304,8 @@ color_layer1_2();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "visible";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1garden'
 }
 
 //busy bees
@@ -298,6 +333,8 @@ color_layer1_3();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "visible";
 document.getElementById("layer1_3_used").style.visibility = "visible";
+
+layer1set = 'layer1cowb'
 }
 
 //also which witch is which & others
@@ -315,6 +352,27 @@ color_layer1_1();
 document.getElementById("layer1_1_used").style.visibility = "visible";
 document.getElementById("layer1_2_used").style.visibility = "hidden";
 document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1womanidk'
+}
+
+//golf fit from rip van etno
+function layer1golf() {
+document.getElementById("layer1_0").style.backgroundImage = "url(files/1_golf_0.png)";
+document.getElementById("layer1_1").style.backgroundImage = "url(files/1_golf_1.png)";
+document.getElementById("layer1_2").style.backgroundImage = "none";
+document.getElementById("layer1_3").style.backgroundImage = "none";
+
+document.getElementById("layer1_1_hue").value = 173;
+document.getElementById("layer1_1_sat").value = 5;
+document.getElementById("layer1_1_bri").value = 280;
+color_layer1_1();
+
+document.getElementById("layer1_1_used").style.visibility = "visible";
+document.getElementById("layer1_2_used").style.visibility = "hidden";
+document.getElementById("layer1_3_used").style.visibility = "hidden";
+
+layer1set = 'layer1golf'
 }
 
 //layer 1 (hats)   -------------------------------------------------------------------
@@ -331,6 +389,8 @@ document.getElementById("layer2_3").style.backgroundImage = "none";
 document.getElementById("layer2_1_used").style.visibility = "hidden";
 document.getElementById("layer2_2_used").style.visibility = "hidden";
 document.getElementById("layer2_3_used").style.visibility = "hidden";
+
+layer2set = 'layer2remove'
 }
 
 //fit 5
@@ -353,6 +413,8 @@ color_layer2_2();
 document.getElementById("layer2_1_used").style.visibility = "visible";
 document.getElementById("layer2_2_used").style.visibility = "visible";
 document.getElementById("layer2_3_used").style.visibility = "hidden";
+
+layer2set = 'layer2fit5'
 }
 
 //vampire
@@ -375,6 +437,8 @@ color_layer2_2();
 document.getElementById("layer2_1_used").style.visibility = "visible";
 document.getElementById("layer2_2_used").style.visibility = "visible";
 document.getElementById("layer2_3_used").style.visibility = "hidden";
+
+layer2set = 'layer2vamp'
 }
 
 //madame zelza disguise
@@ -402,6 +466,8 @@ color_layer2_3();
 document.getElementById("layer2_1_used").style.visibility = "visible";
 document.getElementById("layer2_2_used").style.visibility = "visible";
 document.getElementById("layer2_3_used").style.visibility = "visible";
+
+layer2set = 'layer2flowers'
 }
 
 //7th fit
@@ -419,6 +485,8 @@ color_layer2_1();
 document.getElementById("layer2_1_used").style.visibility = "visible";
 document.getElementById("layer2_2_used").style.visibility = "hidden";
 document.getElementById("layer2_3_used").style.visibility = "hidden";
+
+layer2set = 'layer2fit7'
 }
 
 //18th fit
@@ -441,6 +509,8 @@ color_layer2_2();
 document.getElementById("layer2_1_used").style.visibility = "visible";
 document.getElementById("layer2_2_used").style.visibility = "visible";
 document.getElementById("layer2_3_used").style.visibility = "hidden";
+
+layer2set = 'layer2fit18'
 }
 
 //which witch is which
@@ -468,6 +538,8 @@ color_layer2_3();
 document.getElementById("layer2_1_used").style.visibility = "visible";
 document.getElementById("layer2_2_used").style.visibility = "visible";
 document.getElementById("layer2_3_used").style.visibility = "visible";
+
+layer2set = 'layer2garden'
 }
 
 //busy bees
@@ -485,6 +557,8 @@ color_layer2_1();
 document.getElementById("layer2_1_used").style.visibility = "visible";
 document.getElementById("layer2_2_used").style.visibility = "hidden";
 document.getElementById("layer2_3_used").style.visibility = "hidden";
+
+layer2set = 'layer2cowb'
 }
 
 //layer 2 (coats)  -------------------------------------------------------------------
@@ -501,6 +575,8 @@ document.getElementById("layer3_3").style.backgroundImage = "none";
 document.getElementById("layer3_1_used").style.visibility = "hidden";
 document.getElementById("layer3_2_used").style.visibility = "hidden";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3remove'
 }
 
 //fit 2
@@ -523,6 +599,8 @@ color_layer3_2();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "visible";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3fit2'
 }
 
 //fit 6
@@ -545,6 +623,8 @@ color_layer3_2();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "visible";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3fit6'
 }
 
 //fit 12
@@ -562,6 +642,8 @@ color_layer3_1();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "hidden";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3fit12'
 }
 
 //fit 5
@@ -579,6 +661,8 @@ color_layer3_1();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "hidden";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3fit5'
 }
 
 //alternate shirt for the 5th fit based on the s2 overalls disguise
@@ -596,6 +680,8 @@ color_layer3_1();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "hidden";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3turtleneck'
 }
 
 //biker shirt
@@ -613,6 +699,8 @@ color_layer3_1();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "hidden";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3biker'
 }
 
 //from musical chairs
@@ -635,6 +723,8 @@ color_layer3_2();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "visible";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3coatthingy'
 }
 
 //our ancestors the humans
@@ -657,6 +747,8 @@ color_layer3_2();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "visible";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3princess'
 }
 
 //fit 11
@@ -679,6 +771,8 @@ color_layer3_2();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "visible";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3fit11'
 }
 
 //operation guinea pig
@@ -701,6 +795,8 @@ color_layer3_2();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "visible";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3hippie'
 }
 
 //bad luck blues
@@ -728,6 +824,8 @@ color_layer3_3();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "visible";
 document.getElementById("layer3_3_used").style.visibility = "visible";
+
+layer3set = 'layer3blb'
 }
 
 //7th fit
@@ -750,6 +848,8 @@ color_layer3_2();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "visible";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3fit7'
 }
 
 //which witch is which
@@ -772,6 +872,8 @@ color_layer3_2();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "visible";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3garden'
 }
 
 //busy bees
@@ -799,6 +901,8 @@ color_layer3_3();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "visible";
 document.getElementById("layer3_3_used").style.visibility = "visible";
+
+layer3set = 'layer3cowb'
 }
 
 //also which witch is which & others
@@ -816,6 +920,51 @@ color_layer3_1();
 document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "hidden";
 document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3womanidk'
+}
+
+//golf fit from rip van etno
+function layer3golf() {
+document.getElementById("layer3_0").style.backgroundImage = "url(files/3_golf_0.png)";
+document.getElementById("layer3_1").style.backgroundImage = "url(files/3_golf_1.png)";
+document.getElementById("layer3_2").style.backgroundImage = "none";
+document.getElementById("layer3_3").style.backgroundImage = "none";
+
+document.getElementById("layer3_1_hue").value = 72;
+document.getElementById("layer3_1_sat").value = 55;
+document.getElementById("layer3_1_bri").value = 375;
+color_layer3_1();
+
+document.getElementById("layer3_1_used").style.visibility = "visible";
+document.getElementById("layer3_2_used").style.visibility = "hidden";
+document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3golf'
+}
+
+//you cant go home
+function layer3swirly() {
+document.getElementById("layer3_0").style.backgroundImage = "url(files/3_swirly_0.png)";
+document.getElementById("layer3_1").style.backgroundImage = "url(files/3_swirly_1.png)";
+document.getElementById("layer3_2").style.backgroundImage = "url(files/3_swirly_2.png)";
+document.getElementById("layer3_3").style.backgroundImage = "none";
+
+document.getElementById("layer3_1_hue").value = 335;
+document.getElementById("layer3_1_sat").value = 37;
+document.getElementById("layer3_1_bri").value = 182;
+color_layer3_1();
+
+document.getElementById("layer3_2_hue").value = 185;
+document.getElementById("layer3_2_sat").value = 77;
+document.getElementById("layer3_2_bri").value = 145;
+color_layer3_2();
+
+document.getElementById("layer3_1_used").style.visibility = "visible";
+document.getElementById("layer3_2_used").style.visibility = "visible";
+document.getElementById("layer3_3_used").style.visibility = "hidden";
+
+layer3set = 'layer3swirly'
 }
 
 //layer 3 (shirts) -------------------------------------------------------------------
@@ -832,6 +981,8 @@ document.getElementById("layer4_3").style.backgroundImage = "none";
 document.getElementById("layer4_1_used").style.visibility = "hidden";
 document.getElementById("layer4_2_used").style.visibility = "hidden";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4remove'
 }
 
 // default skirt/apron thingy
@@ -854,6 +1005,8 @@ color_layer4_2();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4default'
 }
 
 //fit 2
@@ -871,6 +1024,8 @@ color_layer4_1();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "hidden";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4fit2'
 }
 
 //fit 6
@@ -893,6 +1048,8 @@ color_layer4_2();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4fit6'
 }
 
 //fit 12
@@ -910,6 +1067,8 @@ color_layer4_1();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "hidden";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4fit12'
 }
 
 //fit 5
@@ -932,6 +1091,8 @@ color_layer4_2();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4fit5'
 }
 
 //biker skirt
@@ -959,6 +1120,8 @@ color_layer4_3();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "visible";
+
+layer4set = 'layer4biker'
 }
 
 //our ancestors the humans
@@ -976,6 +1139,8 @@ color_layer4_1();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "hidden";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4princess'
 }
 
 // REALIGNED default skirt/apron thingy
@@ -998,6 +1163,8 @@ color_layer4_2();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4defaultalt'
 }
 
 //fit 11
@@ -1020,6 +1187,8 @@ color_layer4_2();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4fit11'
 }
 
 //madame zelza disguise
@@ -1042,6 +1211,8 @@ color_layer4_2();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4flowers'
 }
 
 //exercise fit from sweet tooth blues
@@ -1064,6 +1235,8 @@ color_layer4_2();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4exerc'
 }
 
 //operation guinea pig
@@ -1086,6 +1259,8 @@ color_layer4_2();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4hippie'
 }
 
 //7th fit
@@ -1108,6 +1283,8 @@ color_layer4_2();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4fit7'
 }
 
 //18th fit
@@ -1135,6 +1312,8 @@ color_layer4_3();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "visible";
+
+layer4set = 'layer4fit18'
 }
 
 //which witch is which
@@ -1152,6 +1331,8 @@ color_layer4_1();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "hidden";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4garden'
 }
 
 //busy bees
@@ -1169,6 +1350,8 @@ color_layer4_1();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "hidden";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4cowb'
 }
 
 //also which witch is which & others
@@ -1191,6 +1374,27 @@ color_layer4_2();
 document.getElementById("layer4_1_used").style.visibility = "visible";
 document.getElementById("layer4_2_used").style.visibility = "visible";
 document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4womanidk'
+}
+
+//golf fit from rip van etno
+function layer4golf() {
+document.getElementById("layer4_0").style.backgroundImage = "url(files/4_golf_0.png)";
+document.getElementById("layer4_1").style.backgroundImage = "url(files/4_golf_1.png)";
+document.getElementById("layer4_2").style.backgroundImage = "none";
+document.getElementById("layer4_3").style.backgroundImage = "none";
+
+document.getElementById("layer4_1_hue").value = 66;
+document.getElementById("layer4_1_sat").value = 57;
+document.getElementById("layer4_1_bri").value = 225;
+color_layer4_1();
+
+document.getElementById("layer4_1_used").style.visibility = "visible";
+document.getElementById("layer4_2_used").style.visibility = "hidden";
+document.getElementById("layer4_3_used").style.visibility = "hidden";
+
+layer4set = 'layer4golf'
 }
 
 //layer 4 (pants)  -------------------------------------------------------------------
@@ -1207,6 +1411,8 @@ document.getElementById("layer5_3").style.backgroundImage = "none";
 document.getElementById("layer5_1_used").style.visibility = "hidden";
 document.getElementById("layer5_2_used").style.visibility = "hidden";
 document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5remove'
 }
 
 //fit 2
@@ -1234,6 +1440,8 @@ color_layer5_3();
 document.getElementById("layer5_1_used").style.visibility = "visible";
 document.getElementById("layer5_2_used").style.visibility = "visible";
 document.getElementById("layer5_3_used").style.visibility = "visible";
+
+layer5set = 'layer5fit2'
 }
 
 //fit 6
@@ -1251,6 +1459,8 @@ color_layer5_1();
 document.getElementById("layer5_1_used").style.visibility = "visible";
 document.getElementById("layer5_2_used").style.visibility = "hidden";
 document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5fit6'
 }
 
 //fit 12
@@ -1278,6 +1488,8 @@ color_layer5_3();
 document.getElementById("layer5_1_used").style.visibility = "visible";
 document.getElementById("layer5_2_used").style.visibility = "visible";
 document.getElementById("layer5_3_used").style.visibility = "visible";
+
+layer5set = 'layer5fit12'
 }
 
 //fit 12 alt
@@ -1300,6 +1512,8 @@ color_layer5_2();
 document.getElementById("layer5_1_used").style.visibility = "visible";
 document.getElementById("layer5_2_used").style.visibility = "visible";
 document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5fit12alt'
 }
 
 //fit 5
@@ -1317,6 +1531,8 @@ color_layer5_1();
 document.getElementById("layer5_1_used").style.visibility = "visible";
 document.getElementById("layer5_2_used").style.visibility = "hidden";
 document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5fit5'
 }
 
 //fit 11
@@ -1334,6 +1550,8 @@ color_layer5_1();
 document.getElementById("layer5_1_used").style.visibility = "visible";
 document.getElementById("layer5_2_used").style.visibility = "hidden";
 document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5fit11'
 }
 
 //operation guinea pig
@@ -1356,6 +1574,8 @@ color_layer5_2();
 document.getElementById("layer5_1_used").style.visibility = "visible";
 document.getElementById("layer5_2_used").style.visibility = "visible";
 document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5hippie'
 }
 
 //7th fit
@@ -1373,6 +1593,8 @@ color_layer5_1();
 document.getElementById("layer5_1_used").style.visibility = "visible";
 document.getElementById("layer5_2_used").style.visibility = "hidden";
 document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5fit7'
 }
 
 //18th fit
@@ -1390,6 +1612,8 @@ color_layer5_1();
 document.getElementById("layer5_1_used").style.visibility = "visible";
 document.getElementById("layer5_2_used").style.visibility = "hidden";
 document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5fit18'
 }
 
 //which witch is which
@@ -1407,6 +1631,8 @@ color_layer5_1();
 document.getElementById("layer5_1_used").style.visibility = "visible";
 document.getElementById("layer5_2_used").style.visibility = "hidden";
 document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5garden'
 }
 
 //busy bees
@@ -1429,6 +1655,51 @@ color_layer5_2();
 document.getElementById("layer5_1_used").style.visibility = "visible";
 document.getElementById("layer5_2_used").style.visibility = "visible";
 document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5cowb'
+}
+
+//golf fit from rip van etno
+function layer5golf() {
+document.getElementById("layer5_0").style.backgroundImage = "url(files/5_golf_0.png)";
+document.getElementById("layer5_1").style.backgroundImage = "url(files/5_golf_1.png)";
+document.getElementById("layer5_2").style.backgroundImage = "url(files/5_golf_2.png)";
+document.getElementById("layer5_3").style.backgroundImage = "none";
+
+document.getElementById("layer5_1_hue").value = 150;
+document.getElementById("layer5_1_sat").value = 0;
+document.getElementById("layer5_1_bri").value = 300;
+color_layer5_1();
+
+document.getElementById("layer5_2_hue").value = 0;
+document.getElementById("layer5_2_sat").value = 0;
+document.getElementById("layer5_2_bri").value = 0;
+color_layer5_2();
+
+document.getElementById("layer5_1_used").style.visibility = "visible";
+document.getElementById("layer5_2_used").style.visibility = "visible";
+document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5golf'
+}
+
+//you cant go home
+function layer5swirly() {
+document.getElementById("layer5_0").style.backgroundImage = "url(files/5_swirly_0.png)";
+document.getElementById("layer5_1").style.backgroundImage = "url(files/5_swirly_1.png)";
+document.getElementById("layer5_2").style.backgroundImage = "none";
+document.getElementById("layer5_3").style.backgroundImage = "none";
+
+document.getElementById("layer5_1_hue").value = 335;
+document.getElementById("layer5_1_sat").value = 70;
+document.getElementById("layer5_1_bri").value = 55;
+color_layer5_1();
+
+document.getElementById("layer5_1_used").style.visibility = "visible";
+document.getElementById("layer5_2_used").style.visibility = "hidden";
+document.getElementById("layer5_3_used").style.visibility = "hidden";
+
+layer5set = 'layer5swirly'
 }
 
 //layer 5 (shoes)  -------------------------------------------------------------------
@@ -1436,6 +1707,11 @@ document.getElementById("layer5_3_used").style.visibility = "hidden";
 //for copying      -------------------------------------------------------------------
 
 /*
+
+common white color values ok
+150;
+0;
+300;
 
 i guess i dont need these anymore now that i have my python script though
 
@@ -1507,10 +1783,5 @@ document.getElementById("layer3_1_used").style.visibility = "visible";
 document.getElementById("layer3_2_used").style.visibility = "visible";
 document.getElementById("layer3_3_used").style.visibility = "visible";
 }
-
-common white color values ok
-150;
-0;
-300;
 
 */
