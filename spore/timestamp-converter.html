@@ -1,0 +1,147 @@
+<!DOCTYPE html><html><head>
+<title>Spore timestamp converter</title>
+<style>
+body {
+font: 16px trebuchet ms, sans-serif;
+color: #ffffff;
+background-color: #0F1C24
+}
+a { color: #66EFF7; text-decoration: none; } a:hover, a:focus {text-decoration: underline;}
+
+#main {
+max-width: 1000px;
+min-width: 500px;
+padding: 40px;
+margin: 0 auto;
+background: #1A303F;
+border: 2px solid #3D505C;
+border-radius: 20px;
+}
+
+hr { height: 2px; border-width: 0; background-color: #3D505C }
+
+.box {
+padding: 10px;
+border: 2px solid #3D505C;
+background-color: #0F1C24;
+border-radius: 10px;
+}
+
+#convertedtime {
+margin: 10px auto;
+width: 550px;
+height: 20px;
+padding: 5px;
+}
+
+#times, #convertedtimes {
+display: inline-block;
+width: calc(50% - 10px);
+margin: 5px;
+height: 75vh;
+box-sizing: border-box;
+}
+
+#convertedtimes {
+overflow-y: auto;
+font-size: 14px;
+text-align: left;
+}
+</style></head><body>
+
+<div id="main">
+Converts Spore creation timestamps from their PNG data (use <a href="https://tools.sporecommunity.com/asset#PngMetadata" target="_blank">Spore Asset Tools</a>) into an actual date.
+<br>The date seems to save as UTC+0, in the game itself it's affected by your timezone, and the date will also display differently depending on your current locale. Here it uses yyyy/mm/dd hh:mm:ss
+<br><br>This is done by adding seconds onto a date of 0001-01-00, and also using the new JS Temporal functions, so if this doesn't work you might be on an outdated browser
+
+<div style="text-align: center">
+<label for="onetime">Input timestamp</label><br>
+<input type="number" id="onetime" placeholder="63350666232" oninput="timesingle()">
+<div id="convertedtime" class="box"></div>
+</div>
+
+Alternatively you can batch convert multiple timestamps here
+
+<div style="text-align: center">
+<textarea id="times"></textarea><div id="convertedtimes" class="box"></div>
+<button onclick="timemultiple(1)">Convert (with timezone conversion)</button>
+<button onclick="timemultiple(2)">Convert (without timezone conversion)</button>
+</div>
+
+</div>
+
+</body><script>
+
+function converttime(timestamp) {
+initial = Temporal.ZonedDateTime.from("0001-01-01T00:00:00+00:00[Etc/GMT]"); //why are timezones so annoying
+utc = initial.add({seconds: timestamp});
+
+//this ends up being off by a day because i cant do it from 0001-01-01 so i subtract a day like that
+utc = utc.subtract({days: 1})
+
+//converts to timezone
+now = Temporal.Now.zonedDateTimeISO();
+withtime = utc.withTimeZone(now.timeZoneId)
+
+//outputs
+out = ''
+out = out
++ utc.year.toString().padStart(4, "0") + '.'
++ utc.month.toString().padStart(2, "0") + '.'
++ utc.day.toString().padStart(2, "0") + ' '
++ utc.hour.toString().padStart(2, "0") + ':'
++ utc.minute.toString().padStart(2, "0") + ':'
++ utc.second.toString().padStart(2, "0") + ' (Your timezone: '
++ withtime.year.toString().padStart(4, "0") + '.'
++ withtime.month.toString().padStart(2, "0") + '.'
++ withtime.day.toString().padStart(2, "0") + ' '
++ withtime.hour.toString().padStart(2, "0") + ':'
++ withtime.minute.toString().padStart(2, "0") + ':'
++ withtime.second.toString().padStart(2, "0") + ')'
+console.log(out)
+return out
+}
+
+//with no timezones
+
+function converttime2(timestamp) {
+initial = Temporal.ZonedDateTime.from("0001-01-01T00:00:00+00:00[Etc/GMT]");
+utc = initial.add({seconds: timestamp});
+utc = utc.subtract({days: 1})
+
+//outputs
+out = ''
+out = out
++ utc.year.toString().padStart(4, "0") + '.'
++ utc.month.toString().padStart(2, "0") + '.'
++ utc.day.toString().padStart(2, "0") + ' '
++ utc.hour.toString().padStart(2, "0") + ':'
++ utc.minute.toString().padStart(2, "0") + ':'
++ utc.second.toString().padStart(2, "0")
+console.log(out)
+return out
+}
+
+// -----------------------------------
+
+function timesingle() {
+inputted = document.getElementById("onetime").value;
+inputted = inputted.trim()
+output = converttime(inputted)
+document.getElementById("convertedtime").innerHTML = output
+}
+
+function timemultiple(withtimezone) {
+inputted = document.getElementById("times").value;
+
+//splits https://stackoverflow.com/questions/21711768/split-string-in-javascript-and-detect-line-break
+separateLines = inputted.split(/\r?\n|\r|\n/g)
+output = ''
+
+//loops through every line in the array, then spits it out
+if (withtimezone == 1) { for (i = 0; i < separateLines.length; i++) { output = output + converttime(separateLines[i]) + '<br>' } }
+if (withtimezone == 2) { for (i = 0; i < separateLines.length; i++) { output = output + converttime2(separateLines[i]) + '<br>' } }
+document.getElementById("convertedtimes").innerHTML = output
+}
+
+</script></html>
